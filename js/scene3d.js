@@ -368,11 +368,12 @@
       const ctl = {
         // goTo({yaw, pitch, dist, target}) or goTo({yaw, pitch, box, fill}): glides there; it also becomes the home view
         goTo(v) {
-          if (v.box) { curFit = { box: v.box, yaw: dflt(v.yaw, home.yaw), pitch: dflt(v.pitch, home.pitch), fill: v.fill }; applyFit(still); return; }
+          if (v.box) { curFit = { box: v.box, yaw: dflt(v.yaw, home.yaw), pitch: dflt(v.pitch, home.pitch), fill: v.fill }; applyFit(still || v.snap); return; }
           curFit = null;
           ['yaw', 'pitch', 'dist'].forEach(k => { if (v[k] !== undefined) home[k] = goal[k] = v[k] * (k === 'dist' ? fitScale : 1); });
           if (v.target) tgoal.fromArray(v.target);
           homeTarget = tgoal.clone();
+          if (v.snap) { Object.assign(cur, goal); target.copy(tgoal); }
           wake();
         }
       };
@@ -879,7 +880,85 @@
     return new THREE.Mesh(g, m);
   }
 
-  // stylised head: sphere with narrowed jaw and a forward face plane (synthetic, no patient data)
+  // Variable cross sections for cloth and anatomy.
+  function profiles(T) {
+    const V = (...p) => new T.Vector3(...p);
+    function group(parent, p) {
+      const g = new T.Group();
+      parent.add(g);
+      g.position.fromArray(p);
+      return g;
+    }
+    function mesh(parent, geometry, material) {
+      const m = new T.Mesh(geometry, material);
+      parent.add(m);
+      return m;
+    }
+    // Radius changes are interpolated
+    // in the longitudinal direction. Small irregular folds follow the cloth's free edges.
+    function loft(g, m, profile, wave = 0, steps = 56) {
+      const v = [],
+        idx = [],
+        line = new T.CatmullRomCurve3(
+          profile.map(([y, w, d]) => V(y, w, d)),
+          false,
+          'catmullrom',
+          0.32
+        );
+      const mid = new T.CatmullRomCurve3(
+        profile.map(([y, w, d, z = 0, x = 0]) => V(x, y, z)),
+        false,
+        'catmullrom',
+        0.32
+      );
+      const rows = 4 * (profile.length - 1);
+      for (let i = 0; i <= rows; i++) {
+        const t = i / rows,
+          c = mid.getPoint(t),
+          r = line.getPoint(t);
+        for (let j = 0; j < steps; j++) {
+          const a = (2 * Math.PI * j) / steps,
+            h =
+              wave *
+              (0.45 * Math.sin(9 * a + 3 * t) +
+                0.22 * Math.sin(18 * a - 5 * t) +
+                0.45 * Math.cos(5 * a + t * 7) +
+                0.28 * Math.sin(26 * t + 4 * a));
+          v.push(
+            c.x + Math.max(0.005, r.y + h) * Math.sin(a),
+            c.y + wave * 0.43 * Math.sin(a * 6 + t * 7),
+            c.z + Math.max(0.005, r.z + h) * Math.cos(a)
+          );
+          let k = i * steps + j,
+            b = i * steps + ((j + 1) % steps);
+          if (i < rows) idx.push(k, b, k + steps, b, b + steps, k + steps);
+        }
+      }
+      for (let j = 1; j < steps - 1; j++) {
+        const b = rows * steps;
+        idx.push(0, j + 1, j, b, b + j, b + j + 1);
+      }
+      const geo = new T.BufferGeometry();
+      geo.setIndex(idx);
+      geo.setAttribute('position', new T.Float32BufferAttribute(v, 3));
+      geo.computeVertexNormals();
+      return mesh(g, geo, m);
+    }
+    function limb(g, m, a, b, profile, wave = 0) {
+      const d = V(...b).sub(V(...a)),
+        h = group(g, a);
+      h.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize());
+      return loft(
+        h,
+        m,
+        profile.map(([t, r, k]) => [t * d.length(), r, k || r]),
+        wave,
+        32
+      );
+    }
+    return { loft, limb };
+  }
+
   function headGeometry() {
     const THREE = root.THREE;
     const g = new THREE.SphereGeometry(1, 48, 32), p = g.attributes.position;
@@ -901,7 +980,14 @@
   function faceDetails(color) {
     const THREE = root.THREE;
     const g = new THREE.Group(), skin = mat(THREE, color || 0xe7bf9f, { rough: 0.76, metal: 0 }), dark = mat(THREE, 0x8a6657, { rough: 0.85, metal: 0 });
-    g.add(ell(THREE, skin, 0, -0.4, 9.1, 1.65, 2.3, 2.2));
+    const hair = mat(THREE, 0x403333, { rough: .9 });
+    profiles(THREE).loft(g, skin, [[-2, .8,.75,10],[-1.45,1.22,1.48,10],[-.42,.83,1,9.95],[2,.58,.56,9.1]]);
+    for (const sign of [-1,1]) {
+      const lid = [[1.7,.32,9.94],[2.9,.02,9.62],[4,.15,9.18],[4.96,.56,8.56]];
+      g.add(tube(THREE, lid.map(([x,y,z])=>[sign*x,y,z]), .135, hair, 20));
+      g.add(tube(THREE, [[1.5,1.7,9.75],[3.6,2.15,9.06],[5.35,1.68,8.12]].map(([x,y,z])=>[sign*x,y,z]),.22,hair,20));
+    }
+    g.add(tube(THREE,[[-2.1,-3.85,9.17],[0,-4.05,9.65],[2.1,-3.85,9.17]],.17,dark));
     g.add(ell(THREE, skin, 0, -3.2, 8.1, 2.1, 0.7, 1.1));
     [-1, 1].forEach(s => {
       g.add(ell(THREE, skin, s * 9.15, -0.3, 0.6, 1.15, 2.6, 1.4));
@@ -996,6 +1082,10 @@
     const ir = mesh(THREE, new THREE.CylinderGeometry(1.4, 1.4, 1.6, 16), mat(THREE, 0x7a1f1f, { emissive: 0x3a0a0a, rough: 0.2 }), -6, 0, 6.8);
     ir.rotation.x = Math.PI / 2;
     g.add(lens, ir);
+    const rear = mat(THREE,0x38485a,{metal:.46,rough:.35});
+    g.add(mesh(THREE,rbox(THREE,22,6.6,.55,.26),rear,0,0,-5.98));
+    for(let i=-7;i<=7;i++) g.add(mesh(THREE,rbox(THREE,.65,3.3,.32,.12),mat(THREE,0x121d29),i*1.18,0,-6.22));
+    g.add(tube(THREE,[[10,0,-6],[11,-1,-9],[8,-8,-9],[1,-14,-4],[0,-21,-2],[0,-26,-1]],.38,rear));
     const metal = matLib(THREE, 'steel');
     g.add(mesh(THREE, rbox(THREE, 9, 2.6, 7, 0.7), metal, 0, -5.7, -1));                                  // tripod mount block
     g.add(mesh(THREE, new THREE.CylinderGeometry(1.1, 1.1, 1.6, 14), metal, 0, -7.6, -1));
@@ -1059,17 +1149,25 @@
     root3.add(head);
     const hoodM = matLib(THREE, 'anodized'), shell = matLib(THREE, 'anodized'), glass = matLib(THREE, 'visor-glass'), metal = matLib(THREE, 'steel');
     hoodM.side = THREE.DoubleSide;
-    head.add(mesh(THREE, rbox(THREE, 54, 9, 11, 3), shell));
-    head.add(mesh(THREE, rbox(THREE, 12, 2.2, 0.6, 0.5), mat(THREE, 0x00b7ff, { emissive: 0x005577 }), 0, 0, 5.6));
-    for (let x = -15; x <= 15; x += 3) head.add(mesh(THREE, rbox(THREE, 1.1, 0.18, 3.5, 0.06), metal, x, 4.6, -1));
+    const porcelain = mat(THREE,0xe5e9eb,{rough:.31,metal:.22});
+    head.add(mesh(THREE, rbox(THREE, 55, 11.8, 11.6, 3.6), porcelain));
+    head.add(mesh(THREE, rbox(THREE, 54, 10.9, 1.2, .55), shell,0,0,5.34));
+    head.add(mesh(THREE, rbox(THREE, 12, 2.2, 0.6, 0.5), mat(THREE, 0x00b7ff, { emissive: 0x005577 }), 0, 0, 6));
+    for (let x = -15; x <= 15; x += 3) head.add(mesh(THREE, rbox(THREE, 1.1, 0.18, 3.5, 0.06), shell, x, 5.88, -1));
     head.add(mesh(THREE, rbox(THREE, 8, 2.4, 6, 0.7), metal, 0, -5.5, -1));                                // mounting boss underneath
     head.add(mesh(THREE, new THREE.CylinderGeometry(1.5, 1.5, 1.2, 16), metal, 0, -6.9, -1));
     head.add(tube(THREE, [[0, -1.5, -5.4], [0, -2.5, -9], [4, -3, -13], [12, -3.4, -15]], 0.55, shell, 20));   // cable at the back
     const lenses = [-21, 21].map(x => {
-      const l = new THREE.Group(); l.position.set(x, 0, 5.6);
+      const l = new THREE.Group(); l.position.set(x, 0, 6.1);
       l.add(mesh(THREE, new THREE.CylinderGeometry(2.6, 2.8, 2, 28), glass).rotateX(Math.PI / 2));
-      l.add(mesh(THREE, new THREE.TorusGeometry(3.6, 0.55, 10, 36), mat(THREE, 0xc0392b, { emissive: 0x7a1010, rough: 0.3 })));
-      const ring = mesh(THREE, new THREE.TorusGeometry(2.55, 0.13, 10, 40), metal); ring.rotation.x = Math.PI / 2; l.add(ring);
+      const led = mat(THREE,0xf8ad85,{emissive:0xa63418,metal:.28});
+      for(let i=0;i<24;i++){
+        const a=i*Math.PI/12;
+        l.add(mesh(THREE,new THREE.CylinderGeometry(.23,.29,.3,10),led,3.32*Math.cos(a),3.32*Math.sin(a),1.2).rotateX(Math.PI/2));
+      }
+      l.add(ell(THREE,glass,0,0,1,1.85,1.85,.58));
+      l.add(ell(THREE,porcelain,-.59,.68,1.53,.26,.13,.04));
+      const ring = mesh(THREE, new THREE.TorusGeometry(2.55, 0.13, 10, 40), metal); ring.position.z = 1.2; l.add(ring);
       l.add(mesh(THREE, new THREE.TorusGeometry(4.3, 0.42, 10, 40), metal, 0, 0, 0));                 // window bezel
       l.add(mesh(THREE, new THREE.CylinderGeometry(3.95, 3.95, 1.6, 36, 1, true), hoodM, 0, 0, 0.9).rotateX(Math.PI / 2));   // short hood
       head.add(l);
@@ -1157,6 +1255,16 @@
       const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), axis), radius = i < 3 ? 5.6 : 3.7;
       const seal = mesh(THREE, new THREE.TorusGeometry(radius, 0.22, 10, 40), rubber); seal.quaternion.copy(q); j.add(seal);
       const trim = mesh(THREE, new THREE.TorusGeometry(radius * 0.8, 0.12, 8, 36), metal); trim.quaternion.copy(q); j.add(trim);
+      for (const sign of [-1,1]) {
+        const plate = new THREE.Group();
+        plate.quaternion.copy(q); plate.position.copy(axis).multiplyScalar(sign*r*1.055); j.add(plate);
+        plate.add(mesh(THREE,new THREE.TorusGeometry(r*.83,.24,8,40),metal));
+        plate.add(mesh(THREE,new THREE.CylinderGeometry(r*.64,r*.64,.35,32),ringM).rotateX(Math.PI/2));
+        for(let k=0;k<6;k++) {
+          const a=k*Math.PI/3;
+          plate.add(mesh(THREE,new THREE.CylinderGeometry(.32,.32,.32,6),rubber,r*.74*Math.cos(a),r*.74*Math.sin(a),0).rotateX(Math.PI/2));
+        }
+      }
       joints.push({ g: j, axis: axis, a: 0, min: -Math.PI * 1.9, max: Math.PI * 1.9 });
       parent = j;
     });
@@ -1245,7 +1353,23 @@
     root3.add(tube(THREE, [[-3.7, -5.7, 2.8], [-3.6, -5.7, 5.6], [0, -6.0, 7.5], [3.6, -5.7, 5.6], [3.7, -5.7, 2.8]], 0.58, bone));
     const mand = new THREE.Group(); mand.position.set(0, -3.2, -1.6); root3.add(mand);
     const arc = [[-5.3, 0, 0], [-5.3, -3.5, 0.6], [-4.7, -6.4, 1.6], [-4.0, -7.4, 4.6], [0, -8.0, 8.4], [4, -7.4, 4.6], [4.7, -6.4, 1.6], [5.3, -3.5, 0.6], [5.3, 0, 0]];
-    mand.add(tube(THREE, arc, 0.84, bone, 80));
+    const jaw = new THREE.CatmullRomCurve3(arc.map(p=>new THREE.Vector3(...p)));
+    const shell = new THREE.TubeGeometry(jaw,96,1,24);
+    const verts = shell.attributes.position;
+    for(let i=0;i<verts.count;i++){
+      const mid=jaw.getPointAt(Math.floor(i/25)/96);
+      const side=Math.abs(mid.x)/5.3;
+      const v=new THREE.Vector3().fromBufferAttribute(verts,i).sub(mid);
+      verts.setXYZ(i,mid.x+v.x*.83,mid.y+v.y*1.45,mid.z+v.z*(.89+side*side*.65));
+    }
+    shell.computeVertexNormals();
+    mand.add(mesh(THREE,shell,bone));
+    mand.add(tube(THREE,[[-3.6,-5,3],[-3,-5.4,5.6],[0,-5.7,7.9],[3,-5.4,5.6],[3.6,-5,3]],.95,bone));
+    for(const s of [-1,1]){
+      mand.add(ell(THREE,bone,s*4.9,-3.5,1.7,.72,3.2,1.78));
+      root3.add(ell(THREE,bone,s*4.51,-1.82,5.29,1.51,1.03,1.24));
+      root3.add(tube(THREE,[[s*5,-2,5],[s*3.8,-3,6.1],[s*3,-5.4,6]],.68,bone));
+    }
     [-1, 1].forEach(s => { mand.add(ell(THREE, bone, s * 5.3, 0, 0, 1.2, 0.8, 0.9)); mand.add(ell(THREE, bone, s * 4.8, -4.2, 1.2, 0.65, 2.9, 1.2)); });
     for (let i = 0; i < 14; i++) {
       const a = (i / 13 - 0.5) * Math.PI * 0.93, x = 3.35 * Math.sin(a), z = 3.1 + 4.55 * Math.cos(a);
@@ -1255,6 +1379,93 @@
     }
     root3.userData.synthetic = true;
     return { root: root3, mandible: mand };
+  }
+
+  // Continuous profiles keep the knees, shoes, cuffs and seams connected in seated views.
+  function seatedDetails(T, g, cloth, trouser, skin, palm) {
+    const { loft, limb } = profiles(T);
+    const trim = mat(T, 0x304667),
+      sole = mat(T, 0xaeb6bf);
+    g.add(
+      tube(
+        T,
+        [
+          [-6, 102, 1],
+          [-3, 99, 4.6],
+          [0, 98, 5.4],
+          [3, 99, 4.6],
+          [6, 102, 1]
+        ],
+        0.55,
+        trim
+      )
+    );
+    for (const s of [-1, 1]) {
+      limb(
+        g,
+        cloth,
+        [18 * s, 94, -4],
+        [22 * s, 63, -2],
+        [
+          [0, 5.7],
+          [0.18, 6.2],
+          [0.44, 5.4],
+          [0.54, 5.8],
+          [0.59, 5.2],
+          [0.69, 5.5],
+          [0.95, 4.4]
+        ],
+        0.38
+      );
+      limb(
+        g,
+        trouser,
+        [9 * s, 49, 0],
+        [9 * s, 49, 39],
+        [
+          [0, 8],
+          [0.34, 8.7],
+          [0.85, 7.8],
+          [1, 7.4],
+          [1.13, 5.9],
+          [1.18, 0.7]
+        ],
+        0.34
+      );
+      const leg = new T.Group();
+      leg.position.set(9 * s, 0, 38);
+      g.add(leg);
+      loft(
+        leg,
+        trouser,
+        [
+          [6, 6.2, 6],
+          [9, 6.5, 6.5],
+          [12, 5.9, 6],
+          [29, 6.1, 7, -1],
+          [39, 6.2, 6.5],
+          [43, 6.6, 7.2],
+          [48, 7.5, 7.4]
+        ],
+        0.34
+      );
+      loft(
+        leg,
+        trim,
+        [
+          [1, 5.5, 11, 7],
+          [3, 5.9, 12, 7],
+          [5, 5.2, 11, 6],
+          [8, 5, 6.7, 1],
+          [10, 4.2, 5]
+        ],
+        0.05
+      );
+      leg.add(ell(T, sole, 0, 1, 7, 6, 1.1, 12.5));
+      const [x, y, z] = palm;
+      for (let i = 0; i < 4; i++) g.add(ell(T, skin, s * (x + i * 1.46 - 2.2), y - 0.35, z + 4.4, 0.83, 1, 3 - i * 0.21));
+      g.add(ell(T, skin, s * (x - 3), y + 0.32, z + 1.2, 1.25, 1.2, 2.75));
+    }
   }
 
   // office chair on a five-star caster base: floor at y = 0, seat top at y = 44 (userData.seatY), facing +z
@@ -1305,7 +1516,7 @@
       root3.add(mesh(THREE, new THREE.CylinderGeometry(6.2, 5.2, 80, 20), cloth, s * 8.5, 42, 0));
       root3.add(mesh(THREE, rbox(THREE, 10, 6, 24, 2.5), dk, s * 8.5, 3, 4));
     });
-    root3.add(mesh(THREE, rbox(THREE, 36, 54, 22, 9), cloth, 0, 108, 0));
+    profiles(THREE).loft(root3, cloth, [[79,16,10],[81,18,12],[86,17.8,11],[94,16,10],[103,16.5,10.2],[119,18,11.5],[129,21,11],[134,18,9],[138,7,6]],.52);
     root3.add(mesh(THREE, new THREE.CylinderGeometry(5, 5.5, 10, 16), skin, 0, 139, 0));
     const head = new THREE.Group(); head.position.set(0, 155, 0); root3.add(head);
     const hd = mesh(THREE, headGeometry(), skin); hd.scale.set(9.5, 11.2, 10.5); head.add(hd);
@@ -1333,7 +1544,7 @@
     function limb(x) {
       const sh = new THREE.Group(); sh.position.set(x, 131, 0);
       sh.add(mesh(THREE, new THREE.SphereGeometry(5.6, 16, 12), cloth));
-      sh.add(mesh(THREE, new THREE.CylinderGeometry(4.8, 4.2, 28, 14), cloth, 0, -14, 0));
+      profiles(THREE).limb(sh,cloth,[0,0,0],[0,-28,0],[[0,5.7],[.3,5.6],[.65,5.1],[.72,5.45],[.79,4.8],[.91,4.2],[1,4.6]],.4);
       const el = new THREE.Group(); el.position.set(0, -28, 0); sh.add(el);
       el.add(mesh(THREE, new THREE.CylinderGeometry(3.8, 3.2, 26, 14), skin, 0, -13, 0));
       const hand = new THREE.Object3D(); hand.position.set(0, -28, 0); el.add(hand);
@@ -1491,7 +1702,7 @@
     get threeState() { return threeState; },
     mat: mat, matLib: matLib, prepareMaterials: prepareMaterials, floorPlate: floorPlate, addFloor: addFloor, LOOK: LOOK, chair: chair, pointer: pointer, mesh: mesh, rbox: rbox, outline: outline, linac: linac, patient: patient, col: col, arrow: arrow, cam: cam,
     V3: V3, axes: axes, marker4: marker4, skadiCam: skadiCam, frustum: frustum, dashLink: dashLink, segs: segs, arm6: arm6,
-    skull: skull, person: person, humanoid: humanoid, orTable: orTable, ctTex: ctTex, ctVolume: ctVolume, cloud: cloud,
+    profiles, seatedDetails, skull: skull, person: person, humanoid: humanoid, orTable: orTable, ctTex: ctTex, ctVolume: ctVolume, cloud: cloud,
     labels: labels, fade: fade, mute: mute, headGeometry: headGeometry, faceDetails: faceDetails, toothGeometry: toothGeometry
   };
   root.Scene3D = api;

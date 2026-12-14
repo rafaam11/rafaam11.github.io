@@ -28,17 +28,14 @@
       scene.add(D.mesh(THREE, new THREE.CylinderGeometry(4.6, 5.6, 12, 20), skinM, 0, 106, -1));
       [-1, 1].forEach(s => {
         scene.add(D.mesh(THREE, new THREE.SphereGeometry(6.2, 20, 14), cloth, s * 18.5, 93, -4));
-        const upA = D.mesh(THREE, new THREE.CylinderGeometry(4.6, 4, 30, 16), cloth, s * 21, 79, -3); upA.rotation.z = s * 0.08; scene.add(upA);
         scene.add(D.mesh(THREE, new THREE.SphereGeometry(4.1, 14, 10), cloth, s * 22, 64, -2));
         const E = V(s * 22, 63, -1), Hd = V(s * 12, 53, 22), dir = Hd.clone().sub(E), L = dir.length();
         const fa = D.mesh(THREE, new THREE.CylinderGeometry(3.4, 3.0, L, 14), skinM); fa.position.copy(E).addScaledVector(dir, 0.5);
         fa.quaternion.setFromUnitVectors(V(0, 1, 0), dir.normalize()); scene.add(fa);
         scene.add(D.mesh(THREE, D.rbox(THREE, 7, 3, 9, 1.4), skinM, Hd.x, Hd.y - 1, Hd.z + 3));
-        scene.add(D.mesh(THREE, D.rbox(THREE, 16, 12, 40, 4), dk, s * 9, 48, 20));
-        scene.add(D.mesh(THREE, new THREE.CylinderGeometry(5, 4.4, 42, 14), dk, s * 9, 24, 38));
-        scene.add(D.mesh(THREE, D.rbox(THREE, 11, 5, 22, 2), dk, s * 9, 3, 46));
       });
       const Hc = V(0, 120, 2);
+      D.seatedDetails(THREE,scene,cloth,dk,skinM,[12,52,25]);
       const head = D.mesh(THREE, D.headGeometry(), skinM, Hc.x, Hc.y, Hc.z); head.scale.set(9, 11, 10.5); scene.add(head);
       const face = D.faceDetails(0xe7bf9f); face.position.copy(Hc); face.scale.set(0.95, 0.98, 1); scene.add(face);
       const hair = D.mesh(THREE, new THREE.SphereGeometry(1, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.5), M(0x3b3029, { rough: 0.9 }), Hc.x, Hc.y + 1.2, Hc.z - 1.2);

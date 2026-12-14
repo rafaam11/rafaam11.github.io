@@ -291,9 +291,11 @@ const BATCH = {
     ['landmarks', 0, 2.4, '치아 랜드마크', 'Tooth landmarks', '1'],
     ['align', 2.4, 7.5, '교합 정렬', 'Occlusal alignment', '2'],
     ['evaluate', 7.6, 9.6, '교합 평가', 'Occlusion evaluation', '3']] },
-  smcnavi: { loop: 9, readout: /하악 개구|Mandible opening/, steps: [
+  smcnavi: { loop: 18, readout: /^$|하악 개구|Mandible opening/, steps: [
     ['chain', 0, 4, '환자–CT 좌표 체인', 'Patient–CT transform chain', '1'],
-    ['track', 4.5, 7.5, '도구·하악 추적', 'Tool and mandible tracking', '2']] },
+    ['track', 4.5, 7.5, '도구·하악 추적', 'Tool and mandible tracking', '2'],
+    ['bench', 8, 11, '팬텀과 추적 도구', 'Phantom and tracked tool', '3'],
+    ['setup', 12, 17, '팬텀 실험 구성', 'Phantom setup', '4']] },
   neuro: { loop: 11, readout: /ICP|표적|target/, steps: [
     ['register', 0, 4.2, '랜드마크·ICP 정합', 'Landmark + ICP registration', '1'],
     ['align', 4.6, 9, '로봇 연동 코일 정렬', 'Coil alignment via robot', '2']] },
@@ -382,10 +384,14 @@ test('scene sources use the shared parts', () => {
 
 test('smcnavi phase 1 shows the patient-CT links, phase 2 the pointer links', () => {
   const built = buildScene(ko, 'smcnavi');
-  const links = built.scene.children.filter((o) => o.userData && o.userData.link);
+  const links = [];
+  built.scene.traverse(o => { if (o.userData.link) links.push(o); });
+  built.tick(17);
+  assert.ok(built.scene.getObjectByName('Lab').visible);
   assert.equal(links.length, 4, 'four tagged chain links');
   const shown = () => links.filter((o) => o.visible).map((o) => o.userData.link).sort().join();
   built.tick(4); assert.equal(shown(), 'camRef,refCt');
+  assert.equal(built.scene.getObjectByName('Lab').visible, false);
   built.tick(7.5); assert.equal(shown(), 'camPtr,ptrTip');
 });
 
@@ -442,7 +448,7 @@ test('floorPlate eases out: monotone toward the page white, flattening at the ri
 test('step counts across all eight scenes', () => {
   const counts = {};
   for (const [name, o] of Object.entries(ko.S.registry)) counts[name] = o.steps ? o.steps.length : 0;
-  assert.deepEqual(counts, { 'ms-frac': 4, neuro: 2, occlusion: 3, smcnavi: 2, omfsvr: 2, 'sgrt-poc': 3, 'fk-safety': 3, skadi: 0 });
+  assert.deepEqual(counts, { 'ms-frac': 4, neuro: 2, occlusion: 3, smcnavi: 4, omfsvr: 2, 'sgrt-poc': 3, 'fk-safety': 3, skadi: 0 });
 });
 
 test('all eight scene sources use the material library', () => {

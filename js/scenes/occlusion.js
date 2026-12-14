@@ -58,7 +58,7 @@
         return th;
       }
       function crown(T, c0, tan, occ, buc, ms) {
-        const g = new THREE.SphereGeometry(1, 36, 24);
+        const g = new THREE.SphereGeometry(1, 64, 44);
         const pos = g.attributes.position, hx = T.w / 2, hz = T.d / 2, H = T.h, cH = T.c || 0;
         const sig = T.k === 'C' ? 0.42 : T.k === 'P' ? 0.34 : 0.27, u0 = [];
         for (let i = 0; i < pos.count; i++) {
@@ -70,7 +70,8 @@
           if (T.cusps) {
             let b = 0;
             T.cusps.forEach(([cx, cz, a]) => { const dx = (x - cx * hx) / (sig * hx * 2), dz = (z - cz * hz) / (sig * hz * 2); b = Math.max(b, a * Math.exp(-(dx * dx + dz * dz) * 2)); });
-            y -= w * cH * (1 - b);
+            const fissure = Math.exp(-Math.pow((z/hz+.08*Math.sin(x*1.4))/.088,2));
+            y -= w * cH * (1 - b + .16*fissure);
           } else y -= w * 0.9 * Math.pow(Math.abs(x) / hx, 4);
           u0.push(y);
           const p = c0.clone().addScaledVector(tan, x * ms).addScaledVector(occ, y).addScaledVector(buc, z);
@@ -160,6 +161,12 @@
       skull.add(ell(dark, 8, 12, 4, 0, -13, 86, 20));
       const nb = ell(bone, 5, 10, 4, 0, 11, 88, 20); nb.rotation.x = -0.45; skull.add(nb);
 
+      // Zygomatic buttresses and the rim of the nasal opening.
+      for (const s of [-1,1]){
+        tube([V(s*48,-6,65),V(s*40,-16,67),V(s*30,-28,66),V(s*26,-36,60)],6);
+        tube([V(s*4,4,86),V(s*9,-10,88),V(s*11,-21,87),V(0,-26,87)],2.6);
+        skull.add(ell(dark,2,2,1,s*29,-15,79,18));
+      }
       // dentition origin inside the skull
       const O = V(0, -58, 62);
       // maxilla: upper dentition + alveolar bone + palate (fixed)

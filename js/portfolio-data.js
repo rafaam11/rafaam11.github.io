@@ -448,7 +448,7 @@
             'hololens-interface': { items: ['OpenIGTLink 변환·영상·모델 교환', 'Unity·MRTK PC 렌더링·공간 배치', 'Holographic Remoting으로 HoloLens 2 표시', '상호작용 입력을 PC 확장으로 반환', '광학 추적·SMCNavi·HoloLens 팬텀 시험', 'HoloLens 확장은 2024–2025 종료', 'Galaxy XR WebRTC 미러링(2025.11–2026.01)'] },
             'navigation-lineage': { items: ['공용 추적 서비스·SDK v7.1.2 이전', '핸즈프리 조작 PoC(풋스위치·음성)', 'OprNavi v0.1.0 범용 케이스 기반 내비', '안전 마진·끝점–표면 가이던스', '점별 잔차 RMSE·정합 프리셋', '추적 녹화·재생·트래커 진단', 'OmfsNavi Slicer·Qt 6·C++ 모듈', '독립 확인점·수술 계획 importer'] }
           },
-          sceneCaption: '좌표 정합 체인 개념도(합성 형상)',
+          sceneCaption: '팬텀 실험 구성과 좌표 정합 체인(합성 형상)',
           leadCaption: 'HoloLens 확장(2024–2025, 종료) — 디지털 트윈·추적 기구·영상 표시 연결 시연'
         },
         en: {
@@ -468,7 +468,7 @@
             'hololens-interface': { items: ['OpenIGTLink exchange of transforms, images, models', 'Unity and MRTK rendering and placement on the PC', 'HoloLens 2 display via Holographic Remoting', 'Interaction input returned to the PC extension', 'Tracker, SMCNavi, and HoloLens phantom tests', 'HoloLens extension ended 2024–2025', 'Galaxy XR WebRTC mirroring experiment (2025.11–2026.01)'] },
             'navigation-lineage': { items: ['Shared tracking service, SDK v7.1.2 migration', 'Hands-free control PoC (foot switch, voice)', 'OprNavi v0.1.0 general case-based navigation', 'Safety margin, tip-to-surface guidance', 'Per-point residual RMSE, registration presets', 'Tracking record/replay, tracker diagnostics', 'OmfsNavi: Slicer, Qt 6, C++ modules', 'Independent check point, surgical-plan importer'] }
           },
-          sceneCaption: 'Transform-chain concept (synthetic geometry)',
+          sceneCaption: 'Phantom setup and transform chain (synthetic geometry)',
           leadCaption: 'HoloLens extension (2024–2025, ended) — digital twin, tracked instruments and image display demo'
         }
       },
@@ -477,8 +477,8 @@
         name: 'smcnavi',
         poster: 'assets/3d/smcnavi.webp',
         translations: {
-          ko: { caption: '좌표 정합 체인 개념도(합성 형상): 트래커–환자 레퍼런스–CT 영상 좌표, 트래커–포인터–도구 끝 변환, 하악 마커로 추적하는 하악 운동을 보여 줍니다. HoloLens 오버레이(2024–2025)는 별도 PC 확장으로 연결했습니다.', alt: '합성 두개골과 CT 볼륨, 환자 레퍼런스·하악 마커, 추적 포인터, 트래커를 보여 주고 트래커에서 포인터 도구 끝까지를 점선으로 잇는 3D 개념도' },
-          en: { caption: 'Concept of the transform chain (synthetic geometry): tracker to patient reference to CT image frame, tracker to pointer to tool tip, and mandibular motion followed by a mandible marker. The HoloLens overlay (2024–2025) was connected through a separate PC extension.', alt: '3D concept of a synthetic skull with a CT volume, patient reference and mandible markers, a tracked pointer and a tracker, with a dashed line from the tracker to the pointer tool tip' }
+          ko: { caption: '좌표 정합 체인 개념도(합성 형상): 트래커–환자 레퍼런스–CT 영상 좌표, 트래커–포인터–도구 끝 변환, 하악 마커로 추적하는 하악 운동을 보여 줍니다. HoloLens 오버레이(2024–2025)는 별도 PC 확장으로 연결했습니다.', alt: '팬텀 실험을 재현한 3D 개념도. 작업자가 두개골 모형에 추적 도구를 대고 상부 광학 추적기와 카트형 모니터가 연결된 구성' },
+          en: { caption: 'Concept of the transform chain (synthetic geometry): tracker to patient reference to CT image frame, tracker to pointer to tool tip, and mandibular motion followed by a mandible marker. The HoloLens overlay (2024–2025) was connected through a separate PC extension.', alt: '3D concept of a phantom experiment with an operator holding a tracked tool at a skull model, an overhead optical tracker and a workstation cart' }
         }
       },
       translations: {

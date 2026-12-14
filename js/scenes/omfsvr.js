@@ -172,10 +172,11 @@
       // ---- seated participants (standing person helper with the legs re-posed)
       function seated(p, s) {
         for (let i = 0; i < 4; i++) p.root.remove(p.root.children[0]);
+        const {limb} = D.profiles(THREE);
         const cloth = p.root.children[0].material, shoe = D.mat(THREE, 0x2d3440, { rough: 0.5 });
         [-1, 1].forEach(k => {
-          const th = D.mesh(THREE, new THREE.CylinderGeometry(6.4, 6.0, 44, 16), cloth, k * 9, 84, 18); th.rotation.x = Math.PI / 2; p.root.add(th);
-          const sh = D.mesh(THREE, new THREE.CylinderGeometry(5.0, 4.4, 46, 16), cloth, k * 9, 61, 40); p.root.add(sh);
+          limb(p.root,cloth,[9*k,84,-4],[9*k,84,40],[[0,8],[.3,8.6],[.9,7.3],[1,7],[1.14,2]],.42);
+          limb(p.root,cloth,[9*k,84,40],[9*k,38,40],[[0,6.8],[.3,6.2],[.58,6.8],[.9,5.5],[1,5.8]],.32);
           p.root.add(D.mesh(THREE, D.rbox(THREE, 10, 6, 24, 2.5), shoe, k * 9, 35, 46));
         });
         p.root.position.set(s.x - Math.sin(s.ry) * 4, -31, s.z - Math.cos(s.ry) * 4);

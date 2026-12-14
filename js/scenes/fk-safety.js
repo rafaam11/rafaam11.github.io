@@ -36,11 +36,31 @@
       fl.add(D.mesh(THREE, D.rbox(THREE, 88, 38, 120, 7), orange, 0, 36, -45));
       fl.add(D.mesh(THREE, D.rbox(THREE, 90, 54, 30, 6), gray, 0, 50, -108));
       fl.add(D.mesh(THREE, D.rbox(THREE, 80, 10, 90, 3), dark, 0, 58, -38));
+      // Battery enclosure, overhead guard and paired lift rails.
+      const panel=(w,h,d,m,x,y,z,r=.5)=>fl.add(D.mesh(THREE,D.rbox(THREE,w,h,d,r),m,x,y,z));
+      panel(70,33,47,gray,0,79,-49,4);
+      panel(72,4,49,dark,0,95,-49,1.6);
+      for(let k=-2;k<=2;k++) panel(3.4,3,70,gray,k*12,155,-40);
+      for(const side of [-1,1]){
+        panel(2,22,47,dark,side*44,39,-44);
+        panel(2,19,44,orange,side*44.5,39,-44);
+        for(let i=0;i<8;i++) panel(2,1.1,16,dark,side*45,32+i*1.8,-52);
+        panel(4,131,4,steel,side*19,95,30);
+        panel(7,74,7,gray,side*19,65,30,1);
+        for(let i=0;i<21;i++) panel(2.1,3,2.1,steel,side*24,40+i*6,37);
+        panel(9,6,6,gray,side*34,149,0);
+        panel(7,4,2,D.mat(THREE,0xffeed2,{emissive:0xd6a875}),side*34,149,3);
+      }
       // wheels: tyre with three tread rings, steel rim, dark hub cap with lug nuts
       [[-50, -5, 18], [50, -5, 18], [-48, -82, 16], [48, -82, 16]].forEach(([x, z, r]) => {
         const wg = new THREE.Group(); wg.position.set(x, r, z); fl.add(wg);
         const tire = D.mesh(THREE, new THREE.CylinderGeometry(r, r, 13, 28), tyre); tire.rotation.z = Math.PI / 2; wg.add(tire);
         [-4, 0, 4].forEach(dx => { const tr = D.mesh(THREE, new THREE.TorusGeometry(r, 0.7, 6, 40), tyre, dx, 0, 0); tr.rotation.y = Math.PI / 2; wg.add(tr); });
+        for(let k=0;k<24;k++){
+          const a=k*Math.PI/12;
+          const tread=D.mesh(THREE,new THREE.BoxGeometry(12,1.5,2.4),tyre,0,r*Math.cos(a),r*Math.sin(a));
+          tread.rotation.x=a;wg.add(tread);
+        }
         const side = Math.sign(x), rim = D.mesh(THREE, new THREE.CylinderGeometry(r * 0.58, r * 0.58, 13.6, 24), steel); rim.rotation.z = Math.PI / 2; wg.add(rim);
         const cap = D.mesh(THREE, new THREE.CylinderGeometry(r * 0.26, r * 0.26, 15, 16), dark); cap.rotation.z = Math.PI / 2; wg.add(cap);
         for (let k = 0; k < 5; k++) {
@@ -134,11 +154,12 @@
 
       // ---- a person in a high-visibility vest
       const pr = D.person(THREE, { color: 0x1f3a5f, skin: 0xe7bf9f, cap: true, capColor: 0xf4d21f });
+      pr.head.add(D.mesh(THREE,new THREE.CylinderGeometry(11.4,11.7,1,32),M(0xf4d21f),0,4.1,1.5));
       const worker = new THREE.Group(); worker.add(pr.root); worker.userData.worker = true; scene.add(worker);
       const vestM = M(0xd8ff1f, { rough: 0.7, emissive: 0x6a8000 });
-      const vest = D.mesh(THREE, D.rbox(THREE, 37.6, 40, 23.6, 5.4), vestM, 0, 128, 0); pr.root.add(vest);
+      const vest = D.mesh(THREE, D.rbox(THREE, 37.6, 45, 23.6, 6.4), vestM, 0, 112, 0); pr.root.add(vest);
       const stripeM = M(0xe9eef5, { rough: 0.5 });
-      [122, 134].forEach(y => pr.root.add(D.mesh(THREE, new THREE.BoxGeometry(38.4, 3, 24.4), stripeM, 0, y, 0)));
+      [100, 111].forEach(y => pr.root.add(D.mesh(THREE, new THREE.BoxGeometry(38.4, 3, 24.4), stripeM, 0, y, 0)));
 
       // ---- simulation: replay 0..t in fixed steps so zone, speed and latch follow from the geometry
       const VMAX = 26, PZ = 205;

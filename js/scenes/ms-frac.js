@@ -33,7 +33,7 @@
       const fxm = new THREE.MeshBasicMaterial({ color: 0x00b7ff, transparent: true, toneMapped: false });
 
       // cross-section sweep: S = lateral direction, U = T × S (height on the body, depth on the ramus)
-      const HW = 0.55, HH = 1.4, SEG = 22;
+      const HW = 0.74, HH = 1.52, SEG = 36;
       const frames = pts.map((p, i) => {
         const T = pts[Math.min(N, i + 1)].clone().sub(pts[Math.max(0, i - 1)]).normalize();
         const lat = new THREE.Vector3(p.x, 0, p.z - 2.0);
@@ -45,7 +45,9 @@
         const a = k / SEG * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
         const x = Math.sign(c) * Math.pow(Math.abs(c), 0.6) * HW, y = Math.sign(s) * Math.pow(Math.abs(s), 0.6) * f.h;
         const up = f.U.y >= 0 ? 1 : -1;
-        return f.p.clone().sub(org).addScaledVector(f.S, x).addScaledVector(f.U, up * (y + f.off));
+        const chin = Math.exp(-f.p.x*f.p.x/3);
+        const bulge = .19*chin*(1-s) + .08*Math.sin(2.8*f.p.z+2*s);
+        return f.p.clone().sub(org).addScaledVector(f.S, x+bulge).addScaledVector(f.U, up * (y*(1+chin*.14) + f.off));
       };
       function sweep(i0, i1, org) {
         const P = [], I = [];
@@ -96,16 +98,34 @@
 
       // dental arches: lower (split between A and B) and upper (maxilla, the reference)
       const lowRow = arc(-4.4, 2.8, 8.0, 3.5).getPoints(11), upRow = arc(-3.2, 2.4, 8.4, 3.75).getPoints(11);
-      const tg = D.toothGeometry(4).scale(0.46, 0.50, 0.46), lg = new THREE.SphereGeometry(0.2, 10, 8);
-      lowRow.forEach(p => {
+      const crown = (i,upper) => {
+        const k = Math.abs(i-5.5), angle=(i-5.5)*.245;
+        const shape=D.toothGeometry(k>3?5:k>1?3:1).scale(.61,.57,.56);
+        if(upper) shape.rotateZ(Math.PI);
+        return shape.rotateY(angle);
+      };
+      const lg = new THREE.SphereGeometry(0.2, 10, 8);
+      lowRow.forEach((p,i) => {
+        const tg=crown(i,false);
         const inB = p.clone().sub(F).dot(tan) > 0;
         const tooth = new THREE.Mesh(tg, mT), l = new THREE.Mesh(lg, lmk);
         const q = inB ? p.clone().sub(F) : p;
         tooth.position.copy(q); l.position.copy(q).add(new THREE.Vector3(0, 0.48, 0));
         (inB ? bG : root).add(tooth, l);
       });
+      const gum=D.mat(THREE,0xdaab99,{rough:.62});
+      const ridge = arc(-5.06,2.8,8,3.5);
+      for(let i=0;i<40;i++){
+        const p=ridge.getPoint(i/40), q=ridge.getPoint((i+1)/40);
+        const part=p.clone().sub(F).dot(tan)>0?bG:root;
+        const socket = new THREE.Mesh(new THREE.SphereGeometry(.64,16,10),gum);
+        socket.position.copy(p).lerp(q,.5);
+        if(part===bG)socket.position.sub(F);
+        part.add(socket);
+      }
       const maxi = new THREE.Group(); root.add(maxi);
-      upRow.forEach(p => {
+      upRow.forEach((p,i) => {
+        const tg=crown(i,true);
         const tooth = new THREE.Mesh(tg, mT), l = new THREE.Mesh(lg, lmk);
         tooth.position.copy(p); l.position.copy(p).add(new THREE.Vector3(0, -0.48, 0));
         maxi.add(tooth, l);
@@ -127,7 +147,7 @@
           heat(h).forEach((x, j) => { c[i * 3 + j] = x; });
         }
         g.setAttribute('color', new THREE.BufferAttribute(c, 3));
-        const m = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+        const m = new THREE.MeshStandardMaterial({ roughness: .67, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
         const o = new THREE.Mesh(g, m); o.userData.noShadow = true; return o;
       }
       const hA = heatMesh(tubeA, new THREE.Vector3()), hB = heatMesh(tubeB, new THREE.Vector3());

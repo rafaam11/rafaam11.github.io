@@ -35,17 +35,14 @@
       body.add(D.mesh(THREE, new THREE.CylinderGeometry(4.6, 5.6, 12, 20), skinM, 0, 106, -1));
       [-1, 1].forEach(s => {
         body.add(D.mesh(THREE, new THREE.SphereGeometry(6.2, 20, 14), cloth, s * 18.5, 93, -4));
-        const upA = D.mesh(THREE, new THREE.CylinderGeometry(4.6, 4, 30, 16), cloth, s * 21, 79, -3); upA.rotation.z = s * 0.08; body.add(upA);
         body.add(D.mesh(THREE, new THREE.SphereGeometry(4.1, 14, 10), cloth, s * 22, 64, -2));
         body.add(D.mesh(THREE, new THREE.CylinderGeometry(3.6, 3.2, 28, 14), skinM, s * 21.5, 62, 12).rotateX(Math.PI / 2));
         body.add(D.mesh(THREE, D.rbox(THREE, 6, 3, 9, 1.4), skinM, s * 21.5, 62, 28));
-        body.add(D.mesh(THREE, D.rbox(THREE, 16, 12, 40, 4), dk, s * 9, 48, 20));
-        body.add(D.mesh(THREE, new THREE.CylinderGeometry(5, 4.4, 42, 14), dk, s * 9, 24, 38));
-        body.add(D.mesh(THREE, D.rbox(THREE, 11, 5, 22, 2), dk, s * 9, 3, 46));
       });
 
       // head: ellipsoid (centre H, radii R)
       const H = V(0, 120, 2), R = V(9, 11, 10.5);
+      D.seatedDetails(THREE,body,cloth,dk,skinM,[21.5,62,28]);
       const head = D.mesh(THREE, D.headGeometry(), skinM, H.x, H.y, H.z);
       head.scale.set(R.x, R.y, R.z); scene.add(head);
       const face = D.faceDetails(0xe7bf9f); face.position.copy(H); face.scale.set(0.95, 0.98, 1); scene.add(face);
