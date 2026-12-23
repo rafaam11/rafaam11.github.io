@@ -472,6 +472,48 @@
           leadCaption: 'HoloLens extension (2024–2025, ended) — digital twin, tracked instruments and image display demo'
         }
       },
+      // Web-only one-minute film (scripts/film/); excluded from the PDF source digest.
+      film: {
+        path: 'assets/films/surgical-navigation.mp4',
+        poster: 'assets/films/surgical-navigation.webp',
+        durationSeconds: 60,
+        ko: {
+          caption: '1분 소개 영상: 3D 재현(합성 형상)과 실제 화면. 두개골 모델 BodyParts3D, © DBCLS, CC BY 4.0',
+          alt: '팬텀 실험용 수술실에서 추적 도구로 두개골 모형을 겨누고 화면으로 위치를 확인하는 3D 재현 영상',
+          cues: [
+            { start: 0.5, end: 4.8, text: '수술 내비게이션 — 팬텀 실험 환경' },
+            { start: 5, end: 9.3, text: '영상, 환자, 도구, 공간 표시가 따로 놓여 있었습니다' },
+            { start: 9.5, end: 13.8, text: '정합 상태와 데이터 흐름도 확인하기 어려웠습니다' },
+            { start: 14, end: 18.5, text: '광학 추적기가 마커의 위치를 실시간으로 읽습니다' },
+            { start: 18.7, end: 23.2, text: '영상, 환자, 마커, 기구를 하나의 좌표 체인으로 연결합니다' },
+            { start: 23.4, end: 27.9, text: '영상 모델과 팬텀을 정합합니다' },
+            { start: 28.1, end: 32.6, text: '정합 상태를 화면에서 바로 확인합니다' },
+            { start: 32.8, end: 37.3, text: '도구 위치가 단면과 3D 화면에 함께 표시됩니다' },
+            { start: 37.5, end: 41.8, text: 'HoloLens 2 확장은 같은 정보를 공간에 띄웁니다' },
+            { start: 42, end: 47.8, text: 'SMCNavi: 6개 구강악안면 워크플로 구현·시연' },
+            { start: 48, end: 53.8, text: 'HoloLens 팬텀 통합 시험 (2024–2025, 종료)' },
+            { start: 54, end: 59.5, text: '2026년 OprNavi v0.1.0과 OmfsNavi로 재구성' }
+          ]
+        },
+        en: {
+          caption: 'One-minute film: 3D reconstruction (synthetic geometry) and real screens. Skull model BodyParts3D, © DBCLS, CC BY 4.0',
+          alt: 'A 3D reconstruction of a phantom test room where a tracked tool points at a skull phantom and a monitor shows its position',
+          cues: [
+            { start: 0.5, end: 4.8, text: 'Surgical navigation — a phantom test setup' },
+            { start: 5, end: 9.3, text: 'Images, patient, tools and spatial display were disconnected' },
+            { start: 9.5, end: 13.8, text: 'Registration state and data flow were hard to inspect' },
+            { start: 14, end: 18.5, text: 'An optical tracker reads the markers in real time' },
+            { start: 18.7, end: 23.2, text: 'Image, patient, marker and instrument share one transform chain' },
+            { start: 23.4, end: 27.9, text: 'The image model is registered to the phantom' },
+            { start: 28.1, end: 32.6, text: 'Registration state is shown as feedback' },
+            { start: 32.8, end: 37.3, text: 'The tool appears in both section and 3D views' },
+            { start: 37.5, end: 41.8, text: 'A HoloLens 2 extension places it in space' },
+            { start: 42, end: 47.8, text: 'SMCNavi: six oral and maxillofacial workflows, demonstrated' },
+            { start: 48, end: 53.8, text: 'HoloLens phantom integration test (2024–2025, concluded)' },
+            { start: 54, end: 59.5, text: 'Rebuilt in 2026 as OprNavi v0.1.0 and OmfsNavi' }
+          ]
+        }
+      },
       // Web-only 3D figure (js/scenes/smcnavi.js); excluded from the PDF source digest.
       scene3d: {
         name: 'smcnavi',
@@ -805,6 +847,48 @@
           },
           points: ['Tooth landmarks and fracture-surface features', 'Initial alignment to the maxillary arch', 'Fragment pose optimization with CLPSO', 'Surface-distance maps to compare reductions'],
           sceneCaption: 'Fragment reduction optimization concept (synthetic geometry)'
+        }
+      },
+      // Web-only one-minute film (scripts/film/); excluded from the PDF source digest.
+      film: {
+        path: 'assets/films/mandibular-fracture.mp4',
+        poster: 'assets/films/mandibular-fracture.webp',
+        durationSeconds: 60,
+        ko: {
+          caption: '1분 소개 영상: 3D 재현(합성 형상)과 실제 화면. 두개골 모델 BodyParts3D, © DBCLS, CC BY 4.0',
+          alt: '연구실 작업대에서 부러진 하악 모형의 골절편을 상악 치열에 맞추고 표면 거리를 비교하는 3D 재현 영상',
+          cues: [
+            { start: 0.5, end: 4.8, text: '하악골 골절 정복 계획' },
+            { start: 5, end: 9.3, text: '골절편을 맞출 위치 후보는 여럿입니다' },
+            { start: 9.5, end: 13.8, text: '교합을 반영한 재현 가능한 표적이 없었습니다' },
+            { start: 14, end: 18.5, text: '치아 랜드마크를 추출합니다' },
+            { start: 18.7, end: 23.2, text: '골절 단면의 특징점도 찾습니다' },
+            { start: 23.4, end: 27.9, text: '상악 치열궁을 기준으로 골절편을 초기 정렬합니다' },
+            { start: 28.1, end: 32.6, text: 'CLPSO로 골절편 위치를 최적화합니다' },
+            { start: 32.8, end: 37.3, text: '표면 거리 맵으로 정복 결과를 비교합니다' },
+            { start: 37.5, end: 41.8, text: '정복 표적은 교합을 기준으로 정의했습니다' },
+            { start: 42, end: 47.8, text: '특징점, 최적화, 시뮬레이터를 설계했습니다' },
+            { start: 48, end: 53.8, text: '실험, 분석, 논문을 공동으로 이끌었습니다' },
+            { start: 54, end: 59.5, text: 'JIIM 2024 (SCIE Q1) 공동 제1저자' }
+          ]
+        },
+        en: {
+          caption: 'One-minute film: 3D reconstruction (synthetic geometry) and real screens. Skull model BodyParts3D, © DBCLS, CC BY 4.0',
+          alt: 'A 3D reconstruction of a lab bench where a fractured mandible model is fitted to the upper teeth and surface distances are compared',
+          cues: [
+            { start: 0.5, end: 4.8, text: 'Mandibular fracture reduction planning' },
+            { start: 5, end: 9.3, text: 'A fragment can be placed in many candidate positions' },
+            { start: 9.5, end: 13.8, text: 'There was no reproducible, occlusion-based target' },
+            { start: 14, end: 18.5, text: 'Tooth landmarks are extracted' },
+            { start: 18.7, end: 23.2, text: 'Feature points on the fracture surface are found too' },
+            { start: 23.4, end: 27.9, text: 'Fragments are first aligned to the maxillary arch' },
+            { start: 28.1, end: 32.6, text: 'CLPSO then optimizes the fragment position' },
+            { start: 32.8, end: 37.3, text: 'Surface distance maps compare the reductions' },
+            { start: 37.5, end: 41.8, text: 'The reduction target is defined by occlusion' },
+            { start: 42, end: 47.8, text: 'I designed the features, optimization and simulator' },
+            { start: 48, end: 53.8, text: 'I co-led the experiments, analysis and paper' },
+            { start: 54, end: 59.5, text: 'JIIM 2024 (SCIE Q1), co-first author' }
+          ]
         }
       },
       // Web-only 3D figure (js/scenes/ms-frac.js); excluded from the PDF source digest.
@@ -1166,6 +1250,48 @@
             'long-term-direction': { items: ['Mandibular motion from normal occlusion', 'Toward full maxillofacial surgical planning (long-term)', 'Osteotomy, segment, guide planning (design stage, not implemented)', 'OmfsNavi plan.json handoff, compatibility unverified'] }
           },
           sceneCaption: 'Digital occlusion workflow concept (synthetic geometry)'
+        }
+      },
+      // Web-only one-minute film (scripts/film/); excluded from the PDF source digest.
+      film: {
+        path: 'assets/films/digital-occlusion-workflow.mp4',
+        poster: 'assets/films/digital-occlusion-workflow.webp',
+        durationSeconds: 60,
+        ko: {
+          caption: '1분 소개 영상: 3D 재현(합성 형상)과 실제 화면. 두개골 모델 BodyParts3D, © DBCLS, CC BY 4.0',
+          alt: '치과 계획실에서 두개골과 치열 모델에 특징점을 찍고 상·하악을 맞물려 접촉을 확인하는 3D 재현 영상',
+          cues: [
+            { start: 0.5, end: 4.8, text: '디지털 교합 워크플로' },
+            { start: 5, end: 9.3, text: '특징점 앱이 분리되어 참고 이미지와 대조하기 불편했습니다' },
+            { start: 9.5, end: 13.8, text: '교합, 저장, 평가 화면도 나뉘어 있었습니다' },
+            { start: 14, end: 18.5, text: '원본 STL 4개를 작업 모델로 합칩니다' },
+            { start: 18.7, end: 23.2, text: '치아 30개, 악안면 30개의 특징점을 입력합니다' },
+            { start: 23.4, end: 27.9, text: '자동 교합으로 두 악궁을 맞춥니다' },
+            { start: 28.1, end: 32.6, text: '6자유도와 피봇 회전으로 조정합니다' },
+            { start: 32.8, end: 37.3, text: '접촉 상태와 거리를 눈으로 확인합니다' },
+            { start: 37.5, end: 41.8, text: '그라인딩한 뒤 다시 교합하고 평가합니다' },
+            { start: 42, end: 47.8, text: '7단계 워크플로가 동작하는 개발 빌드' },
+            { start: 48, end: 53.8, text: '기술 리드와 메인 개발을 맡았습니다' },
+            { start: 54, end: 59.5, text: '하나의 앱에서 입력부터 리포트까지' }
+          ]
+        },
+        en: {
+          caption: 'One-minute film: 3D reconstruction (synthetic geometry) and real screens. Skull model BodyParts3D, © DBCLS, CC BY 4.0',
+          alt: 'A 3D reconstruction of a dental planning room where landmarks are placed on skull and dental models, the arches are brought together and contact is checked',
+          cues: [
+            { start: 0.5, end: 4.8, text: 'Digital occlusion workflow' },
+            { start: 5, end: 9.3, text: 'Landmarking lived in a separate app, away from its references' },
+            { start: 9.5, end: 13.8, text: 'Occlusion, saving and evaluation screens were split as well' },
+            { start: 14, end: 18.5, text: 'Four source STL files become one working model' },
+            { start: 18.7, end: 23.2, text: 'Thirty dental and thirty facial landmarks are entered' },
+            { start: 23.4, end: 27.9, text: 'Automatic occlusion brings the arches together' },
+            { start: 28.1, end: 32.6, text: 'Position is refined with 6-DOF and pivot controls' },
+            { start: 32.8, end: 37.3, text: 'Contact and distance are visualized' },
+            { start: 37.5, end: 41.8, text: 'After grinding, occlusion and evaluation run again' },
+            { start: 42, end: 47.8, text: 'A development build with a working seven-step workflow' },
+            { start: 48, end: 53.8, text: 'I was technical lead and main developer' },
+            { start: 54, end: 59.5, text: 'From input to report in one application' }
+          ]
         }
       },
       // Web-only 3D figure (js/scenes/occlusion.js); excluded from the PDF source digest.

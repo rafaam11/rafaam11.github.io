@@ -13,7 +13,7 @@ const PDF_SOURCE_SITE = Object.freeze({
 });
 
 // Web-only fields never reach the PDFs, so they stay out of the source digest.
-const WEB_ONLY_PROJECT_FIELDS = Object.freeze(['scene3d', 'web']);
+const WEB_ONLY_PROJECT_FIELDS = Object.freeze(['scene3d', 'film', 'web']);
 
 // Screenshot callouts sit on individual media items (lead, gallery, story media, references), so they are removed at any depth.
 // Image items also carry web-only `width`/`height` (intrinsic pixel size); video items keep none (their size lives in videoPolicy).

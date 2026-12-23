@@ -294,6 +294,7 @@ function copyTask6Surface(targetRoot) {
     'output/pdf',
     'assets/local-review',
     'assets/3d',
+    'assets/films',
     'assets/pipeline',
     'js/scenes',
     'js/vendor'
@@ -316,6 +317,7 @@ function copyTask6Surface(targetRoot) {
     'js/portfolio-render.js',
     'js/scene3d.js',
     'js/nav.js',
+    'js/film-player.js',
     'js/local-media-data.js',
     'js/local-feed.js',
     'js/local-projects.js',
@@ -1798,6 +1800,7 @@ test('Scholar figure renderer skips pending media instead of drawing a placehold
   };
   project.pdfSequence.evidenceId = project.media.lead.id;
   delete project.scene3d;   // the 3D figure is not media; this test covers media placeholders only
+  delete project.film;      // neither is the film
   assert.equal(render.evidenceMediaHtml(project, 'en', '../../', false), '');
   // The generated SVG flow figure is data-driven, not media; strip it before looking for placeholders.
   const withoutFlow = (markup) => markup.replace(/<figure class="sc-figure sc-flow sc-flow-figure">[\s\S]*?<\/figure>/g, '');
@@ -2022,7 +2025,7 @@ test('SMCNavi bilingual dense page renders approved workflows, organisations, me
     assert.match(html, new RegExp(expected.prototype));
     assert.match(html, /surgical-navigation-hololens-demo-01\.mp4/);
     assert.match(html, /surgical-navigation-smcnavi-features-01\.mp4/);
-    assert.equal(count(html, '<figure'), 11, `${locale}: one lead, the 3D figure, eight media figures, and one diagram`);
+    assert.equal(count(html, '<figure'), 12, `${locale}: the unnumbered film, one lead, the 3D figure, eight media figures, and one diagram`);
     assert.equal(count(html, 'class="sc-figure__label"'), 11, `${locale}: every figure has a localized numeric label`);
     assertInOrder(html, Array.from({ length: 11 }, (_, index) => `${expected.figureLabel} ${index + 1}.`), `${locale}: eleven consecutive numeric figure labels`);
     assert.match(html, new RegExp(expected.diagramTitle));
@@ -2695,7 +2698,7 @@ test('digital occlusion story uses headings, captions, controls, and no autoplay
   assert.ok(count(html, '<h2') >= 7);
   assert.match(html, /<video\b(?=[^>]*\bcontrols\b)(?=[^>]*\bpreload="none")/);
   assert.doesNotMatch(html, /\bautoplay\b|\bloop\b/);
-  assert.equal(count(html, '<figcaption>'), 7, 'six media and diagram captions plus the 3D figure');
+  assert.equal(count(html, '<figcaption>'), 8, 'six media and diagram captions plus the 3D figure and the film');
 });
 
 test('Task 5 exporter produces deterministic public-safe project and CV input', () => {
@@ -5554,8 +5557,8 @@ test('dense default case renders header tags, brief, Figure 1, Approach with the
     const web = project.web[locale];
     const ko = locale === 'ko';
     assertInOrder(html, [
-      'sc-case__header', 'sc-case__meta', 'class="sc-tags"', 'class="sc-case__thesis"', 'sc-figure3d', ko ? '그림 1.' : 'Figure 1.', 'class="sc-brief"',
-      ko ? '>문제<' : '>Problem<', ko ? '>한 일<' : '>What I did<', ko ? '>결과<' : '>Result<',
+      'sc-case__header', 'sc-case__meta', 'class="sc-tags"', 'class="sc-case__thesis"', 'sc-film', 'class="sc-brief"',
+      ko ? '>문제<' : '>Problem<', ko ? '>한 일<' : '>What I did<', ko ? '>결과<' : '>Result<', 'sc-figure3d', ko ? '그림 1.' : 'Figure 1.',
       ko ? '<h2>접근</h2>' : '<h2>Approach</h2>', 'class="sc-points"', 'sc-flow-figure', ko ? '그림 2.' : 'Figure 2.', 'sc-gallery', ko ? '그림 3.' : 'Figure 3.', 'sc-related-projects', 'sc-case__links'
     ], `${locale}: dense sequence`);
     const meta = /<p class="sc-case__meta">([\s\S]*?)<\/p>/.exec(html)[1];
@@ -5586,9 +5589,9 @@ test('dense story case keeps all eleven figures, replaces section prose with one
   const escape = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   for (const [locale, figure] of [['ko', '그림'], ['en', 'Figure']]) {
     const html = render.caseStudyHtml(data, project.slug, '../../', false, locale);
-    assert.equal(count(html, '<figure'), 11, `${locale}: lead, 3D, eight media figures, and one diagram`);
+    assert.equal(count(html, '<figure'), 12, `${locale}: unnumbered film, lead, 3D, eight media figures, and one diagram`);
     assertInOrder(html, Array.from({ length: 11 }, (_, index) => `${figure} ${index + 1}.`), `${locale}: consecutive labels`);
-    assertInOrder(html, ['class="sc-tags"', `${figure} 1.`, 'class="sc-brief"', locale === 'ko' ? '<h2>프로젝트 개요</h2>' : '<h2>Project overview</h2>', 'sc-figure3d', 'class="sc-story"', 'sc-case__links'], `${locale}: dense story order`);
+    assertInOrder(html, ['class="sc-tags"', 'sc-film', 'class="sc-brief"', `${figure} 1.`, locale === 'ko' ? '<h2>프로젝트 개요</h2>' : '<h2>Project overview</h2>', 'sc-figure3d', 'class="sc-story"', 'sc-case__links'], `${locale}: dense story order`);
     const overview = html.slice(html.indexOf(locale === 'ko' ? '<h2>프로젝트 개요</h2>' : '<h2>Project overview</h2>'));
     assert.match(overview, /^<h2>[^<]+<\/h2><figure class="sc-figure sc-figure3d"/, `${locale}: no overview summary paragraph`);
     for (const section of project.storySections) {

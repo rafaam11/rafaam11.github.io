@@ -36,7 +36,7 @@
       if(evidence) evidence.insertAdjacentHTML('beforeend',figure('M012',lang,base,local.media)+`<p><a href="${base+(lang==='en'?'en/':'')}news/index.html#news-accas-occlusion-paper-2022">${lang==='ko'?'ACCAS 2022 활동 기록':'ACCAS 2022 activity record'}</a></p>`);
     }
     article.querySelectorAll('.sc-gallery').forEach(g=>{if(!g.querySelector('figure'))g.remove();});
-    article.querySelectorAll('video').forEach(v=>{v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.removeAttribute('autoplay');v.preload='none';});
+    article.querySelectorAll('video:not([data-film])').forEach(v=>{v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.removeAttribute('autoplay');v.preload='none';});
     // Reordering must not leave misleading legacy figure numbers.
     article.querySelectorAll('.sc-figure__label').forEach((n,i)=>{n.textContent=(lang==='ko'?'그림 ':'Figure ')+(i+1)+'. ';});
   }

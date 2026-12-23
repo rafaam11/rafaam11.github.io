@@ -28,6 +28,14 @@ test('first figure follows the header and precedes the summary grid', () => {
         continue;
       }
       assert.ok(rest.startsWith('<figure'), `${slug} ${locale}: figure directly after header`);
+      if (data.projects.find((p) => p.slug === slug).film) {
+        // A film takes the first position without a figure number; Figure 1 follows the brief.
+        assert.ok(rest.startsWith('<figure class="sc-figure sc-film"'), `${slug} ${locale}: film first`);
+        assert.ok(rest.indexOf('sc-brief') > rest.indexOf('</figure>'), `${slug} ${locale}: film before brief`);
+        assert.ok(rest.indexOf('sc-figure__label') > rest.indexOf('sc-brief'), `${slug} ${locale}: numbered figures after brief`);
+        assert.deepEqual(labels(html), labels(html).map((_, i) => i + 1), `${slug} ${locale}: consecutive labels`);
+        continue;
+      }
       const brief = rest.indexOf('sc-brief');
       assert.ok(brief > rest.indexOf('</figure>'), `${slug} ${locale}: figure before brief`);
       const first = rest.slice(0, rest.indexOf('</figure>'));

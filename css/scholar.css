@@ -193,6 +193,12 @@
 .view3d__step-label { min-width: 0; margin-left: .2rem; padding-right: .4rem; overflow: hidden; color: var(--sc-ink); font-size: .8rem; text-overflow: ellipsis; white-space: nowrap; }
 @media print { .view3d canvas, .view3d .lb, .view3d .lead3d, .view3d .readout, .view3d__reset, .view3d__steps, .view3d__hint { display: none !important; } .view3d > img { display: block !important; } }
 
+/* One-minute films: no autoplay; captions come from js/film-player.js. */
+.sc-film video { height: auto; aspect-ratio: 16 / 9; background: #0d1216; }
+.sc-film video::cue { background: rgba(8, 12, 16, .78); color: #fff; font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; line-height: 1.4; }
+@media (max-width: 600px) { .sc-film video::cue { font-size: 14px; } }
+@media print { .sc-film { break-inside: avoid; } }
+
 /* Product-console cases: one dark desktop surface, then a light API-to-application narrative. */
 .sc-case--product-console {
   --pc-console: #131c25;

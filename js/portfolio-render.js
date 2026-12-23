@@ -52,6 +52,12 @@
   // Web-only 3D figure: { name, poster: 'assets/3d/<name>.webp', translations: { ko: { caption, alt }, en } }.
   var scene3dKeys = ['name', 'poster', 'translations'];
   var scene3dNamePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  // Web-only one-minute film: { path, poster, durationSeconds, ko: { caption, alt, cues: [{ start, end, text }] }, en }.
+  var filmKeys = ['path', 'poster', 'durationSeconds', 'ko', 'en'];
+  var filmCopyKeys = ['caption', 'alt', 'cues'];
+  var filmCueKeys = ['start', 'end', 'text'];
+  var filmCueBudget = { ko: 40, en: 80 };
+  var filmReconstructionNote = { ko: /3D 재현/, en: /3D reconstruction/ };
   // Web-only dense case copy (`web`): noun phrases within a per-line budget; PDFs keep the long fields.
   var webCopyKeys = ['thesis', 'tags', 'brief', 'points', 'sections', 'sceneCaption', 'leadCaption'];
   var webBriefKeys = ['problem', 'did', 'result', 'team'];
@@ -157,6 +163,7 @@
     (project && project.applicationTracks || []).forEach(function (track) { surfaces.push(track && track.translations); });
     (project && project.publicResources || []).forEach(function (resource) { surfaces.push(resource && resource.translations); });
     if (project && project.scene3d) surfaces.push(project.scene3d.translations);
+    if (project && project.film) surfaces.push(project.film.ko, project.film.en);
     if (project && project.web) surfaces.push(project.web);
     (project && Array.isArray(project.storySections) ? project.storySections : []).forEach(function (section) {
       surfaces.push(section && section.translations, section && section.diagram && section.diagram.translations);
@@ -824,6 +831,49 @@
     return errors.concat(translationErrors(scene, ['caption', 'alt'], label + ' scene3d'));
   }
 
+  function filmErrors(film, slug) {
+    var label = slug + ' film';
+    if (!film || typeof film !== 'object' || Array.isArray(film)) return [label + ': must be an object.'];
+    var errors = [];
+    function onlyKeys(value, allowed) { return Object.keys(value).every(function (key) { return allowed.indexOf(key) !== -1; }); }
+    if (!onlyKeys(film, filmKeys)) errors.push(label + ': allows only ' + filmKeys.join(', ') + '.');
+    if (film.path !== 'assets/films/' + slug + '.mp4') errors.push(label + ': path must be assets/films/' + slug + '.mp4.');
+    if (film.poster !== 'assets/films/' + slug + '.webp') errors.push(label + ': poster must be assets/films/' + slug + '.webp.');
+    if (!Number.isFinite(film.durationSeconds) || film.durationSeconds < 58 || film.durationSeconds > 62) errors.push(label + ': durationSeconds must be 58-62.');
+    ['ko', 'en'].forEach(function (locale) {
+      var copy = film[locale];
+      if (!copy || typeof copy !== 'object' || !onlyKeys(copy, filmCopyKeys)) {
+        errors.push(label + ' ' + locale + ': must contain only ' + filmCopyKeys.join(', ') + '.');
+        return;
+      }
+      ['caption', 'alt'].forEach(function (key) {
+        if (typeof copy[key] !== 'string' || !copy[key].trim()) errors.push(label + ' ' + locale + ': missing ' + key + '.');
+      });
+      if (!filmReconstructionNote[locale].test(copy.caption || '')) errors.push(label + ' ' + locale + ': caption must state that the 3D is a reconstruction.');
+      if (!Array.isArray(copy.cues) || !copy.cues.length) {
+        errors.push(label + ' ' + locale + ': cues must be a nonempty array.');
+        return;
+      }
+      var previousEnd = 0;
+      copy.cues.forEach(function (cue, index) {
+        var name = label + ' ' + locale + ' cue ' + (index + 1);
+        if (!cue || typeof cue !== 'object' || !onlyKeys(cue, filmCueKeys) || !Number.isFinite(cue.start) || !Number.isFinite(cue.end)) {
+          errors.push(name + ': must be { start, end, text }.');
+          return;
+        }
+        if (typeof cue.text !== 'string' || !cue.text.trim() || cue.text.length > filmCueBudget[locale]) errors.push(name + ': text must be 1-' + filmCueBudget[locale] + ' characters.');
+        if (cue.end - cue.start < 3.5 - 1e-6) errors.push(name + ': must stay on screen for at least 3.5 seconds.');
+        if (cue.start < previousEnd || cue.end > film.durationSeconds) errors.push(name + ': overlaps the previous cue or runs past the film.');
+        previousEnd = cue.end;
+      });
+    });
+    function times(locale) {
+      return JSON.stringify((film[locale] && Array.isArray(film[locale].cues) ? film[locale].cues : []).map(function (cue) { return cue && [cue.start, cue.end]; }));
+    }
+    if (times('ko') !== times('en')) errors.push(label + ': ko and en cues must share the same times.');
+    return errors;
+  }
+
   function webErrors(project, slug) {
     var web = project.web;
     var label = slug + ' web';
@@ -1208,6 +1258,7 @@
             seenSceneNames.push(project.scene3d.name);
           }
         }
+        if (project.film !== undefined) errors = errors.concat(filmErrors(project.film, slug));
         if (project.web !== undefined) errors = errors.concat(webErrors(project, slug));
         if (slug === 'ai-build-lab') {
           if (!Array.isArray(project.subcases) || project.subcases.length !== aiBuildLabSubcaseKeys.length) {
@@ -1309,6 +1360,16 @@
     var visual = '<div class="view3d" data-scene="' + escapeHtml(scene.name) + '"><img src="' + escapeHtml(assetHref(base, scene.poster)) +
       '" alt="' + escapeHtml(sceneCopy.alt) + '" width="1600" height="1000"' + (eager ? '' : ' loading="lazy"') + ' decoding="async"></div>';
     return figureHtml(visual, pageCopy[normalized].figure + ' ' + figureNumber + '.', captionOverride || sceneCopy.caption, 'sc-figure3d', ' data-scene3d="' + escapeHtml(scene.name) + '"');
+  }
+
+  // One-minute film directly under the case header. It carries no figure number, so "Figure N" links stay valid;
+  // js/film-player.js adds the captions from the same record.
+  function filmFigureHtml(film, slug, locale, base) {
+    if (!film || filmErrors(film, slug).length) return '';
+    var copy = film[localeOf(locale)];
+    return '<figure class="sc-figure sc-film"><video controls playsinline preload="none" width="1920" height="1080" data-film="' + escapeHtml(slug) +
+      '" poster="' + escapeHtml(assetHref(base, film.poster)) + '" aria-label="' + escapeHtml(copy.alt) + '"><source src="' + escapeHtml(assetHref(base, film.path)) +
+      '" type="video/mp4"></video><figcaption>' + escapeHtml(copy.caption) + '</figcaption></figure>';
   }
 
   function mediaPreload(item) {
@@ -2241,8 +2302,9 @@
     var hasStory = Boolean(sourceProject && Array.isArray(sourceProject.storySections) && sourceProject.storySections.length);
     // Dense default layout with an image lead and a 3D scene: the 3D figure is Figure 1 above the brief and the lead image joins the gallery.
     var sceneFirst = Boolean(webCopy && !isConsole && !hasStory && lead && sourceProject.media && isApprovedImage(sourceProject.media.lead));
+    var film = sourceProject ? filmFigureHtml(sourceProject.film, slug, normalized, base) : '';
     // Eager only when the 3D poster is the first visual.
-    var sceneFigure = sourceProject ? scene3dFigureHtml(sourceProject.scene3d, normalized, base, isConsole || sceneFirst ? 1 : (lead ? 2 : 1), webCopy && webCopy.sceneCaption, sceneFirst || (!lead && !isConsole)) : '';
+    var sceneFigure = sourceProject ? scene3dFigureHtml(sourceProject.scene3d, normalized, base, isConsole || sceneFirst ? 1 : (lead ? 2 : 1), webCopy && webCopy.sceneCaption, !film && (sceneFirst || (!lead && !isConsole))) : '';
     if (sceneFirst && !sceneFigure) sceneFirst = false;
     var afterSceneFigure = sceneFirst ? 2 : (lead ? 2 : 1) + (sceneFigure ? 1 : 0);
     var header = '<header class="sc-case__header"><h1>' + title + '</h1>' +
@@ -2265,7 +2327,7 @@
       var consoleLimits = webCopy ? '' : '<section class="sc-case__section sc-product-limits" data-product-console-section="limits"><h2>' + escapeHtml(copy.limits) + '</h2><p>' +
         escapeHtml(project.limitation) + '</p><p>' + escapeHtml(project.teamResult) + '</p></section>';
       return '<article class="sc-case sc-case--product-console" data-case="' + escapeHtml(project.slug) + '" data-case-layout="product-console">' +
-        (webCopy ? denseHeader + webBriefHtml(webCopy, normalized) : header) +
+        (webCopy ? denseHeader + film + webBriefHtml(webCopy, normalized) : header + film) +
         productConsoleHistoryHtml(sourceProject, normalized, consoleWebSections) + consoleScene +
         productConsoleDesktopHtml(sourceProject, modules[0], normalized, base, mediaOffset, consoleWebSections) +
         productConsoleApiHtml(sourceProject, modules[1], normalized, mediaOffset, consoleWebSections) + tracks +
@@ -2274,7 +2336,8 @@
           ' · <a href="' + escapeHtml(contactHref) + '">' + escapeHtml(copy.contact) + '</a></p></article>';
     }
     if (webCopy) {
-      var denseOpen = '<article class="sc-case" data-case="' + escapeHtml(project.slug) + '">' + denseHeader + (sceneFirst ? sceneFigure : lead) + webBriefHtml(webCopy, normalized);
+      var denseOpen = '<article class="sc-case" data-case="' + escapeHtml(project.slug) + '">' + denseHeader +
+        (film ? film + webBriefHtml(webCopy, normalized) + (sceneFirst ? sceneFigure : lead) : (sceneFirst ? sceneFigure : lead) + webBriefHtml(webCopy, normalized));
       var denseClose = relatedProjectsHtml(data, sourceProject, normalized, base, isFile) + links + '</article>';
       if (hasStory) {
         var webSections = webCopy.sections || {};
@@ -2317,14 +2380,14 @@
       var firstStoryFigure = afterSceneFigure;
       var projectOverviewSection = '<section class="sc-case__section"><h2>' + escapeHtml(copy.projectOverview) + '</h2><p>' +
         escapeHtml(project.summary) + '</p>' + sceneFigure + '</section>';
-      return '<article class="sc-case" data-case="' + escapeHtml(project.slug) + '">' + header + lead + problemSection +
+      return '<article class="sc-case" data-case="' + escapeHtml(project.slug) + '">' + header + film + lead + problemSection +
         projectOverviewSection + storySectionsHtml(sourceProject, normalized, base, firstStoryFigure, 'before-standard') +
         roleSection + evidenceSection + limitSection +
         storySectionsHtml(sourceProject, normalized, base,
           firstStoryFigure + storyFigureCount(sourceProject, 'before-standard'), 'after-standard') +
         relatedProjectsHtml(data, sourceProject, normalized, base, isFile) + links + '</article>';
     }
-    return '<article class="sc-case" data-case="' + escapeHtml(project.slug) + '">' + header + lead + problemSection + approach +
+    return '<article class="sc-case" data-case="' + escapeHtml(project.slug) + '">' + header + film + lead + problemSection + approach +
       roleSection + evidenceSection + limitSection +
       caseGalleryHtml(project, normalized, base, afterSceneFigure) +
       subcasesHtml(project, normalized) +
@@ -2384,6 +2447,7 @@
     relatedProjectsHtml: relatedProjectsHtml,
     caseStudyHtml: caseStudyHtml,
     scene3dFigureHtml: scene3dFigureHtml,
+    filmFigureHtml: filmFigureHtml,
     mountAll: mountAll
   };
 });

@@ -117,21 +117,33 @@ test('case renderer orders the first visual above the brief and numbers the gall
       assert.equal((html.match(/class="sc-figure sc-figure3d"/g) || []).length, 1, `${slug} ${locale}: one 3D figure`);
       assert.ok(html.includes(`<div class="view3d" data-scene="${name}"><img src="../../assets/3d/${name}.webp"`), `${slug} ${locale}: poster`);
       const at = html.indexOf('sc-figure3d');
-      if (imageLeadScene.includes(slug)) {
-        // 3D is Figure 1, directly after the header and before the brief; the lead image moved into the gallery
+      if (imageLeadScene.includes(slug) && !data.projects.find((p) => p.slug === slug).film) {
+        // Without a film, 3D is Figure 1 directly after the header, above the brief and eager
         assert.ok(at > html.indexOf('</header>') && at < html.indexOf('sc-brief'), `${slug} ${locale}: 3D figure above the brief`);
         assert.match(html.match(/<figure\b[\s\S]*?<\/figure>/)[0], new RegExp(`${figure} 1\\.`));
         assert.doesNotMatch(html.match(/<figure class="sc-figure sc-figure3d"[\s\S]*?<\/figure>/)[0], /loading="lazy"/, `${slug} ${locale}: figure 1 is eager`);
+      } else if (imageLeadScene.includes(slug)) {
+        // The film opens the page without a number; 3D stays Figure 1, below the brief and lazy; the lead image moved into the gallery
+        const film = html.indexOf('sc-film');
+        const brief = html.indexOf('class="sc-brief"');
+        const approach = html.indexOf(locale === 'ko' ? '<h2>접근</h2>' : '<h2>Approach</h2>');
+        assert.ok(film > html.indexOf('</header>') && film < brief, `${slug} ${locale}: film above the brief`);
+        assert.ok(at > brief && at < approach, `${slug} ${locale}: 3D figure between the brief and Approach`);
+        const scene = html.match(/<figure class="sc-figure sc-figure3d"[\s\S]*?<\/figure>/)[0];
+        assert.match(scene, new RegExp(`${figure} 1\\.`));
+        assert.match(scene, /loading="lazy"/, `${slug} ${locale}: figure 1 is below the film, so it is lazy`);
       } else {
         const approachStart = html.indexOf(locale === 'ko' ? '<h2>접근</h2>' : '<h2>Approach</h2>');
         assert.ok(approachStart > 0 && at > approachStart && at < html.indexOf('</section>', approachStart), `${slug} ${locale}: 3D figure inside Approach`);
       }
     }
     const html = render.caseStudyHtml(data, 'mandibular-fracture', '../../', false, locale);
-    const figures = html.match(/<figure\b[\s\S]*?<\/figure>/g);
+    const [film, ...figures] = html.match(/<figure\b[\s\S]*?<\/figure>/g);
+    assert.match(film, /class="sc-figure sc-film"/);
+    assert.doesNotMatch(film, /sc-figure__label/, `${locale}: the film has no figure number`);
     assert.match(figures[0], /class="sc-figure sc-figure3d"/);
     assert.match(figures[0], new RegExp(`${figure} 1\\.`));
-    assert.match(figures[0], /<div class="view3d" data-scene="ms-frac"><img src="\.\.\/\.\.\/assets\/3d\/ms-frac\.webp" alt="[^"]+" width="1600" height="1000" decoding="async"><\/div>/);
+    assert.match(figures[0], /<div class="view3d" data-scene="ms-frac"><img src="\.\.\/\.\.\/assets\/3d\/ms-frac\.webp" alt="[^"]+" width="1600" height="1000" loading="lazy" decoding="async"><\/div>/);
     assert.match(figures[1], new RegExp(`${figure} 2\\.`));
     assert.match(figures[1], /sc-flow-figure/);
     assert.match(figures[2], new RegExp(`${figure} 3\.`));

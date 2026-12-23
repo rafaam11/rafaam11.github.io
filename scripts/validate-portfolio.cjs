@@ -69,6 +69,11 @@ const scene3dEngineRelativePath = 'js/scene3d.js';
 const scene3dVendorFiles = ['three-r128.min.js'];
 const maxScene3dScriptBytes = 400 * 1024;
 const maxScene3dPosterBytes = 3 * 1024 * 1024;
+const filmPlayerRelativePath = 'js/film-player.js';
+const filmPolicy = Object.freeze({
+  maxBytes: 14 * 1024 * 1024, targetDurationSeconds: 60, toleranceSeconds: 2, width: 1920, height: 1080, requireNoAudio: false, requireFastStart: true
+});
+const maxFilmPosterBytes = 400 * 1024;
 const proseLocalPathPatterns = [
   /[a-z]:[\\/][^\s|]*/i,
   /\\\\[^\\/\s|]+[\\/][^\s|]*/i,
@@ -1055,6 +1060,7 @@ function projectPublicText(project) {
   }
   surfaces.push(project?.pdfSequence?.diagram?.translations);
   surfaces.push(project?.scene3d?.translations);
+  surfaces.push(project?.film?.ko, project?.film?.en);
   surfaces.push(project?.web);
   let text = collectPublicStrings(surfaces).join('\n');
   for (let index = 0; index < 6; index += 1) {
@@ -2272,6 +2278,54 @@ function scene3dAssetErrors(rootDir, candidate = data) {
   return errors;
 }
 
+// Declared films: [{ owner: <case slug>, path, poster }].
+function filmDeclarations(candidate = data) {
+  return (candidate?.projects || []).filter((project) => project?.film)
+    .map((project) => ({ owner: project.slug, path: project.film.path, poster: project.film.poster }));
+}
+
+function pageHasFilm(file, candidate = data) {
+  const match = /^projects\/([a-z0-9-]+)\/$/.exec(file.route || '');
+  return Boolean(match) && filmDeclarations(candidate).some((item) => item.owner === match[1]);
+}
+
+function filmAssetErrors(rootDir, candidate = data) {
+  const errors = [];
+  const declarations = filmDeclarations(candidate);
+  const directory = path.join(rootDir, 'assets', 'films');
+  const names = fs.existsSync(directory) ? fs.readdirSync(directory) : [];
+  if (!declarations.length && !names.length) return errors;
+  if (!fs.existsSync(path.join(rootDir, ...filmPlayerRelativePath.split('/')))) errors.push(`${filmPlayerRelativePath}: missing film caption script.`);
+  if (!names.includes('LICENSES.md')) errors.push('assets/films/LICENSES.md: missing licence record for the films.');
+  const { webpSize, metadataLeaks } = require('./activity-media.cjs');
+  const declared = new Set(['LICENSES.md']);
+  for (const declaration of declarations) {
+    const label = `${declaration.owner} film`;
+    const videoName = `${declaration.owner}.mp4`;
+    const posterName = `${declaration.owner}.webp`;
+    declared.add(videoName).add(posterName);
+    if (!names.includes(videoName)) errors.push(`${label}: missing assets/films/${videoName}.`);
+    else {
+      const filePath = path.join(directory, videoName);
+      for (const error of approvedMp4Errors(filePath, filmPolicy)) errors.push(`assets/films/${videoName}: ${error}`);
+      const buffer = fs.readFileSync(filePath);
+      const movie = (mp4Boxes(buffer) || []).find((box) => box.type === 'moov');
+      const children = movie && mp4Boxes(buffer, movie.dataStart, movie.end);
+      if (!children || !mp4TrackInfo(buffer, children).handlerTypes.includes('soun')) errors.push(`assets/films/${videoName}: film must contain its music track.`);
+    }
+    if (!names.includes(posterName)) errors.push(`${label}: missing assets/films/${posterName}.`);
+    else {
+      const buffer = fs.readFileSync(path.join(directory, posterName));
+      const size = webpSize(buffer);
+      if (!size) errors.push(`assets/films/${posterName}: poster must be a decodable WebP image.`);
+      if (buffer.length > maxFilmPosterBytes) errors.push(`assets/films/${posterName}: poster is ${buffer.length} bytes; the budget is ${maxFilmPosterBytes}.`);
+      for (const leak of metadataLeaks(buffer, 'webp')) errors.push(`assets/films/${posterName}: poster must be metadata-stripped (${leak}).`);
+    }
+  }
+  for (const name of names.filter((item) => !declared.has(item))) errors.push(`assets/films/${name}: undeclared film file.`);
+  return errors;
+}
+
 function pageDependencyErrors(file, html, parsedTags) {
   const errors = [];
   const relativePath = toPosix(file.relativePath);
@@ -2287,6 +2341,7 @@ function pageDependencyErrors(file, html, parsedTags) {
     // A page with a declared 3D figure loads the engine and its scene right after the renderer; others must not.
     const sceneName = pageScene3dName(file);
     if (sceneName) requiredScripts.splice(3, 0, `${base}js/scene3d.js`, `${base}js/scenes/${sceneName}.js`);
+    if (pageHasFilm(file)) requiredScripts.push(`${base}${filmPlayerRelativePath}`);
   }
   if (hasActivityOverlay) {
     if (!requiredScripts.includes(`${base}js/portfolio-data.js`)) requiredScripts.push(`${base}js/portfolio-data.js`);
@@ -2610,6 +2665,7 @@ function validatePortfolio(rootDir) {
   errors.push(...evidenceDirectoryErrors(rootDir));
   errors.push(...pdfArtifactErrors(rootDir));
   errors.push(...scene3dAssetErrors(rootDir));
+  errors.push(...filmAssetErrors(rootDir));
   errors.push(...pipelineThumbErrors(rootDir));
 
   for (const file of publicPortfolioFiles(rootDir)) {
@@ -2680,6 +2736,8 @@ module.exports = {
   pageScene3dName,
   scene3dDeclarations,
   scene3dAssetErrors,
+  filmDeclarations,
+  filmAssetErrors,
   pipelineThumbErrors,
   parseEvidenceRegister,
   readEvidenceRegister,
