@@ -1498,6 +1498,48 @@
           sceneCaption: 'Coil navigation concept (synthetic geometry)'
         }
       },
+      // Web-only one-minute film (scripts/film/); excluded from the PDF source digest.
+      film: {
+        path: 'assets/films/rtms-navigation.mp4',
+        poster: 'assets/films/rtms-navigation.webp',
+        durationSeconds: 60,
+        ko: {
+          caption: '1분 소개 영상: 3D 재현(합성 형상)과 실제 화면',
+          alt: 'rTMS 치료실에서 추적된 코일을 머리 모형의 표적에 맞추고 과녁 화면으로 확인하는 3D 재현 영상',
+          cues: [
+            { start: 0.5, end: 4.8, text: 'rTMS 코일 내비게이션' },
+            { start: 5, end: 9.3, text: '영상, 트래커, 태블릿, 로봇의 좌표계가 제각각이었습니다' },
+            { start: 9.5, end: 13.8, text: '검증 가능한 하나의 흐름이 필요했습니다' },
+            { start: 14, end: 18.5, text: '랜드마크로 머리와 영상을 맞춥니다' },
+            { start: 18.7, end: 23.2, text: 'ICP로 표면 정합을 이어 갑니다' },
+            { start: 23.4, end: 27.9, text: '과녁 뷰로 표적을 조준합니다' },
+            { start: 28.1, end: 32.6, text: '거리와 기울기를 안내합니다' },
+            { start: 32.8, end: 37.3, text: '추적된 코일이 표적에 맞춰집니다' },
+            { start: 37.5, end: 41.8, text: '영상, 정합, 표적, 세션을 단계별로 진행합니다' },
+            { start: 42, end: 47.8, text: '화면 흐름, 정합 엔진, 좌표 체인을 리드했습니다' },
+            { start: 48, end: 53.8, text: '일부 화면 모듈은 동료와 함께 만들었습니다' },
+            { start: 54, end: 59.5, text: '라이선스 배포 빌드 납품, 2026년 8월 고객사 이관' }
+          ]
+        },
+        en: {
+          caption: 'One-minute film: 3D reconstruction (synthetic geometry) and real screens',
+          alt: 'A 3D reconstruction of an rTMS room where a tracked coil is aligned to a target on a head phantom and checked on a bullseye view',
+          cues: [
+            { start: 0.5, end: 4.8, text: 'rTMS coil navigation' },
+            { start: 5, end: 9.3, text: 'Image, tracker, tablet and robot each used their own coordinates' },
+            { start: 9.5, end: 13.8, text: 'They needed one verifiable flow' },
+            { start: 14, end: 18.5, text: 'Landmarks align the head with the image' },
+            { start: 18.7, end: 23.2, text: 'ICP continues with surface registration' },
+            { start: 23.4, end: 27.9, text: 'A bullseye view guides the aim' },
+            { start: 28.1, end: 32.6, text: 'It shows distance and tilt' },
+            { start: 32.8, end: 37.3, text: 'The tracked coil is aligned to the target' },
+            { start: 37.5, end: 41.8, text: 'Image, registration, target and session run in gated steps' },
+            { start: 42, end: 47.8, text: 'I led the screen flow, registration engine and transform chain' },
+            { start: 48, end: 53.8, text: 'Some screen modules were built with a colleague' },
+            { start: 54, end: 59.5, text: 'Licensed build delivered; handed over in August 2026' }
+          ]
+        }
+      },
       // Web-only 3D figure (js/scenes/neuro.js); excluded from the PDF source digest.
       scene3d: {
         name: 'neuro',
@@ -1594,6 +1636,48 @@
           },
           points: ['Far range: merged point clouds → STL-referenced ICP', 'Near range: chest/abdomen ROI depth → breathing waveform', 'Raw recording for measured fps, σ, valid-pixel ratio', 'Default exposure saturates IR at 0.5 m', 'Cold-start σ up to 1.7× worse', 'Gating and CT registration (planned): next stage'],
           sceneCaption: 'Surface-guided breathing tracking concept (synthetic geometry)'
+        }
+      },
+      // Web-only one-minute film (scripts/film/); excluded from the PDF source digest.
+      film: {
+        path: 'assets/films/respiratory-surface-guidance.mp4',
+        poster: 'assets/films/respiratory-surface-guidance.webp',
+        durationSeconds: 60,
+        ko: {
+          caption: '1분 소개 영상: 3D 재현(합성 형상)과 실제 화면, 실측 자료',
+          alt: '센서 검증실에서 3D 깊이 센서들이 흉부 모형을 거리별로 재고 호흡 파형을 그리는 3D 재현 영상',
+          cues: [
+            { start: 0.5, end: 4.8, text: '표면유도 호흡추적 — 광학 파트' },
+            { start: 5, end: 9.3, text: '촬영과 피부 마킹 없이 위치와 호흡을 파악해야 합니다' },
+            { start: 9.5, end: 13.8, text: '먼저 센서별 거리와 정확도 근거가 필요했습니다' },
+            { start: 14, end: 18.5, text: '센서 5종을 5개 거리에서 55회 측정했습니다' },
+            { start: 18.7, end: 23.2, text: '연속 녹화로 fps, 편차, 유효 픽셀을 쟀습니다' },
+            { start: 23.4, end: 27.9, text: '먼 거리에서는 점군을 기준 모델에 정합합니다' },
+            { start: 28.1, end: 32.6, text: '가까운 거리에서는 흉부와 복부의 깊이를 읽습니다' },
+            { start: 32.8, end: 37.3, text: '깊이 변화가 호흡 파형이 됩니다' },
+            { start: 37.5, end: 41.8, text: '흉부와 복부의 호흡 파형을 정량화했습니다' },
+            { start: 42, end: 47.8, text: '검증 도구 DtDepthScan을 개발했습니다' },
+            { start: 48, end: 53.8, text: '재현성 ±0.05 mm, 편차는 50프레임에서 수렴' },
+            { start: 54, end: 59.5, text: '다음 단계: 게이팅(계획), CT 정합(계획)' }
+          ]
+        },
+        en: {
+          caption: 'One-minute film: 3D reconstruction (synthetic geometry), real screens and measurements',
+          alt: 'A 3D reconstruction of a sensor test room where depth sensors measure a torso phantom at several distances and a breathing waveform is drawn',
+          cues: [
+            { start: 0.5, end: 4.8, text: 'Surface-guided respiratory tracking — the optical part' },
+            { start: 5, end: 9.3, text: 'Position and breathing must be read without imaging or skin marks' },
+            { start: 9.5, end: 13.8, text: 'Evidence on range and accuracy per sensor had to come first' },
+            { start: 14, end: 18.5, text: 'Five sensors, five distances, 55 runs' },
+            { start: 18.7, end: 23.2, text: 'Raw recordings gave measured fps, deviation and valid pixels' },
+            { start: 23.4, end: 27.9, text: 'At long range, point clouds are registered to a reference' },
+            { start: 28.1, end: 32.6, text: 'At close range, chest and abdomen depth is read' },
+            { start: 32.8, end: 37.3, text: 'Depth change becomes a breathing waveform' },
+            { start: 37.5, end: 41.8, text: 'Chest and abdominal waveforms were quantified' },
+            { start: 42, end: 47.8, text: 'I built DtDepthScan, the validation tool' },
+            { start: 48, end: 53.8, text: 'Repeatability ±0.05 mm; deviation settles by 50 frames' },
+            { start: 54, end: 59.5, text: 'Next stage: gating (planned) and CT registration (planned)' }
+          ]
         }
       },
       // Web-only 3D figure (js/scenes/sgrt-poc.js); excluded from the PDF source digest.
