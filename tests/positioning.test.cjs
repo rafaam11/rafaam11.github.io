@@ -5,25 +5,12 @@ const render = require('../js/portfolio-render.js');
 
 const clone = () => structuredClone(data);
 
-test('project groups show a technology line on Projects but not on Home', () => {
-  for (const locale of ['ko', 'en']) {
-    const groups = render.projectGroupsHtml(data, '../', true, locale);
-    assert.equal((groups.match(/class="sc-project__tech"/g) || []).length, data.projects.length);
-    assert.match(groups, /3D Slicer, Open3D|Python, Open3D, OpenCV/);
-    assert.doesNotMatch(groups, /sc-project__facts/);
-    assert.doesNotMatch(render.homeProjectGalleryHtml(data, './', true, locale), /sc-project__tech/);
-  }
-});
-
-test('tier slugs set the order of cases inside a group', () => {
+test('tier slugs must list exactly the cases of the tier', () => {
   const value = clone();
   const tier = value.tiers[0];
   const members = value.projects.filter((project) => project.tier === tier.key).map((project) => project.slug);
   tier.slugs = members.slice().reverse();
   assert.deepEqual(render.validatePortfolioData(value), []);
-  const html = render.projectGroupsHtml(value, '../', true, 'en');
-  const section = html.split('<section').find((part) => part.includes(`data-tier="${tier.key}"`));
-  assert.deepEqual([...section.matchAll(/data-project="([^"]+)"/g)].map((match) => match[1]), tier.slugs);
   tier.slugs = members.slice(1);
   assert.match(render.validatePortfolioData(value).join('\n'), /slugs/);
 });
@@ -62,19 +49,11 @@ test('Home hero separates the current role from the research direction', () => {
   const cv = JSON.parse(fs.readFileSync(path.join(root, 'data/public-cv.json'), 'utf8'));
   for (const locale of ['ko', 'en']) {
     const html = pages[locale];
-    const order = ['sc-intro__role', 'sc-intro__keywords', 'sc-intro__lede', 'sc-intro__affiliation', 'sc-intro__collab', 'sc-intro__links', 'sc-intro__direction'].map((name) => html.indexOf(`class="${name}"`));
+    const order = ['sc-intro__role', 'sc-intro__lede', 'sc-intro__direction', 'sc-intro__links'].map((name) => html.indexOf(`class="${name}"`));
     assert.ok(order.every((index, i) => index > 0 && (i === 0 || index > order[i - 1])), `${locale} hero order ${order}`);
     const direction = html.match(/<p class="sc-intro__direction">([\s\S]*?)<\/p>/)[1];
     for (const term of cv.interests[locale]) assert.ok(direction.includes(term), `${locale} direction ${term}`);
-    // Research-direction terms stay out of the current-expertise list.
-    const expertise = html.match(/<dl class="sc-capabilities">[\s\S]*?<\/dl>/)[0];
-    for (const term of cv.interests[locale]) assert.ok(!expertise.includes(term), `${locale} expertise lists research direction ${term}`);
-    assert.match(html, locale === 'ko' ? /<h2 id="implementation-title">기술 영역<\/h2>/ : /<h2 id="implementation-title">Technical areas<\/h2>/);
-    assert.match(html, locale === 'ko' ? /㈜디지트랙 연구원 · 소프트웨어 R&amp;D/ : /Research Engineer · Software R&amp;D, DIGITRACK Inc\./);
     assert.doesNotMatch(html, /hero-kicker/);
-    // Selected publications link to their case pages when the CV names one.
-    assert.match(html, /data-portfolio="home-highlights"|publications-title/);
-    assert.match(html.match(/<section aria-labelledby="publications-title">[\s\S]*?<\/section>/)[0], /projects\/mandibular-fracture\//);
   }
 });
 
@@ -113,8 +92,8 @@ test('page titles, descriptions and footer carry the positioning', () => {
   const expected = {
     'index.html': ['김진민 · 수술 로보틱스·컴퓨터비전 R&amp;D', '수술 내비게이션, 3D 정합, 광학 추적, XR, 로봇 통합을 개발하는 R&amp;D 엔지니어 김진민의 연구와 프로젝트.'],
     'en/index.html': ['Jinmin Kim · Robotics &amp; Computer Vision R&amp;D', 'Jinmin Kim is an R&amp;D engineer in surgical navigation, 3D registration, optical tracking, XR and robot integration, growing toward surgical robotics.'],
-    'projects/index.html': [null, '수술 로보틱스·내비게이션, 컴퓨터비전·3D 공간 컴퓨팅, XR, 로보틱스, AI 빌드 랩으로 묶은 프로젝트입니다.'],
-    'en/projects/index.html': [null, 'Projects in surgical navigation, computer vision and 3D spatial computing, XR, robotics, and an AI build lab, each with role and public evidence.'],
+    'projects/index.html': [null, '김진민이 참여한 수술 내비게이션, 의료 정합, XR, 로봇 프로젝트 전체 목록입니다.'],
+    'en/projects/index.html': [null, 'Every project Jinmin Kim has worked on in surgical navigation, medical registration, XR, and robotics.'],
     'cv/index.html': [null, '수술 로보틱스·컴퓨터비전 R&amp;D 엔지니어 김진민의 학력, 경력, 연구 실적, 특허, 수상.'],
     'en/cv/index.html': [null, 'Public CV of Jinmin Kim, robotics and computer vision R&amp;D engineer: education, experience, publications, patents, and awards.'],
     'contact/index.html': [null, '수술 내비게이션·3D 비전 공동연구와 연구 협력 문의 방법입니다.'],

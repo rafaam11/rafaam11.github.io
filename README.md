@@ -4,35 +4,19 @@ Jinmin Kim의 연구자풍 포트폴리오입니다. 수술 로보틱스·컴퓨
 
 **URL:** https://rafaam11.github.io
 
-공개 정보 구조는 `Home / News / Projects / CV / Contact`이며, 한국어는 루트, 영어는 `/en/`에 둡니다. 두 언어는 브라우저 감지 없이 대응 URL로 직접 전환되고 `file://` 미리보기도 지원합니다.
+공개 정보 구조는 `Home / News / Projects / CV / Contact`이고 메뉴에서 별도 레포의 블로그로 연결되며, 한국어는 루트, 영어는 `/en/`에 둡니다. 두 언어는 브라우저 감지 없이 대응 URL로 직접 전환되고 `file://` 미리보기도 지원합니다.
 
-## 공개 프로젝트와 역량
+## 공개 프로젝트
 
-**Surgical Robotics & Navigation**
+프로젝트 페이지는 전체 수행 프로젝트를 표 하나로 보여 주고(`projectTable`), 다음 5개만 상세 페이지를 둡니다.
 
 1. Oral and Maxillofacial Surgical Navigation (SMCNavi → OprNavi → OmfsNavi)
 2. Maxillofacial Digital Occlusion Workflow
-3. rTMS Coil Navigation Software (NeuroPilot)
-4. Mandibular Fracture Reduction Optimization
+3. Mandibular Fracture Reduction Optimization
+4. OMFS VR — Multi-user surgical consultation
+5. AI Build Lab
 
-**Computer Vision & 3D Spatial Computing**
-
-5. SKADI Desktop App & API
-6. Surface-guided Respiratory Tracking (SGRT)
-
-**XR & Spatial Visualization**
-
-7. OMFS VR — Multi-user surgical consultation
-
-**Robotics & Automation**
-
-8. Multi-sensor Registration for an Autonomous Forklift
-
-**AI Build Lab**
-
-9. AI Build Lab
-
-다섯 역량 스택(기술 영역)은 별도 라우트 없이 Home에 표시됩니다: Surgical Navigation & Optical Tracking, 3D Registration & Computer Vision, XR & Spatial Computing, Robot Vision & Sensor Integration, Product Engineering with AI. 연구 방향(Surgical Robotics, Physical AI 등)은 기술 영역과 분리해 Home의 연구 방향 줄과 CV에만 씁니다.
+Home은 대표 프로젝트 이미지 4개, 논문 한 줄, 최근 소식 3줄로 구성합니다. 연구 주제는 Home의 한 줄과 CV에만 씁니다.
 
 실제 이미지·영상은 [공개 근거 레지스터](assets/projects/EVIDENCE_REGISTER.md)에 등록하고 승인된 파생본만 `assets/projects/<slug>/`에 둡니다. 프로젝트별 한국어·영어 PDF는 `assets/pdfs/`에 생성되고, 공개 안전 이력서 PDF(국문·영문)는 생성 대상이 아니라 추적되는 원본으로 `assets/cv/`에 있습니다. PDF 입력 내보내기와 생성기는 각각 `scripts/export-portfolio-data.cjs`, `scripts/generate-portfolio-pdfs.py`입니다.
 
@@ -40,7 +24,7 @@ Jinmin Kim의 연구자풍 포트폴리오입니다. 수술 로보틱스·컴퓨
 
 - 개인이 소유한 문제·결정·구현·검증과 팀 결과를 분리합니다.
 - 기여율 퍼센트나 검증되지 않은 생산성·임상·운영 효과를 쓰지 않습니다.
-- 승인된 기관·제품 실명만 쓰고, 타인의 이름·연구비·문서 번호·원본 경로는 노출하지 않습니다.
+- 협력 기관은 유형으로만 쓰고(삼성서울병원 제외), 타인의 이름·연구비·문서 번호·원본 경로는 노출하지 않습니다.
 - AI는 정체성이 아니라 구현 증폭 수단으로 설명합니다.
 
 ## 로컬 실행과 검증
@@ -56,7 +40,7 @@ git diff --check
 
 ## 공개 파일과 비공개 제작 자료
 
-공개 clone에는 승인된 페이지·사진·영상·PDF와 공개 전용 `data/activity-media.json`(schema 2)만 둡니다. `docs/`는 현재 포지셔닝·가독성 명세 2개, `assets/img/`는 favicon과 프로필 WEBP만 허용합니다. 비공개 문서, 원본, 검토 시트, 원본 경로·해시, M-ID 원장은 저장소와 HTTP 웹 루트 밖에 보관합니다. `.gitignore`와 검증기는 강제 추가된 금지 파일도 검사하지만, `.gitignore`가 과거 커밋을 지우지는 않습니다.
+공개 clone에는 승인된 페이지·사진·영상·PDF와 공개 전용 `data/activity-media.json`(schema 2)만 둡니다. 설계 문서(`docs/`)는 두지 않으며, `assets/img/`는 favicon과 프로필 WEBP만 허용합니다. 비공개 문서, 원본, 검토 시트, 원본 경로·해시, M-ID 원장은 저장소와 HTTP 웹 루트 밖에 보관합니다. `.gitignore`와 검증기는 강제 추가된 금지 파일도 검사하지만, `.gitignore`가 과거 커밋을 지우지는 않습니다.
 
 원본 없는 clone에서도 다음 검사를 실행할 수 있습니다. Node.js, Python과 PyMuPDF, ffmpeg/ffprobe가 필요합니다.
 

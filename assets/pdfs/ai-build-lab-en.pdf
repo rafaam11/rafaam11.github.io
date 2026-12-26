@@ -29,7 +29,7 @@ endobj
 <<
 /Annots [ 3 0 R ] /Contents 38 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 37 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
-/FormXob.7ada26aa6ceee50d0905497a2acb0f66 4 0 R
+/FormXob.5f8b0fffb0eebdf0512e05a0aee9e2d9 4 0 R
 >>
 >> /Rotate 0 
   /Trans <<
@@ -81,7 +81,7 @@ endobj
 <<
 /Annots [ 8 0 R ] /Contents 40 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 37 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
-/FormXob.804136391111cc1718f7866cb799fe3c 9 0 R /FormXob.e19fe1578db628ad831d28108955cd73 10 0 R
+/FormXob.2c8c1a588475b53158e8caa5590dfdb7 9 0 R /FormXob.84c2576b08604fcb0381b123508c91ca 10 0 R
 >>
 >> /Rotate 0 
   /Trans <<
@@ -116,7 +116,7 @@ endobj
 <<
 /Annots [ 12 0 R ] /Contents 41 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 37 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
-/FormXob.8ac5307c27e0594a6fe5d9e4e53d3726 13 0 R /FormXob.b85b8a7f434a15ae7694e0d7066212a8 14 0 R
+/FormXob.9334a5c261d74a7419ab59679237fecd 13 0 R /FormXob.d9f5c2a48185bcd7be6d6e05cefcb0e2 14 0 R
 >>
 >> /Rotate 0 
   /Trans <<
@@ -143,7 +143,7 @@ endobj
 <<
 /Annots [ 16 0 R ] /Contents 42 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 37 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
-/FormXob.bb481a2c26305dfe28b457c3562fae95 17 0 R
+/FormXob.455e5f80138669f501d96573c98d6888 17 0 R
 >>
 >> /Rotate 0 
   /Trans <<
@@ -162,42 +162,42 @@ endobj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/rafaam11/multi-cli-work)
->> /Border [ 0 0 0 ] /Rect [ 48 553.8898 154.2488 569.3898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 48 639.8898 154.2488 655.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 21 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/rafaam11/harness-manager)
->> /Border [ 0 0 0 ] /Rect [ 48 533.8898 169.0276 549.3898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 48 619.8898 169.0276 635.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 22 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/rafaam11/view-anything)
->> /Border [ 0 0 0 ] /Rect [ 48 513.8898 155.0142 529.3898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 48 599.8898 155.0142 615.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 23 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/rafaam11/public-transportation-info)
->> /Border [ 0 0 0 ] /Rect [ 48 493.8898 161.0305 509.3898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 48 579.8898 161.0305 595.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 24 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (mailto:uiop3847@naver.com)
->> /Border [ 0 0 0 ] /Rect [ 48 410.8898 141.5852 426.3898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 48 496.8898 141.5852 512.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 25 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://rafaam11.github.io)
->> /Border [ 0 0 0 ] /Rect [ 48 390.8898 128.2212 406.3898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 48 476.8898 128.2212 492.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 26 0 obj
@@ -864,7 +864,7 @@ BT 1 0 0 1 48 521.8898 Tm /F2+0 10 Tf 12 TL (\(multi-cli-work, harness-manager, 
 BT 1 0 0 1 48 505.8898 Tm /F2+0 10 Tf 12 TL (personal apps \(deck, bolt, jk-video-editor\) through the same problem-to-product loop.) Tj T* ET
 q
 467.8363 0 0 300 63.71967 183.8898 cm
-/FormXob.7ada26aa6ceee50d0905497a2acb0f66 Do
+/FormXob.5f8b0fffb0eebdf0512e05a0aee9e2d9 Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 163.3898 Tm /F2+0 8.5 Tf 10.2 TL (Figure 1. multi-cli-work v1.24 \(captured 2026.07\): one project opens CLI and agent sessions alongside git status and worktrees.) Tj T* ET
@@ -882,7 +882,7 @@ endstream
 endobj
 39 0 obj
 <<
-/Length 7345
+/Length 7375
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -1054,13 +1054,13 @@ n 48 256.8898 m 547.2756 256.8898 l S
 .101961 .101961 .101961 rg
 BT 1 0 0 1 48 222.8898 Tm /F3+0 14 Tf 16.8 TL (Verification and evidence ledger) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 198.8898 Tm /F2+0 10 Tf 12 TL (Screens from a released multi-cli-work build and from harness-manager and view-anything \(demo or) Tj T* ET
+BT 1 0 0 1 48 198.8898 Tm /F2+0 10 Tf 12 TL (Public releases \(as of 2026-12-27: multi-cli-work v1.90.0, view-anything v0.27.0, harness-manager v5.3.1\),) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 182.8898 Tm /F2+0 10 Tf 12 TL (synthetic data\), together with the repositories, tests, and releases of the four public applications \(the three) Tj T* ET
+BT 1 0 0 1 48 182.8898 Tm /F2+0 10 Tf 12 TL (screens with demo or synthetic data, together with the repositories, tests, and releases of the four public) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 166.8898 Tm /F2+0 10 Tf 12 TL (private apps are in private repositories and not linked\), provide public-safe evidence; private knowledge data) Tj T* ET
+BT 1 0 0 1 48 166.8898 Tm /F2+0 10 Tf 12 TL (applications \(the three private apps are in private repositories and not linked\), provide public-safe evidence;) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 150.8898 Tm /F2+0 10 Tf 12 TL (is excluded.) Tj T* ET
+BT 1 0 0 1 48 150.8898 Tm /F2+0 10 Tf 12 TL (private knowledge data is excluded.) Tj T* ET
 .101961 .101961 .101961 rg
 BT 1 0 0 1 48 121.8898 Tm /F3+0 11 Tf 13.2 TL (Public product proof) Tj T* ET
 .333333 .333333 .333333 rg
@@ -1089,13 +1089,13 @@ BT 1 0 0 1 530.7705 17 Tm /F2+0 7.5 Tf 9 TL (3 / 6) Tj T* ET
 BT 1 0 0 1 415.3925 17 Tm /F2+0 7.5 Tf 9 TL (uiop3847@naver.com) Tj T* ET
 q
 468.2927 0 0 300 63.49145 463.8898 cm
-/FormXob.804136391111cc1718f7866cb799fe3c Do
+/FormXob.2c8c1a588475b53158e8caa5590dfdb7 Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 443.3898 Tm /F2+0 8.5 Tf 10.2 TL (Figure 2. Four panes in one project: pull-request review, a document, and two terminals) Tj T* ET
 q
 468.2927 0 0 300 63.49145 125.8898 cm
-/FormXob.e19fe1578db628ad831d28108955cd73 Do
+/FormXob.84c2576b08604fcb0381b123508c91ca Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 105.3898 Tm /F2+0 8.5 Tf 10.2 TL (Figure 3. One prompt sent to several selected sessions at once) Tj T* ET
@@ -1123,13 +1123,13 @@ BT 1 0 0 1 530.7705 17 Tm /F2+0 7.5 Tf 9 TL (4 / 6) Tj T* ET
 BT 1 0 0 1 415.3925 17 Tm /F2+0 7.5 Tf 9 TL (uiop3847@naver.com) Tj T* ET
 q
 468.2927 0 0 300 63.49145 463.8898 cm
-/FormXob.8ac5307c27e0594a6fe5d9e4e53d3726 Do
+/FormXob.9334a5c261d74a7419ab59679237fecd Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 443.3898 Tm /F2+0 8.5 Tf 10.2 TL (Figure 4. Changed files and diffs are read in the app, then handed to an agent review) Tj T* ET
 q
 499.2756 0 0 280.8425 48 145.0472 cm
-/FormXob.b85b8a7f434a15ae7694e0d7066212a8 Do
+/FormXob.d9f5c2a48185bcd7be6d6e05cefcb0e2 Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 124.5472 Tm /F2+0 8.5 Tf 10.2 TL (Figure 5. The common tab of harness-manager's This PC view lists skills, instructions, and environment items with their Claude) Tj T* ET
@@ -1140,7 +1140,7 @@ endstream
 endobj
 42 0 obj
 <<
-/Length 2879
+/Length 2984
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -1159,7 +1159,7 @@ BT 1 0 0 1 530.7705 17 Tm /F2+0 7.5 Tf 9 TL (5 / 6) Tj T* ET
 BT 1 0 0 1 415.3925 17 Tm /F2+0 7.5 Tf 9 TL (uiop3847@naver.com) Tj T* ET
 q
 499.2756 0 0 280.8425 48 483.0472 cm
-/FormXob.bb481a2c26305dfe28b457c3562fae95 Do
+/FormXob.455e5f80138669f501d96573c98d6888 Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 462.5472 Tm /F2+0 8.5 Tf 10.2 TL (Figure 6. view-anything with two point clouds \(scan-a, scan-b\) in one scene and the filter and rigid ICP registration panel open.) Tj T* ET
@@ -1180,26 +1180,29 @@ BT 1 0 0 1 48 324.0472 Tm /F2+0 10 Tf 12 TL (maintainability metrics are claimed
 BT 1 0 0 1 48 295.0472 Tm /F3+0 11 Tf 13.2 TL (Limitations) Tj T* ET
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 275.0472 Tm /F2+0 10 Tf 12 TL (Never expose private knowledge-system source data or claim unverified user or productivity metrics.) Tj T* ET
-.333333 .333333 .333333 rg
-BT 1 0 0 1 48 259.0472 Tm /F2+0 10 Tf 12 TL (In-house company tools live in private repositories, so they are listed in the CV only and are not used as) Tj T* ET
-.333333 .333333 .333333 rg
-BT 1 0 0 1 48 243.0472 Tm /F2+0 10 Tf 12 TL (evidence here.) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 214.0472 Tm /F3+0 11 Tf 13.2 TL (Privacy and metric boundary) Tj T* ET
+BT 1 0 0 1 48 246.0472 Tm /F3+0 11 Tf 13.2 TL (Privacy and metric boundary) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 194.0472 Tm /F2+0 10 Tf 12 TL (Exclude private knowledge data and unverified user or productivity metrics.) Tj T* ET
+BT 1 0 0 1 48 226.0472 Tm /F2+0 10 Tf 12 TL (Exclude private knowledge data and unverified user or productivity metrics.) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 165.0472 Tm /F3+0 11 Tf 13.2 TL (Collaboration boundary) Tj T* ET
+BT 1 0 0 1 48 197.0472 Tm /F3+0 11 Tf 13.2 TL (Collaboration boundary) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 145.0472 Tm /F2+0 10 Tf 12 TL (AI amplifies implementation; people own context, architecture, acceptance criteria, review, and release) Tj T* ET
+BT 1 0 0 1 48 177.0472 Tm /F2+0 10 Tf 12 TL (AI amplifies implementation; people own context, architecture, acceptance criteria, review, and release) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 129.0472 Tm /F2+0 10 Tf 12 TL (decisions.) Tj T* ET
+BT 1 0 0 1 48 161.0472 Tm /F2+0 10 Tf 12 TL (decisions.) Tj T* ET
+.101961 .101961 .101961 RG
+.9 w
+n 48 129.0472 m 547.2756 129.0472 l S
+.101961 .101961 .101961 rg
+BT 1 0 0 1 48 95.04724 Tm /F3+0 14 Tf 16.8 TL (Implementation technologies) Tj T* ET
+.333333 .333333 .333333 rg
+BT 1 0 0 1 48 71.04724 Tm /F2+0 10 Tf 12 TL (Electron \001 React \001 TypeScript \001 Tauri \001 Rust \001 Node.js \001 Cloudflare \001 GitHub Actions \001 Agent workflows) Tj T* ET
  
 endstream
 endobj
 43 0 obj
 <<
-/Length 2688
+/Length 2297
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -1216,46 +1219,39 @@ BT 1 0 0 1 48 17 Tm /F2+0 7.5 Tf 9 TL (AI Build Lab - Tools I Needed, Built and 
 BT 1 0 0 1 530.7705 17 Tm /F2+0 7.5 Tf 9 TL (6 / 6) Tj T* ET
 .101961 .337255 .858824 rg
 BT 1 0 0 1 415.3925 17 Tm /F2+0 7.5 Tf 9 TL (uiop3847@naver.com) Tj T* ET
+.101961 .101961 .101961 rg
+BT 1 0 0 1 48 752.8898 Tm /F3+0 11 Tf 13.2 TL (Primary capability) Tj T* ET
+.333333 .333333 .333333 rg
+BT 1 0 0 1 48 732.8898 Tm /F2+0 10 Tf 12 TL (Product Engineering with AI) Tj T* ET
 .101961 .101961 .101961 RG
 .9 w
-n 48 749.8898 m 547.2756 749.8898 l S
+n 48 700.8898 m 547.2756 700.8898 l S
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 715.8898 Tm /F3+0 14 Tf 16.8 TL (Implementation technologies) Tj T* ET
-.333333 .333333 .333333 rg
-BT 1 0 0 1 48 691.8898 Tm /F2+0 10 Tf 12 TL (Electron \001 React \001 TypeScript \001 Tauri \001 Rust \001 Node.js \001 Cloudflare \001 GitHub Actions \001 Agent workflows) Tj T* ET
+BT 1 0 0 1 48 666.8898 Tm /F3+0 14 Tf 16.8 TL (Registered public evidence) Tj T* ET
+.101961 .337255 .858824 rg
+BT 1 0 0 1 48 643.8898 Tm /F2+0 9.5 Tf 11.4 TL (multi-cli-work repository) Tj T* ET
+n 48 641.8898 m 154.2488 641.8898 l S
+.101961 .337255 .858824 rg
+BT 1 0 0 1 48 623.8898 Tm /F2+0 9.5 Tf 11.4 TL (harness-manager repository) Tj T* ET
+n 48 621.8898 m 169.0276 621.8898 l S
+.101961 .337255 .858824 rg
+BT 1 0 0 1 48 603.8898 Tm /F2+0 9.5 Tf 11.4 TL (view-anything repository) Tj T* ET
+n 48 601.8898 m 155.0142 601.8898 l S
+.101961 .337255 .858824 rg
+BT 1 0 0 1 48 583.8898 Tm /F2+0 9.5 Tf 11.4 TL (Daegu bus app repository) Tj T* ET
+n 48 581.8898 m 161.0305 581.8898 l S
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 666.8898 Tm /F3+0 11 Tf 13.2 TL (Primary capability) Tj T* ET
+BT 1 0 0 1 48 561.8898 Tm /F3+0 11 Tf 13.2 TL (What to bring) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 646.8898 Tm /F2+0 10 Tf 12 TL (Product Engineering with AI) Tj T* ET
-.101961 .101961 .101961 RG
-.9 w
-n 48 614.8898 m 547.2756 614.8898 l S
-.101961 .101961 .101961 rg
-BT 1 0 0 1 48 580.8898 Tm /F3+0 14 Tf 16.8 TL (Registered public evidence) Tj T* ET
-.101961 .337255 .858824 rg
-BT 1 0 0 1 48 557.8898 Tm /F2+0 9.5 Tf 11.4 TL (multi-cli-work repository) Tj T* ET
-n 48 555.8898 m 154.2488 555.8898 l S
-.101961 .337255 .858824 rg
-BT 1 0 0 1 48 537.8898 Tm /F2+0 9.5 Tf 11.4 TL (harness-manager repository) Tj T* ET
-n 48 535.8898 m 169.0276 535.8898 l S
-.101961 .337255 .858824 rg
-BT 1 0 0 1 48 517.8898 Tm /F2+0 9.5 Tf 11.4 TL (view-anything repository) Tj T* ET
-n 48 515.8898 m 155.0142 515.8898 l S
-.101961 .337255 .858824 rg
-BT 1 0 0 1 48 497.8898 Tm /F2+0 9.5 Tf 11.4 TL (Daegu bus app repository) Tj T* ET
-n 48 495.8898 m 161.0305 495.8898 l S
-.101961 .101961 .101961 rg
-BT 1 0 0 1 48 475.8898 Tm /F3+0 11 Tf 13.2 TL (What to bring) Tj T* ET
+BT 1 0 0 1 48 541.8898 Tm /F2+0 10 Tf 12 TL (Share the problem, data or sensors, target validation, and schedule. We can define coordinate and evidence) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 455.8898 Tm /F2+0 10 Tf 12 TL (Share the problem, data or sensors, target validation, and schedule. We can define coordinate and evidence) Tj T* ET
-.333333 .333333 .333333 rg
-BT 1 0 0 1 48 439.8898 Tm /F2+0 10 Tf 12 TL (boundaries together.) Tj T* ET
+BT 1 0 0 1 48 525.8898 Tm /F2+0 10 Tf 12 TL (boundaries together.) Tj T* ET
 .101961 .337255 .858824 rg
-BT 1 0 0 1 48 414.8898 Tm /F2+0 9.5 Tf 11.4 TL (uiop3847@naver.com) Tj T* ET
-n 48 412.8898 m 141.5852 412.8898 l S
+BT 1 0 0 1 48 500.8898 Tm /F2+0 9.5 Tf 11.4 TL (uiop3847@naver.com) Tj T* ET
+n 48 498.8898 m 141.5852 498.8898 l S
 .101961 .337255 .858824 rg
-BT 1 0 0 1 48 394.8898 Tm /F2+0 9.5 Tf 11.4 TL (rafaam11.github.io) Tj T* ET
-n 48 392.8898 m 128.2212 392.8898 l S
+BT 1 0 0 1 48 480.8898 Tm /F2+0 9.5 Tf 11.4 TL (rafaam11.github.io) Tj T* ET
+n 48 478.8898 m 128.2212 478.8898 l S
  
 endstream
 endobj
@@ -1301,10 +1297,10 @@ xref
 0001100485 00000 n 
 0001100579 00000 n 
 0001103597 00000 n 
-0001110994 00000 n 
-0001112175 00000 n 
-0001113563 00000 n 
-0001116494 00000 n 
+0001111024 00000 n 
+0001112205 00000 n 
+0001113593 00000 n 
+0001116629 00000 n 
 trailer
 <<
 /ID 
@@ -1316,5 +1312,5 @@ trailer
 /Size 44
 >>
 startxref
-1119234
+1118978
 %%EOF

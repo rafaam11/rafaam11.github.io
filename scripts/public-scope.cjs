@@ -4,13 +4,12 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { publicSchemaErrors } = require('./activity-media-schema.cjs');
 const { privateFixture } = require('./private-paths.cjs');
-const publicDocs = new Set(['docs/superpowers/specs/2026-09-28-scholar-readability-design.md', 'docs/superpowers/specs/2026-09-29-positioning-design.md', 'docs/superpowers/specs/2026-10-30-3d-figures-design.md', 'docs/superpowers/specs/2026-10-31-dense-pages-design.md', 'docs/superpowers/specs/2026-11-06-readability-redesign-design.md']);
 const publicImages = new Set(['assets/img/favicon.ico', 'assets/img/profile_square.webp']);
 const mediaPattern = /\.(?:png|jpe?g|webp|gif|svg|ico|mp4|mov|m4v|heic|heif|pdf|mp3|wav|webm)$/i;
 
 function forbiddenPath(file) {
   const value = file.replace(/\\/g, '/');
-  if (value.startsWith('docs/') && !publicDocs.has(value)) return true;
+  if (value.startsWith('docs/')) return true;
   if (value.startsWith('assets/img/') && !publicImages.has(value)) return true;
   return /(?:^|\/)(?:\.claude|\.codex|\.agents|\.vscode|\.idea|\.superpowers|\.worktrees|worktrees|node_modules|private|originals|raw|review|backups|__pycache__)(?:\/|$)/i.test(value)
     || /^assets\/usermedia(?:\/|$)|^data\/activity-media-ids\.json$/i.test(value)
@@ -50,8 +49,6 @@ function registeredMedia(read) {
   for (const match of (read('js/portfolio-data.js') || '').matchAll(/assets\/3d\/[a-z0-9-]+\.webp/g)) allowed.add(match[0]);
   // Project films and their posters are declared as film records and verified by the portfolio validator.
   for (const match of (read('js/portfolio-data.js') || '').matchAll(/assets\/films\/[a-z0-9-]+\.(?:mp4|webp)/g)) allowed.add(match[0]);
-  // Home pipeline thumbnails are allowed only while scripts/pipeline-thumbs.cjs (their generator) lists them.
-  for (const match of (read('scripts/pipeline-thumbs.cjs') || '').matchAll(/assets\/pipeline\/stage-[1-5]\.webp/g)) allowed.add(match[0]);
   // Authored CV PDF raster fallbacks are also referenced and verified by the CV validator.
   for (const file of ['cv/index.html', 'en/cv/index.html']) for (const match of (read(file) || '').matchAll(/(?:assets|output)\/[a-zA-Z0-9_./-]+\.(?:png|jpg|webp|pdf)/g)) allowed.add(match[0]);
   return allowed;

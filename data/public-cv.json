@@ -10,41 +10,31 @@
       "ko": {
         "displayName": "김진민",
         "headline": "수술 로보틱스·컴퓨터비전 R&D 엔지니어 — 수술 내비게이션 · 3D 정합 · 광학 추적 · XR · 로봇 통합",
-        "summary": "의료영상·3D 정합·광학 추적을 연구용 소프트웨어와 로봇 비전 시스템으로 구현해 온 로보틱스·컴퓨터비전 R&D 엔지니어입니다. DGIST에서 컴퓨터 보조 수술과 정합을 연구했고, 삼성서울병원과 3년 이상 공동 R&D로 디지털 수술계획·XR·수술 내비게이션을 개발했습니다. 요구사항 협의, 평가 기준·데이터 품질 검토와 현장 통합까지 맡아 왔습니다. 연구 방향은 수술 로보틱스, Physical AI, Surgical AI, 3D Vision, 로봇 인지, 멀티모달 인지, 공간 지능입니다.",
+        "summary": "의료영상·3D 정합·광학 추적을 연구용 소프트웨어와 로봇 비전 시스템으로 구현해 온 로보틱스·컴퓨터비전 R&D 엔지니어입니다. DGIST에서 컴퓨터 보조 수술과 정합을 연구했고, 삼성서울병원과 3년 이상 공동 R&D로 디지털 수술계획·XR·수술 내비게이션을 개발했습니다. 요구사항 협의와 시스템 통합도 맡아 왔습니다. 연구 방향은 공간과 시간 정보를 함께 다루는 실시간 3D 인지와 Real-to-Sim입니다.",
         "brief": [
           "의료영상·3D 정합·광학 추적을 연구용 소프트웨어와 로봇 비전 시스템으로 구현",
-          "삼성서울병원 3년+ 공동 R&D(디지털 수술계획·XR·수술 내비게이션) · 요구사항 협의·평가 기준·현장 통합"
+          "삼성서울병원 3년+ 공동 R&D(디지털 수술계획·XR·수술 내비게이션) · 요구사항 협의·시스템 통합"
         ]
       },
       "en": {
         "displayName": "Jinmin Kim",
         "headline": "Robotics & Computer Vision R&D Engineer — Surgical Navigation, 3D Registration, Optical Tracking, XR, Robotics Integration",
-        "summary": "Robotics and computer vision R&D engineer translating medical imaging, 3D registration, and optical tracking into research software and robot vision systems. I researched computer-assisted surgery and registration at DGIST and have collaborated with Samsung Medical Center for over three years on digital surgical planning, XR, and surgical navigation. My responsibilities also cover requirements discussions, evaluation criteria and data-quality review, and field integration. Research interests: Surgical Robotics, Physical AI, Surgical AI, 3D Vision, Robot Perception, Multimodal Perception and Spatial Intelligence.",
+        "summary": "Robotics and computer vision R&D engineer translating medical imaging, 3D registration, and optical tracking into research software and robot vision systems. I researched computer-assisted surgery and registration at DGIST and have collaborated with Samsung Medical Center for over three years on digital surgical planning, XR, and surgical navigation. I also handle requirements discussions and system integration. Research interests: real-time 3D perception over space and time, and Real-to-Sim.",
         "brief": [
           "Medical imaging, 3D registration and optical tracking built into research software and robot vision systems",
-          "3+ years of joint R&D with Samsung Medical Center (digital surgical planning, XR, surgical navigation) · requirements, evaluation criteria, field integration"
+          "3+ years of joint R&D with Samsung Medical Center (digital surgical planning, XR, surgical navigation) · requirements, system integration"
         ]
       }
     }
   },
   "interests": {
     "ko": [
-      "수술 로보틱스",
-      "Physical AI",
-      "Surgical AI",
-      "3D 비전",
-      "로봇 인지",
-      "멀티모달 인지",
-      "공간 지능"
+      "공간과 시간 정보를 함께 다루는 실시간 3D 인지",
+      "Real-to-Sim"
     ],
     "en": [
-      "Surgical Robotics",
-      "Physical AI",
-      "Surgical AI",
-      "3D Vision",
-      "Robot Perception",
-      "Multimodal Perception",
-      "Spatial Intelligence"
+      "Real-time 3D perception over space and time",
+      "Real-to-Sim"
     ]
   },
   "contacts": [
@@ -130,40 +120,36 @@
             "ko": {
               "title": "광학식 3차원 위치추적 소프트웨어",
               "items": [
-                "자체 광학식 3차원 위치추적장치 SKADI의 API·Viewer 소프트웨어 개발·유지보수 — 광학 마커 추적·캘리브레이션·좌표계 변환·3D 시각화·수술도구 추적, 국내 수술내비게이션 기업·연구기관 납품 제품군의 SW 계층을 담당합니다.",
-                "트래커 설치·사용 안내·원격 기술지원과 API 빌드·배포를 맡고, 재현 경로·조치·잔여 이슈를 문서화했습니다."
+                "자체 광학식 3차원 위치추적장치 SKADI의 앱·API를 개발하고 유지보수합니다. 광학 마커 추적, 캘리브레이션, 좌표계 변환, 3D 시각화, 수술도구 추적을 다룹니다."
               ],
               "rows": [
                 {
-                  "project": "SKADI 앱·API",
-                  "slug": "skadi-tracking-software",
+                  "project": "광학 추적 소프트웨어 (SKADI)",
                   "period": "2023.02–",
                   "did": [
-                    "API·Viewer 개발·유지보수",
+                    "앱·API 개발·유지보수",
                     "캘리브레이션·좌표 변환",
-                    "빌드·배포·기술지원"
+                    "3D 시각화"
                   ],
-                  "result": "납품 제품군의 SW 계층"
+                  "result": "자사 제품"
                 }
               ]
             },
             "en": {
               "title": "Optical 3D Tracking Software",
               "items": [
-                "Develop and maintain the API and Viewer of the in-house optical 3D tracker SKADI — optical marker tracking, calibration, coordinate transformation, 3D visualisation and surgical tool tracking; the software layer of a product line supplied to Korean surgical-navigation companies and research institutes.",
-                "Provided tracker installation guidance, remote technical support, and API builds and releases; documented reproduction steps, actions taken, and unresolved issues."
+                "Develop and maintain the app and API of the in-house optical 3D tracker SKADI: optical marker tracking, calibration, coordinate transformation, 3D visualisation, and surgical tool tracking."
               ],
               "rows": [
                 {
-                  "project": "SKADI app and API",
-                  "slug": "skadi-tracking-software",
+                  "project": "Optical tracking software (SKADI)",
                   "period": "2023.02–",
                   "did": [
-                    "API and Viewer development",
+                    "App and API development",
                     "Calibration and transforms",
-                    "Builds, releases, support"
+                    "3D visualisation"
                   ],
-                  "result": "Software layer of a shipped product line"
+                  "result": "Company product"
                 }
               ]
             }
@@ -174,24 +160,18 @@
             "ko": {
               "title": "수술내비게이션 · 의료 R&D — 삼성서울병원 장기 공동연구",
               "items": [
-                "삼성서울병원 구강악안면외과와 3년 이상 협업 — 2023년부터 격주 임상 미팅을 이어오며 정부과제 2건과 개발용역 1건을 메인 실무로 수행했습니다.",
+                "삼성서울병원 구강악안면외과와 3년 이상 공동연구를 이어 오고 있습니다.",
                 "수술계획 → AI 보조 계획 → XR 상담 → 수술내비게이션으로 이어지는 구강악안면 디지털 수술 워크플로우를 단계별 소프트웨어로 연결했습니다.",
                 "2026.03–현재 삼성서울병원 연구진과 구강악안면 디지털 교합 워크플로우를 공동 개발. 기술 리드·메인 개발자로 Custom App 아키텍처, end-to-end UI/UX, 특징점·교합 엔진 통합, 평가·내보내기 파이프라인을 담당하며 연구진 검증을 진행 중.",
                 "디지털 교합 워크플로우에 AI 기반 3D 해부학적 특징점 검출 모델을 통합해 수술계획·정합 단계와 연결했습니다.",
-                "병원에서 사용 중인 3D Slicer 기반 수술내비게이션 통합 소프트웨어를 전담 개발했습니다 (CT·환자·트래커·수술도구 좌표 정합·캘리브레이션, 6종 악안면 수술 워크플로, HoloLens 2·Meta Quest 통합).",
-                "rTMS 코일 내비게이션 시스템(NeuroPilot) 주도 개발 — 코일 위치 디지털트윈 가시화 (보건의료 정부과제).",
-                "저선량 C-Arm 3차원 내비게이션 — C-Arm 영상과 3차원 내비게이션 워크플로를 연결하고 담당 기능 범위를 구현했습니다.",
-                "방사선치료용 3차원 표면유도 호흡추적과 4DCT 정합 담당 (한국전기연구원 대형과제, 2026.06 - ).",
-                "한국전기연구원·한국기계연구원 등 연구기관 개발용역 다수 수행.",
-                "연구진·협력사와 요구사항, 데이터 형식·좌표계, 통신·정합 책임을 협의하고 시험절차·성적서 초안·연차 및 결과보고 자료를 준비했습니다.",
-                "NeuroPilot의 거리·RMSE·CSV 비교 기능을 구현한 뒤 기준 좌표의 정의·품질을 검토해 재측정을 요청했습니다. 평가 도구 구현과 최종 정확도 검증은 구분합니다."
+                "3D Slicer 기반 수술내비게이션 통합 소프트웨어를 전담 개발했습니다(CT·환자·트래커·수술도구 좌표 정합·캘리브레이션, 6종 악안면 수술 워크플로, HoloLens 2 통합).",
+                "rTMS 코일 내비게이션 개발을 주도했습니다(의료 정부과제).",
+                "저선량 C-Arm 3차원 내비게이션에서 담당 기능을 구현했습니다(의료 정부과제).",
+                "방사선치료용 3차원 표면유도 호흡추적을 담당합니다(의료 정부과제, 2026.06 - )."
               ],
               "keywords": [
-                "삼성서울병원 구강악안면외과 3년+ 협업",
-                "격주 임상 미팅",
-                "정부과제 2·개발용역 1 메인 실무",
-                "연구기관 개발용역 다수",
-                "요구사항·좌표계·시험절차·보고 자료"
+                "삼성서울병원 구강악안면외과 3년+ 공동연구",
+                "의료 정부과제"
               ],
               "rows": [
                 {
@@ -201,9 +181,9 @@
                   "did": [
                     "3D Slicer 통합 SW 전담 개발",
                     "좌표 정합·캘리브레이션",
-                    "6종 워크플로·HoloLens 2·Meta Quest"
+                    "6종 워크플로·HoloLens 2"
                   ],
-                  "result": "병원에서 사용 중"
+                  "result": "연구 프로토타입"
                 },
                 {
                   "project": "디지털 교합 워크플로우",
@@ -217,57 +197,48 @@
                   "result": "연구진 검증 진행 중"
                 },
                 {
-                  "project": "NeuroPilot rTMS 내비게이션",
-                  "slug": "rtms-navigation",
+                  "project": "rTMS 코일 내비게이션",
                   "period": "2024.07–2026.08",
                   "did": [
                     "주도 개발",
-                    "코일 위치 디지털트윈 가시화",
-                    "정량평가 도구(평가 브랜치)"
+                    "코일 위치 가시화"
                   ],
-                  "result": "보건의료 정부과제"
+                  "result": "의료 정부과제"
                 },
                 {
                   "project": "저선량 C-Arm 3D 내비게이션",
-                  "period": "",
+                  "period": "2024–2025",
                   "did": [
-                    "C-Arm 영상 ↔ 3D 내비 워크플로 연결"
+                    "기능 개선·실험 지원"
                   ],
-                  "result": "담당 기능 구현"
+                  "result": "의료 정부과제"
                 },
                 {
-                  "project": "표면유도 호흡추적(SGRT)",
-                  "slug": "respiratory-surface-guidance",
+                  "project": "표면유도 호흡추적",
                   "period": "2026.06–",
                   "did": [
-                    "3D 표면 호흡추적",
-                    "STL 기준 ICP 정합·B1 지표"
+                    "센서 평가",
+                    "3D 표면 호흡추적"
                   ],
-                  "result": "한국전기연구원 대형과제"
+                  "result": "의료 정부과제"
                 }
               ]
             },
             "en": {
               "title": "Surgical Navigation & Medical R&D — long-term collaboration with Samsung Medical Center",
               "items": [
-                "Over three years of collaboration with the oral and maxillofacial surgery department of Samsung Medical Center — biweekly clinical meetings since 2023, with two government programmes and one development contract carried as the main engineer.",
+                "Over three years of joint research with the oral and maxillofacial surgery department of Samsung Medical Center.",
                 "Connected an oral and maxillofacial digital surgical workflow — surgical planning → AI-assisted planning → XR consultation → surgical navigation — as stage-by-stage software.",
                 "Since 2026.03, co-developing a maxillofacial digital-occlusion workflow with Samsung Medical Center researchers. As technical lead and primary developer, owning the Custom App architecture, end-to-end UI/UX, landmark and occlusion-engine integration, and the evaluation/export pipeline while researcher validation is ongoing.",
                 "Integrated an AI-based 3D anatomical landmark detection model into the digital occlusion workflow, linking it to surgical planning and registration.",
-                "Sole developer of the 3D Slicer-based integrated surgical-navigation software used at the hospital (CT–patient–tracker–instrument registration and calibration, six maxillofacial surgical workflows, HoloLens 2 and Meta Quest integration).",
-                "Led development of the rTMS coil-navigation system (NeuroPilot) — digital-twin visualisation of coil pose (health-technology government programme).",
-                "Low-dose C-arm 3D navigation — connected C-arm imaging to the 3D navigation workflow and implemented the owned feature scope.",
-                "Own surface-guided respiratory tracking and 4D CT registration for radiotherapy (large KERI programme, 2026.06 - ).",
-                "Delivered several development contracts for research institutes including KERI and KIMM.",
-                "Agreed requirements, data formats and coordinate frames, and communication/registration responsibilities with researchers and partners; prepared test procedures, draft report reviews, and programme documentation.",
-                "After implementing distance, RMSE, and CSV comparison in NeuroPilot, reviewed reference-coordinate definitions and quality and requested remeasurement. Tool implementation is separate from final accuracy validation."
+                "Sole developer of the 3D Slicer-based integrated surgical-navigation software (CT–patient–tracker–instrument registration and calibration, six maxillofacial surgical workflows, HoloLens 2 integration).",
+                "Led development of rTMS coil navigation (government medical R&D).",
+                "Implemented assigned features for low-dose C-arm 3D navigation (government medical R&D).",
+                "Own 3D surface-guided respiratory tracking for radiotherapy (government medical R&D, 2026.06 - )."
               ],
               "keywords": [
-                "3+ years with Samsung Medical Center OMFS",
-                "Biweekly clinical meetings",
-                "Main engineer on 2 government programmes and 1 contract",
-                "Several research-institute contracts",
-                "Requirements, frames, test procedures, reports"
+                "3+ years of joint research with Samsung Medical Center OMFS",
+                "Government medical R&D"
               ],
               "rows": [
                 {
@@ -277,9 +248,9 @@
                   "did": [
                     "Dedicated developer of the 3D Slicer suite",
                     "Registration and calibration",
-                    "Six workflows, HoloLens 2, Meta Quest"
+                    "Six workflows, HoloLens 2"
                   ],
-                  "result": "In use at the hospital"
+                  "result": "Research prototype"
                 },
                 {
                   "project": "Digital occlusion workflow",
@@ -293,33 +264,30 @@
                   "result": "Researcher validation in progress"
                 },
                 {
-                  "project": "NeuroPilot rTMS navigation",
-                  "slug": "rtms-navigation",
+                  "project": "rTMS coil navigation",
                   "period": "2024.07–2026.08",
                   "did": [
                     "Led development",
-                    "Coil-position digital twin view",
-                    "Quantitative evaluation tool (eval branch)"
+                    "Coil-position view"
                   ],
-                  "result": "Government health R&D programme"
+                  "result": "Government medical R&D"
                 },
                 {
                   "project": "Low-dose C-arm 3D navigation",
-                  "period": "",
+                  "period": "2024–2025",
                   "did": [
-                    "C-arm images linked to the 3D navigation workflow"
+                    "Feature work, experiment support"
                   ],
-                  "result": "Assigned features implemented"
+                  "result": "Government medical R&D"
                 },
                 {
-                  "project": "Surface-guided breathing tracking (SGRT)",
-                  "slug": "respiratory-surface-guidance",
+                  "project": "Surface-guided breathing tracking",
                   "period": "2026.06–",
                   "did": [
-                    "3D surface breathing tracking",
-                    "STL-referenced ICP, B1 metrics"
+                    "Sensor evaluation",
+                    "3D surface breathing tracking"
                   ],
-                  "result": "KERI large-scale programme"
+                  "result": "Government medical R&D"
                 }
               ]
             }
@@ -331,34 +299,29 @@
               "title": "로보틱스·비전 — 물류 로봇·무인지게차 (2024.12 - )",
               "items": [
                 "광학 추적·좌표계 정합 경험을 로봇–카메라 좌표 통합과 로봇 비전·센서 통합으로 확장하고 있습니다.",
-                "자체 DOTORI 참여는 2025.11부터이며, 2026년 저장소 구현 기록에는 안전 관리자 초기 설계·구현(3단 가상 범퍼·E-STOP 래칭), Zenoh 기반 사내 미들웨어의 LiDAR·ToF 센서 통합과 센서 통합 서비스가 남아 있습니다.",
-                "DOTORI 비전 R&D — Jetson 비전 서비스와 선행 Windows 프로토타입, ToF–RGB 보정·SAM3 분할·품질 게이트·적재 추적을 구현했습니다. 특정 191프레임 캡처의 동기 시각차 p95 16.6 ms는 전체 시스템 지연이나 장기 성능 보장을 뜻하지 않습니다.",
-                "비전 서보잉(대차 바퀴쌍 인식→포크 정렬·접근·삽입)과 로딩·언로딩 액션을 팀의 행동트리에 통합했고, 웹 기반 운영·모니터링 앱 UI와 Isaac Sim 시뮬레이션 개선에 참여했습니다.",
-                "DOTORI 이전 — Unity 기반 물류 로봇 관제 시스템(FMS)의 맵 에디터 개발(2024.12–2025.01), 드론 SDK 모바일 앱과 PC 마커 추적을 잇는 드론 마커 추적 프로토타입(2025.08–09).",
-                "2025년 선행 지게차 현장에서 운영지원·오류 관찰·인수인계를 수행했습니다. 당시 현장 참여와 이후 DOTORI 코드 구현의 기간·역할은 구분합니다."
+                "무인지게차의 비전·센서 통합과 안전 기능의 초기 설계·구현을 맡고 있습니다(2025.11 - ).",
+                "Unity 기반 물류 로봇 관제 시스템의 맵 에디터(2024.12–2025.01)와 드론 마커 추적 프로토타입(2025.08–09)을 개발했습니다."
               ],
               "keywords": [
-                "광학 추적·정합 → 로봇–카메라 좌표 통합",
-                "2025 선행 지게차 현장 운영지원"
+                "광학 추적·정합 → 로봇–카메라 좌표 통합"
               ],
               "rows": [
                 {
-                  "project": "DOTORI 무인지게차",
-                  "slug": "unmanned-forklift",
+                  "project": "무인지게차 비전·센서·안전",
                   "period": "2025.11–",
                   "did": [
-                    "Jetson 비전·SAM3 인식·DINOv2 분류",
-                    "비전 서보잉·로딩 액션",
-                    "안전 관리자 초기 설계·센서 통합"
+                    "적재 대상 인식",
+                    "센서 통합",
+                    "안전 기능 초기 설계"
                   ],
-                  "result": "팀 행동트리에 통합"
+                  "result": "사내 개발"
                 },
                 {
-                  "project": "물류 로봇 FMS·드론 마커 추적",
+                  "project": "물류 로봇 관제·드론 마커 추적",
                   "period": "2024.12–2025.09",
                   "did": [
-                    "Unity FMS 맵 에디터",
-                    "드론 마커 추적 프로토타입"
+                    "Unity 맵 에디터",
+                    "드론 마커 추적"
                   ],
                   "result": "프로토타입"
                 }
@@ -368,34 +331,29 @@
               "title": "Robotics & Vision — Logistics Robots and Autonomous Forklift (2024.12 - )",
               "items": [
                 "Extending optical tracking and coordinate registration experience to robot–camera coordinate integration, robot vision and sensor integration.",
-                "Participation in the in-house DOTORI project began in November 2025; repository records from 2026 cover the initial safety-manager design and implementation (three-zone virtual bumper and E-STOP latching) and LiDAR/ToF integration on Zenoh-based in-house middleware.",
-                "DOTORI vision R&D — implemented a Jetson vision service and earlier Windows prototype, ToF–RGB calibration, SAM3 segmentation, quality gates, and load tracking. The p95 timestamp difference of 16.6 ms in one 191-frame capture is not end-to-end latency or a long-term performance guarantee.",
-                "Integrated vision servoing (wheel-pair detection → fork alignment, approach and insertion) and loading/unloading actions into the team's behaviour trees; contributed to the web-based operator and monitoring app UI and to Isaac Sim simulation work.",
-                "Before DOTORI — built the map editor of a Unity-based fleet management system for logistics robots (2024.12–2025.01) and a drone marker-tracking prototype linking a mobile drone-SDK app with PC-side marker tracking (2025.08–09).",
-                "Supported earlier forklift field operation, issue observation, and handovers in 2025. That field participation is distinct from the timing and scope of later DOTORI implementation."
+                "Work on vision and sensor integration and the initial design and implementation of safety functions for an autonomous forklift (2025.11 - ).",
+                "Built the map editor of a Unity-based control system for logistics robots (2024.12–2025.01) and a drone marker-tracking prototype (2025.08–09)."
               ],
               "keywords": [
-                "Optical tracking and registration → robot–camera frames",
-                "2025 field support on an earlier forklift site"
+                "Optical tracking and registration → robot–camera frames"
               ],
               "rows": [
                 {
-                  "project": "DOTORI autonomous forklift",
-                  "slug": "unmanned-forklift",
+                  "project": "Autonomous forklift vision, sensors, safety",
                   "period": "2025.11–",
                   "did": [
-                    "Jetson vision, SAM3 detection, DINOv2 classifier",
-                    "Visual servoing and loading actions",
-                    "Initial safety manager, sensor integration"
+                    "Load recognition",
+                    "Sensor integration",
+                    "Initial safety design"
                   ],
-                  "result": "Integrated into the team behaviour tree"
+                  "result": "In-house development"
                 },
                 {
-                  "project": "Logistics FMS and drone marker tracking",
+                  "project": "Logistics-robot control, drone marker tracking",
                   "period": "2024.12–2025.09",
                   "did": [
-                    "Unity FMS map editor",
-                    "Drone marker-tracking prototype"
+                    "Unity map editor",
+                    "Drone marker tracking"
                   ],
                   "result": "Prototypes"
                 }
@@ -408,48 +366,34 @@
             "ko": {
               "title": "AI 활용 제품 엔지니어링 — 사내 도구 (2026 - )",
               "items": [
-                "사내 도구(2026) — 파일럿→안정 업데이트 채널을 갖춘 데스크톱 업무 작업대, 자체 설치·업데이트 서버를 둔 HWP 문서 편집기, 사내망 연구 도구, 사내 코딩 에이전트 플러그인 마켓플레이스.",
-                "사내 도구의 요구사항·아키텍처·인수 기준·릴리스는 직접 소유하고 구현은 AI 코딩 에이전트에 크게 의존했습니다. 생산성 효과는 주장하지 않습니다.",
-                "프로젝트·문서 관리구조 제안, 사용 가이드와 코딩 스터디 자료 작성, 개발 도구 비교와 업무체계 정리에 기여했습니다."
-              ],
-              "keywords": [
-                "문서·프로젝트 관리구조 제안",
-                "사용 가이드·코딩 스터디 자료"
+                "AI 코딩 에이전트로 사내 개발·문서 도구를 만들고 배포했습니다. 요구사항·아키텍처·인수 기준·릴리스는 직접 맡고, 구현은 에이전트에 크게 의존했습니다."
               ],
               "rows": [
                 {
-                  "project": "사내 도구",
+                  "project": "사내 AI 개발 도구",
                   "period": "2026–",
                   "did": [
-                    "업무 작업대·HWP 편집기",
-                    "사내망 연구 도구·플러그인 마켓",
-                    "요구사항·인수 기준·릴리스 소유"
+                    "요구사항·인수 기준·릴리스",
+                    "AI 코딩 에이전트·Skill·MCP"
                   ],
-                  "result": "파일럿→안정 업데이트 채널"
+                  "result": "사내 배포"
                 }
               ]
             },
             "en": {
               "title": "AI-assisted Product Engineering — In-house Tools (2026 - )",
               "items": [
-                "In-house tools (2026) — a desktop workbench app with a pilot-to-stable update channel, an HWP document editor with its own installer and update server, an intranet research tool, and an internal coding-agent plugin marketplace.",
-                "For these in-house tools I own requirements, architecture, acceptance, and releases, while the implementation relies heavily on AI coding agents; no productivity effect is claimed.",
-                "Contributed project and document-management proposals, user guides, coding-study materials, development-tool comparisons, and work-practice documentation."
-              ],
-              "keywords": [
-                "Proposed project and document structure",
-                "User guides and coding study material"
+                "Built and rolled out in-house development and document tools with AI coding agents. I own requirements, architecture, acceptance, and releases, while the implementation relies heavily on the agents."
               ],
               "rows": [
                 {
-                  "project": "In-house tools",
+                  "project": "In-house AI development tools",
                   "period": "2026–",
                   "did": [
-                    "Desktop workbench, HWP editor",
-                    "Intranet research tool, plugin marketplace",
-                    "Owned requirements, acceptance, releases"
+                    "Requirements, acceptance, releases",
+                    "AI coding agents, Skills, MCP"
                   ],
-                  "result": "Pilot → stable update channel"
+                  "result": "In-house rollout"
                 }
               ]
             }
@@ -836,11 +780,11 @@
       "translations": {
         "ko": {
           "category": "로봇",
-          "items": "Zenoh, 행동트리(BehaviorTree.CPP), Isaac Sim, Jetson, 비전·센서 통합"
+          "items": "행동트리, Isaac Sim, Jetson, 비전·센서 통합"
         },
         "en": {
           "category": "Robotics",
-          "items": "Zenoh, behaviour trees (BehaviorTree.CPP), Isaac Sim, Jetson, vision and sensor integration"
+          "items": "behaviour trees, Isaac Sim, Jetson, vision and sensor integration"
         }
       }
     },

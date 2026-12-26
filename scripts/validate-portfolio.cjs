@@ -64,7 +64,7 @@ const maxVideoBytes = 20 * 1024 * 1024;
 const prohibitedPngMetadataChunks = new Set(['tEXt', 'zTXt', 'iTXt', 'eXIf', 'tIME']);
 const prohibitedMp4MetadataBoxes = new Set(['udta', 'meta', 'ilst', 'uuid']);
 const mp4ContainerBoxes = new Set(['moov', 'trak', 'mdia', 'minf', 'stbl', 'dinf', 'edts', 'mvex', 'moof', 'traf', 'mfra']);
-// 3D figures (docs/superpowers/specs/2026-10-30-3d-figures-design.md): engine, scenes, vendor three.js, posters.
+// 3D figures: engine, scenes, vendor three.js, posters.
 const scene3dEngineRelativePath = 'js/scene3d.js';
 const scene3dVendorFiles = ['three-r128.min.js'];
 const maxScene3dScriptBytes = 400 * 1024;
@@ -1075,9 +1075,7 @@ function portfolioPublicText(candidate) {
   const surfaces = [];
   for (const capability of candidate?.capabilities || []) surfaces.push(capability?.methods, capability?.translations);
   for (const tier of candidate?.tiers || []) surfaces.push(tier?.translations);
-  surfaces.push(candidate?.pipeline?.translations);
-  for (const stage of candidate?.pipeline?.stages || []) surfaces.push(stage?.translations);
-  for (const entry of [...(candidate?.pipeline?.placements || []), ...(candidate?.pipeline?.tools || [])]) surfaces.push(entry?.translations);
+  for (const row of candidate?.projectTable || []) surfaces.push(row?.translations);
   for (const project of candidate?.projects || []) surfaces.push(projectPublicText(project));
   let text = collectPublicStrings(surfaces).join('\n');
   for (let index = 0; index < 6; index += 1) {
@@ -1197,11 +1195,11 @@ function publicCvDataErrors(candidate) {
     if (match) errors.push(`Public CV data contains a prohibited private or unverified claim: ${match[0]}.`);
   }
   requireKeys(candidate, ['version', 'identity', 'contacts', 'education', 'experience', 'publications', 'patents', 'awards', 'skills', 'languages', 'sourcePdfs'], 'Public CV data', ['interests']);
-  // Research interests are a direction, not claimed expertise; both locales list the same seven terms.
+  // Research interests are a direction, not claimed expertise; both locales list the same terms.
   if (candidate.interests !== undefined && requireKeys(candidate.interests, ['ko', 'en'], 'Public CV interests')) {
     for (const locale of ['ko', 'en']) {
       const list = candidate.interests[locale];
-      if (!Array.isArray(list) || list.length !== 7 || !list.every(isText)) errors.push(`Public CV interests ${locale} must list exactly 7 terms.`);
+      if (!Array.isArray(list) || list.length !== 2 || !list.every(isText)) errors.push(`Public CV interests ${locale} must list exactly 2 terms.`);
     }
   }
   if (/4D\s*CBCT/i.test(serialized)) errors.push('Public CV must use the PDF term 4D CT.');
@@ -1549,8 +1547,8 @@ function pdfArtifactErrors(rootDir, candidatePortfolio = data) {
   const unexpectedProjectNames = actualProjectNames.filter((name) => !expectedOutputNames.includes(name));
   for (const name of missingOutputNames) errors.push(`output/pdf/${name}: missing PDF artifact.`);
   for (const name of missingProjectNames) errors.push(`assets/pdfs/${name}: missing PDF artifact.`);
-  if (unexpectedOutputNames.length) errors.push('output/pdf must contain exactly the eighteen canonical localized project PDFs.');
-  if (unexpectedProjectNames.length) errors.push('assets/pdfs must contain exactly the eighteen canonical localized project PDFs.');
+  if (unexpectedOutputNames.length) errors.push('output/pdf must contain exactly the ten canonical localized project PDFs.');
+  if (unexpectedProjectNames.length) errors.push('assets/pdfs must contain exactly the ten canonical localized project PDFs.');
   if (JSON.stringify(actualCvNames) !== JSON.stringify(cvPdfNames.slice().sort())) errors.push('assets/cv must contain exactly the two localized CV PDFs.');
   if (actualOutputEntries.some((name) => name !== 'manifest.json' && !expectedOutputNames.includes(name))) errors.push('output/pdf contains an unexpected published artifact.');
   if (actualProjectEntries.some((name) => !expectedOutputNames.includes(name))) errors.push('assets/pdfs contains an unexpected published artifact.');
@@ -1634,7 +1632,7 @@ function pdfArtifactErrors(rootDir, candidatePortfolio = data) {
       }
     }
     if (!Array.isArray(manifest.documents) || manifest.documents.length !== expectedDocuments.size) {
-      errors.push('output/pdf/manifest.json: documents must track exactly the eighteen generated project PDFs.');
+      errors.push('output/pdf/manifest.json: documents must track exactly the ten generated project PDFs.');
     } else {
       const seen = new Set();
       for (const document of manifest.documents) {
@@ -1675,7 +1673,7 @@ function pdfArtifactErrors(rootDir, candidatePortfolio = data) {
       }
     }
     if (!Array.isArray(manifest.artifacts) || manifest.artifacts.length !== expectedArtifacts.size) {
-      errors.push('output/pdf/manifest.json: artifacts must track exactly 36 published files.');
+      errors.push('output/pdf/manifest.json: artifacts must track exactly 20 published files.');
     } else {
       const seen = new Set();
       for (const artifact of manifest.artifacts) {
@@ -1910,6 +1908,8 @@ function normalizedReference(value, reference, options = {}) {
     if (decodedPath.includes('\\')) return { kind: 'error', reason: 'unsafe local reference is not file-compatible' };
     const segments = decodedPath.split('/');
     if (segments.includes('..')) return { kind: 'error', reason: 'local reference path traversal escapes portfolio root' };
+    // The blog is a separate repository served under the same host.
+    if (segments[1] === 'blog') return { kind: 'external' };
     return { kind: 'local', path: decodedPath.replace(/^\/+/, ''), rootRelative: true };
   }
   if (/^[a-z]:[\\/]/i.test(original)) return { kind: 'error', reason: 'unsafe local reference uses a drive path' };
@@ -2484,6 +2484,7 @@ function portfolioHtmlInventoryErrors(rootDir) {
   }
   visit(path.resolve(rootDir), '');
   for (const relativePath of actual) {
+    if (relativePath === '404.html') continue; // GitHub Pages error page: not a route.
     if (!expected.has(relativePath)) errors.push(`${relativePath}: unexpected public HTML page outside the canonical twenty-route inventory.`);
   }
   for (const relativePath of expected) {
@@ -2627,31 +2628,6 @@ function staticPageErrors(file, html, rootDir) {
   return errors;
 }
 
-const pipelineThumbMaxBytes = 90 * 1024;
-const pipelineThumbTotalBytes = 300 * 1024;
-function pipelineThumbErrors(rootDir) {
-  const errors = [];
-  const { webpSize, metadataLeaks } = require('./activity-media.cjs');
-  let total = 0;
-  for (let n = 1; n <= 5; n++) {
-    const rel = `assets/pipeline/stage-${n}.webp`;
-    const file = path.join(rootDir, ...rel.split('/'));
-    if (!fs.existsSync(file)) { errors.push(`${rel}: missing pipeline thumbnail.`); continue; }
-    const buffer = fs.readFileSync(file);
-    total += buffer.length;
-    const size = webpSize(buffer);
-    if (!size) { errors.push(`${rel}: thumbnail must be a decodable WebP image.`); continue; }
-    if (size.width !== 640 || size.height !== 360) errors.push(`${rel}: thumbnail must be 640x360, found ${size.width}x${size.height}.`);
-    if (buffer.length > pipelineThumbMaxBytes) errors.push(`${rel}: ${buffer.length} bytes; the per-file budget is ${pipelineThumbMaxBytes}.`);
-    for (const leak of metadataLeaks(buffer, 'webp')) errors.push(`${rel}: thumbnail must be metadata-stripped (${leak}).`);
-    for (let off = 12; off + 8 <= buffer.length; off += 8 + buffer.readUInt32LE(off + 4) + (buffer.readUInt32LE(off + 4) % 2)) {
-      if (buffer.toString('ascii', off, off + 4) === 'ICCP') errors.push(`${rel}: thumbnail must be metadata-stripped (ICC chunk).`);
-    }
-  }
-  if (total > pipelineThumbTotalBytes) errors.push(`assets/pipeline: thumbnails total ${total} bytes; the budget is ${pipelineThumbTotalBytes}.`);
-  return errors;
-}
-
 function validatePortfolio(rootDir) {
   const errors = portfolioDataErrors(data).slice();
   try {
@@ -2666,7 +2642,6 @@ function validatePortfolio(rootDir) {
   errors.push(...pdfArtifactErrors(rootDir));
   errors.push(...scene3dAssetErrors(rootDir));
   errors.push(...filmAssetErrors(rootDir));
-  errors.push(...pipelineThumbErrors(rootDir));
 
   for (const file of publicPortfolioFiles(rootDir)) {
     if (!fs.existsSync(file.absolutePath)) {
@@ -2738,7 +2713,6 @@ module.exports = {
   scene3dAssetErrors,
   filmDeclarations,
   filmAssetErrors,
-  pipelineThumbErrors,
   parseEvidenceRegister,
   readEvidenceRegister,
   evidenceRegistryErrors,

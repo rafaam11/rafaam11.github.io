@@ -56,16 +56,7 @@ backups/
 /data/activity-media-ids.json
 
 # Only current public specifications and used profile assets belong in these trees.
-/docs/*
-!/docs/superpowers/
-/docs/superpowers/*
-!/docs/superpowers/specs/
-/docs/superpowers/specs/*
-!/docs/superpowers/specs/2026-09-28-scholar-readability-design.md
-!/docs/superpowers/specs/2026-09-29-positioning-design.md
-!/docs/superpowers/specs/2026-10-30-3d-figures-design.md
-!/docs/superpowers/specs/2026-10-31-dense-pages-design.md
-!/docs/superpowers/specs/2026-11-06-readability-redesign-design.md
+/docs/
 /assets/img/*
 !/assets/img/favicon.ico
 !/assets/img/profile_square.webp

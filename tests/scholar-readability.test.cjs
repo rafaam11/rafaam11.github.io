@@ -50,7 +50,7 @@ test('Scholar v2 declares faint and meta tokens and a larger heading scale', () 
 
 test('Scholar v2 gives meta text one faint tone and keeps secondary links quiet', () => {
   const css = read('css/scholar.css');
-  for (const selector of ['.sc-project__meta', '.sc-case__meta', '.sc-figure figcaption', '.sc-list__venue', '.hero-kicker']) {
+  for (const selector of ['.sc-case__meta', '.sc-figure figcaption', '.sc-list__venue']) {
     assert.ok(ruleBodies(css, selector).some((body) => /var\(--sc-faint\)/.test(body)), `${selector} uses --sc-faint`);
   }
   assert.doesNotMatch(css, /#667085/, 'no hard-coded meta grey left in scholar.css');
@@ -84,19 +84,6 @@ test('Local feed renders no review notes and no longer mounts on Home', () => {
   assert.ok(!source.includes('[aria-labelledby="news-title"]') && !source.includes("'home'"), 'no Home mount branch');
   assert.ok(!source.includes('highlights-title'), 'no stale anchor');
   assert.ok(!read('css/local-feed.css').includes('lf-review-note'), 'no orphan review-note style');
-});
-
-test('Home keeps the capability list between the intro and selected research; Projects does not repeat it', () => {
-  for (const file of ['index.html', 'en/index.html']) {
-    const html = read(file);
-    const marks = ['class="sc-intro"', 'id="implementation-title"', '<dl class="sc-capabilities">', 'data-portfolio="home-projects"'];
-    const positions = marks.map((mark) => html.indexOf(mark));
-    assert.ok(positions.every((pos, i) => pos !== -1 && (i === 0 || pos > positions[i - 1])), `${file}: ${JSON.stringify(positions)}`);
-    assert.equal(html.split('<div><dt>').length - 1, require('../js/portfolio-data.js').capabilities.length, `${file}: one row per capability`);
-  }
-  for (const file of ['projects/index.html', 'en/projects/index.html']) {
-    assert.ok(!read(file).includes('id="implementation-title"'), `${file}: no duplicate capability list`);
-  }
 });
 
 test('Case pages render no internal review artefacts', () => {

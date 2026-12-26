@@ -29,7 +29,7 @@ endobj
 <<
 /Annots [ 3 0 R ] /Contents 32 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 31 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
-/FormXob.2b8783cd76b4fe6284fcf65330b4e678 4 0 R
+/FormXob.8ef2f1ce1ba704d00b2212d4034830b0 4 0 R
 >>
 >> /Rotate 0 
   /Trans <<
@@ -89,7 +89,7 @@ endobj
 <<
 /Annots [ 8 0 R ] /Contents 34 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 31 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
-/FormXob.44f1c4cd901bad9865304094442800e2 9 0 R /FormXob.ea4935ff2d80e6ef7af3d011ab889321 11 0 R
+/FormXob.a46cda0b51ee7a0f15627d2cb86f93c2 11 0 R /FormXob.b48dda7cd537c4b74e82bb0b77005f26 9 0 R
 >>
 >> /Rotate 0 
   /Trans <<
@@ -124,7 +124,7 @@ endobj
 <<
 /Annots [ 13 0 R ] /Contents 35 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 31 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
-/FormXob.b3e32b4b5b59c39ca86c09f423e2e863 14 0 R /FormXob.c93030c6d0197e7299dd78b3c678d9c9 15 0 R
+/FormXob.8b20898c4403a591272f6fe7d79e808a 14 0 R /FormXob.c3fc881874ac35a4d6dce4a286e2ced6 15 0 R
 >>
 >> /Rotate 0 
   /Trans <<
@@ -819,7 +819,7 @@ BT 1 0 0 1 48 521.8898 Tm /F2+0 10 Tf 12 TL (join order and all three viewpoints
 BT 1 0 0 1 48 505.8898 Tm /F2+0 10 Tf 12 TL (panel. Built on OpenXR to run on Meta Quest 3 and Galaxy XR.) Tj T* ET
 q
 499.2756 0 0 171.626 48 312.2638 cm
-/FormXob.2b8783cd76b4fe6284fcf65330b4e678 Do
+/FormXob.8ef2f1ce1ba704d00b2212d4034830b0 Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 291.7638 Tm /F2+0 8.5 Tf 10.2 TL (Figure 1. A 24-second clip of a three-user VR consultation session recorded from each participant viewpoint at once: clinician 1) Tj T* ET
@@ -846,7 +846,7 @@ endstream
 endobj
 33 0 obj
 <<
-/Length 8183
+/Length 8155
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -870,11 +870,11 @@ BT 1 0 0 1 48 732.8898 Tm /F2+0 10 Tf 12 TL (Owned the Unity client end to end: 
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 716.8898 Tm /F2+0 10 Tf 12 TL (segments, and page state, voice chat with speaker indication, DICOM volume loading, and backend) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 700.8898 Tm /F2+0 10 Tf 12 TL (integration, then carried out the port off a vendor-specific SDK onto OpenXR and Android XR. On the server) Tj T* ET
+BT 1 0 0 1 48 700.8898 Tm /F2+0 10 Tf 12 TL (integration, then carried out the port to OpenXR and Android XR. On the server side, built a FastAPI file) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 684.8898 Tm /F2+0 10 Tf 12 TL (side, built a FastAPI file server for the client in 2024, and from 2025.12 to 2026.07 a data server with a) Tj T* ET
+BT 1 0 0 1 48 684.8898 Tm /F2+0 10 Tf 12 TL (server for the client in 2024, and from 2025.12 to 2026.07 a data server with a preprocessing pipeline \(STL) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 668.8898 Tm /F2+0 10 Tf 12 TL (preprocessing pipeline \(STL mesh decimation and conversion of consultation slides to images\).) Tj T* ET
+BT 1 0 0 1 48 668.8898 Tm /F2+0 10 Tf 12 TL (mesh decimation and conversion of consultation slides to images\).) Tj T* ET
 .101961 .101961 .101961 rg
 BT 1 0 0 1 48 639.8898 Tm /F3+0 11 Tf 13.2 TL (Shared state) Tj T* ET
 .333333 .333333 .333333 rg
@@ -1055,7 +1055,7 @@ BT 1 0 0 1 48 753.8898 Tm /F2+0 10 Tf 12 TL (Recording all three viewpoints at o
 BT 1 0 0 1 48 737.8898 Tm /F2+0 10 Tf 12 TL (other two views show the same state.) Tj T* ET
 q
 434.1564 0 0 300 80.55961 419.8898 cm
-/FormXob.44f1c4cd901bad9865304094442800e2 Do
+/FormXob.b48dda7cd537c4b74e82bb0b77005f26 Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 399.3898 Tm /F2+0 8.5 Tf 10.2 TL (Figure 2. VR consultation room layout: three seats for clinician 1 \(master\), the patient, and clinician 2, plus the 2D measurement) Tj T* ET
@@ -1063,7 +1063,7 @@ BT 1 0 0 1 48 399.3898 Tm /F2+0 8.5 Tf 10.2 TL (Figure 2. VR consultation room l
 BT 1 0 0 1 48 387.3898 Tm /F2+0 8.5 Tf 10.2 TL (panel and 3D model area) Tj T* ET
 q
 499.2756 0 0 171.626 48 198.2638 cm
-/FormXob.ea4935ff2d80e6ef7af3d011ab889321 Do
+/FormXob.a46cda0b51ee7a0f15627d2cb86f93c2 Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 177.7638 Tm /F2+0 8.5 Tf 10.2 TL (Figure 3. The measurement panel shown identically from all three viewpoints: clinician 1 \(master\), the patient, clinician 2) Tj T* ET
@@ -1091,7 +1091,7 @@ BT 1 0 0 1 530.7705 17 Tm /F2+0 7.5 Tf 9 TL (4 / 5) Tj T* ET
 BT 1 0 0 1 415.3925 17 Tm /F2+0 7.5 Tf 9 TL (uiop3847@naver.com) Tj T* ET
 q
 499.2756 0 0 171.626 48 592.2638 cm
-/FormXob.b3e32b4b5b59c39ca86c09f423e2e863 Do
+/FormXob.8b20898c4403a591272f6fe7d79e808a Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 571.7638 Tm /F2+0 8.5 Tf 10.2 TL (Figure 4. A detached maxillary segment reflected across all three viewpoints at once, with two avatars visible in the right-hand) Tj T* ET
@@ -1099,7 +1099,7 @@ BT 1 0 0 1 48 571.7638 Tm /F2+0 8.5 Tf 10.2 TL (Figure 4. A detached maxillary s
 BT 1 0 0 1 48 559.7638 Tm /F2+0 8.5 Tf 10.2 TL (view) Tj T* ET
 q
 499.2756 0 0 281.282 48 260.9818 cm
-/FormXob.c93030c6d0197e7299dd78b3c678d9c9 Do
+/FormXob.c3fc881874ac35a4d6dce4a286e2ced6 Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 240.4818 Tm /F2+0 8.5 Tf 10.2 TL (Figure 5. A headset session run in a hospital waiting area \(faces de-identified\)) Tj T* ET
@@ -1231,9 +1231,9 @@ xref
 0002987939 00000 n 
 0002988026 00000 n 
 0002991571 00000 n 
-0002999806 00000 n 
-0003001503 00000 n 
-0003003687 00000 n 
+0002999778 00000 n 
+0003001475 00000 n 
+0003003659 00000 n 
 trailer
 <<
 /ID 
@@ -1245,5 +1245,5 @@ trailer
 /Size 37
 >>
 startxref
-3007577
+3007549
 %%EOF

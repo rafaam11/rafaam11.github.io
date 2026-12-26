@@ -29,7 +29,7 @@ endobj
 <<
 /Annots [ 3 0 R ] /Contents 36 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 35 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
-/FormXob.ed711ded2cd7bb7696da03e17dc3d2e1 4 0 R
+/FormXob.f55a02ed66cbde648c9f8ec576e8fb05 4 0 R
 >>
 >> /Rotate 0 
   /Trans <<
@@ -123,7 +123,7 @@ endobj
 <<
 /Annots [ 12 0 R ] /Contents 40 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 35 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
-/FormXob.065bf8bf84337ecc5b3ee6aa0a736974 15 0 R /FormXob.ba028070e07cd20cad9bf237cc3f27e5 14 0 R /FormXob.d301ebc0be86d43c4504a7552481061a 13 0 R
+/FormXob.ab39c8a70a2245a055310868c728218c 15 0 R /FormXob.cc9b703d289dbaa204c198531cfed52e 14 0 R /FormXob.edb05bde49ddc49309c66b857b762e5a 13 0 R
 >>
 >> /Rotate 0 
   /Trans <<
@@ -142,14 +142,14 @@ endobj
 <<
 /A <<
 /S /URI /Type /Action /URI (mailto:uiop3847@naver.com)
->> /Border [ 0 0 0 ] /Rect [ 48 305.8898 141.5852 321.3898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 48 353.8898 141.5852 369.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 19 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://rafaam11.github.io)
->> /Border [ 0 0 0 ] /Rect [ 48 285.8898 128.2212 301.3898 ] /Subtype /Link /Type /Annot
+>> /Border [ 0 0 0 ] /Rect [ 48 333.8898 128.2212 349.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 20 0 obj
@@ -1055,7 +1055,7 @@ BT 1 0 0 1 48 522.8898 Tm /F2+0 10 Tf 12 TL (separate process, anatomical frames
 BT 1 0 0 1 48 506.8898 Tm /F2+0 10 Tf 12 TL (RMSE/Gap/FRE evaluation, and export.) Tj T* ET
 q
 499.2756 0 0 239.2362 48 245.6535 cm
-/FormXob.ed711ded2cd7bb7696da03e17dc3d2e1 Do
+/FormXob.f55a02ed66cbde648c9f8ec576e8fb05 Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 225.1535 Tm /F2+0 8.5 Tf 10.2 TL (Figure 1. Development-build demonstration of landmarking, multi-view occlusion, and evaluation using synthetic test data.) Tj T* ET
@@ -1077,7 +1077,7 @@ endstream
 endobj
 37 0 obj
 <<
-/Length 7146
+/Length 7038
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -1108,9 +1108,9 @@ BT 1 0 0 1 48 650.8898 Tm /F2+0 10 Tf 12 TL (As technical lead and primary devel
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 634.8898 Tm /F2+0 10 Tf 12 TL (C++/Qt shell, Python modules, and shared library, and led the end-to-end UI/UX, algorithm and engine) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 618.8898 Tm /F2+0 10 Tf 12 TL (integration, evaluation/export, CMake/SuperBuild, testing, and packaging. Also built a proof-of-concept) Tj T* ET
+BT 1 0 0 1 48 618.8898 Tm /F2+0 10 Tf 12 TL (integration, and evaluation/export. Also built a proof-of-concept oral-scan landmark annotation tool) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 602.8898 Tm /F2+0 10 Tf 12 TL (oral-scan landmark annotation tool \(PySide6 and VTK\) for the landmark data that feeds the workflow.) Tj T* ET
+BT 1 0 0 1 48 602.8898 Tm /F2+0 10 Tf 12 TL (\(PySide6 and VTK\) for the landmark data that feeds the workflow.) Tj T* ET
 .101961 .101961 .101961 rg
 BT 1 0 0 1 48 573.8898 Tm /F3+0 11 Tf 13.2 TL (A seven-stage workflow in one application) Tj T* ET
 .333333 .333333 .333333 rg
@@ -1178,23 +1178,24 @@ BT 1 0 0 1 48 155.8898 Tm /F2+0 10 Tf 12 TL (The 3D Slicer Custom App is structu
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 139.8898 Tm /F2+0 10 Tf 12 TL (and libraries. Collaborative algorithms and engines are not reassigned as individual implementations; the) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 123.8898 Tm /F2+0 10 Tf 12 TL (individually owned integration into state flow, UI, visualization, and evaluation remains explicit. In 2026 the) Tj T* ET
+BT 1 0 0 1 48 123.8898 Tm /F2+0 10 Tf 12 TL (individually owned integration into state flow, UI, visualization, and evaluation remains explicit. The AI) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 107.8898 Tm /F2+0 10 Tf 12 TL (app was ported to Slicer 5.12.4 and Qt 6, the AI landmark model runs as a separate ONNX Runtime process,) Tj T* ET
+BT 1 0 0 1 48 107.8898 Tm /F2+0 10 Tf 12 TL (landmark model runs separately from the app.) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 91.88976 Tm /F2+0 10 Tf 12 TL (and delivery uses an NSIS installer, a portable build, and Cython protection.) Tj T* ET
+BT 1 0 0 1 48 85.88976 Tm /F2+0 10 Tf 12 TL (-) Tj T* ET
+BT 1 0 0 1 64 85.88976 Tm /F2+0 10 Tf 12 TL (C++/Qt shell with Python workflow modules) Tj T* ET
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 69.88976 Tm /F2+0 10 Tf 12 TL (-) Tj T* ET
-BT 1 0 0 1 64 69.88976 Tm /F2+0 10 Tf 12 TL (Port to Slicer 5.12.4 and Qt 6) Tj T* ET
+BT 1 0 0 1 64 69.88976 Tm /F2+0 10 Tf 12 TL (Shared state and library) Tj T* ET
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 53.88976 Tm /F2+0 10 Tf 12 TL (-) Tj T* ET
-BT 1 0 0 1 64 53.88976 Tm /F2+0 10 Tf 12 TL (Separate ONNX Runtime process \(CPU/CUDA selection\)) Tj T* ET
+BT 1 0 0 1 64 53.88976 Tm /F2+0 10 Tf 12 TL (AI landmark model run separately) Tj T* ET
  
 endstream
 endobj
 38 0 obj
 <<
-/Length 10510
+/Length 10072
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -1211,278 +1212,272 @@ BT 1 0 0 1 48 17 Tm /F2+0 7.5 Tf 9 TL (Maxillofacial Digital Occlusion Workflow)
 BT 1 0 0 1 530.7705 17 Tm /F2+0 7.5 Tf 9 TL (3 / 6) Tj T* ET
 .101961 .337255 .858824 rg
 BT 1 0 0 1 415.3925 17 Tm /F2+0 7.5 Tf 9 TL (uiop3847@naver.com) Tj T* ET
-.333333 .333333 .333333 rg
-BT 1 0 0 1 48 753.8898 Tm /F2+0 10 Tf 12 TL (-) Tj T* ET
-BT 1 0 0 1 64 753.8898 Tm /F2+0 10 Tf 12 TL (NSIS installer and portable build, Cython protection) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 724.8898 Tm /F3+0 11 Tf 13.2 TL (Current validation state and limitations) Tj T* ET
+BT 1 0 0 1 48 752.8898 Tm /F3+0 11 Tf 13.2 TL (Current validation state and limitations) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 704.8898 Tm /F2+0 10 Tf 12 TL (Functional operation and clinical applicability remain separate claims.) Tj T* ET
+BT 1 0 0 1 48 732.8898 Tm /F2+0 10 Tf 12 TL (Functional operation and clinical applicability remain separate claims.) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 682.8898 Tm /F2+0 10 Tf 12 TL (-) Tj T* ET
-BT 1 0 0 1 64 682.8898 Tm /F2+0 10 Tf 12 TL (Implemented: working models composed from four source STLs, dental and maxillofacial landmarks,) Tj T* ET
+BT 1 0 0 1 48 710.8898 Tm /F2+0 10 Tf 12 TL (-) Tj T* ET
+BT 1 0 0 1 64 710.8898 Tm /F2+0 10 Tf 12 TL (Implemented: working models composed from four source STLs, dental and maxillofacial landmarks,) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 64 666.8898 Tm /F2+0 10 Tf 12 TL (anatomical frames, automatic occlusion, 6-DOF and contact analysis, grinding re-evaluation loop,) Tj T* ET
+BT 1 0 0 1 64 694.8898 Tm /F2+0 10 Tf 12 TL (anatomical frames, automatic occlusion, 6-DOF and contact analysis, grinding re-evaluation loop,) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 64 650.8898 Tm /F2+0 10 Tf 12 TL (evaluation, and export) Tj T* ET
+BT 1 0 0 1 64 678.8898 Tm /F2+0 10 Tf 12 TL (evaluation, and export) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 634.8898 Tm /F2+0 10 Tf 12 TL (-) Tj T* ET
-BT 1 0 0 1 64 634.8898 Tm /F2+0 10 Tf 12 TL (622 unit tests, and golden-case parity checks against the previous version \(v1\) with a difference ledger) Tj T* ET
+BT 1 0 0 1 48 662.8898 Tm /F2+0 10 Tf 12 TL (-) Tj T* ET
+BT 1 0 0 1 64 662.8898 Tm /F2+0 10 Tf 12 TL (Under review: researchers directly use development and demonstration builds to review workflow) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 618.8898 Tm /F2+0 10 Tf 12 TL (-) Tj T* ET
-BT 1 0 0 1 64 618.8898 Tm /F2+0 10 Tf 12 TL (Under review: researchers directly use development and demonstration builds to review workflow) Tj T* ET
+BT 1 0 0 1 64 646.8898 Tm /F2+0 10 Tf 12 TL (usability and occlusion output) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 64 602.8898 Tm /F2+0 10 Tf 12 TL (usability and occlusion output) Tj T* ET
+BT 1 0 0 1 48 630.8898 Tm /F2+0 10 Tf 12 TL (-) Tj T* ET
+BT 1 0 0 1 64 630.8898 Tm /F2+0 10 Tf 12 TL (Not claimed: hospital installation, use in real surgery, medical-device status, clinical efficacy, accuracy or) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 586.8898 Tm /F2+0 10 Tf 12 TL (-) Tj T* ET
-BT 1 0 0 1 64 586.8898 Tm /F2+0 10 Tf 12 TL (Not claimed: hospital installation, use in real surgery, medical-device status, clinical efficacy, accuracy or) Tj T* ET
-.333333 .333333 .333333 rg
-BT 1 0 0 1 64 570.8898 Tm /F2+0 10 Tf 12 TL (safety, or performance interpretation of displayed example values) Tj T* ET
+BT 1 0 0 1 64 614.8898 Tm /F2+0 10 Tf 12 TL (safety, or performance interpretation of displayed example values) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 542.8898 Tm /F3+0 10.5 Tf 12.6 TL (Data preparation through evaluation) Tj T* ET
+BT 1 0 0 1 48 586.8898 Tm /F3+0 10.5 Tf 12.6 TL (Data preparation through evaluation) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 527.8898 Tm /F2+0 8 Tf 9.6 TL (The seven-stage digital-occlusion workflow implemented in the current build.) Tj T* ET
+BT 1 0 0 1 48 571.8898 Tm /F2+0 8 Tf 9.6 TL (The seven-stage digital-occlusion workflow implemented in the current build.) Tj T* ET
 .101961 .337255 .858824 RG
 .8 w
-n 80 496.8898 m 56 496.8898 l S
-n 56 496.8898 m 56 443.8898 l S
-n 56 443.8898 m 80 443.8898 l S
+n 80 540.8898 m 56 540.8898 l S
+n 56 540.8898 m 56 487.8898 l S
+n 56 487.8898 m 80 487.8898 l S
 1 1 1 rg
 n
-82.2 443.8898 m
-82.2 445.1048 81.21503 446.0898 80 446.0898 c
-78.78497 446.0898 77.8 445.1048 77.8 443.8898 c
-77.8 442.6747 78.78497 441.6898 80 441.6898 c
-81.21503 441.6898 82.2 442.6747 82.2 443.8898 c
+82.2 487.8898 m
+82.2 489.1048 81.21503 490.0898 80 490.0898 c
+78.78497 490.0898 77.8 489.1048 77.8 487.8898 c
+77.8 486.6747 78.78497 485.6898 80 485.6898 c
+81.21503 485.6898 82.2 486.6747 82.2 487.8898 c
 f*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 74 440.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
+BT 1 0 0 1 74 484.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 88 467.8898 Tm /F2+0 7.8 Tf 9.36 TL (Prepared models) Tj T* ET
-n 80 443.8898 m 56 443.8898 l S
-n 56 443.8898 m 56 390.8898 l S
-n 56 390.8898 m 80 390.8898 l S
+BT 1 0 0 1 88 511.8898 Tm /F2+0 7.8 Tf 9.36 TL (Prepared models) Tj T* ET
+n 80 487.8898 m 56 487.8898 l S
+n 56 487.8898 m 56 434.8898 l S
+n 56 434.8898 m 80 434.8898 l S
 1 1 1 rg
 n
-82.2 390.8898 m
-82.2 392.1048 81.21503 393.0898 80 393.0898 c
-78.78497 393.0898 77.8 392.1048 77.8 390.8898 c
-77.8 389.6747 78.78497 388.6898 80 388.6898 c
-81.21503 388.6898 82.2 389.6747 82.2 390.8898 c
+82.2 434.8898 m
+82.2 436.1048 81.21503 437.0898 80 437.0898 c
+78.78497 437.0898 77.8 436.1048 77.8 434.8898 c
+77.8 433.6747 78.78497 432.6898 80 432.6898 c
+81.21503 432.6898 82.2 433.6747 82.2 434.8898 c
 f*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 74 387.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
+BT 1 0 0 1 74 431.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 88 414.8898 Tm /F2+0 7.8 Tf 9.36 TL (Entered landmarks) Tj T* ET
-n 80 390.8898 m 56 390.8898 l S
-n 56 390.8898 m 56 337.8898 l S
-n 56 337.8898 m 80 337.8898 l S
+BT 1 0 0 1 88 458.8898 Tm /F2+0 7.8 Tf 9.36 TL (Entered landmarks) Tj T* ET
+n 80 434.8898 m 56 434.8898 l S
+n 56 434.8898 m 56 381.8898 l S
+n 56 381.8898 m 80 381.8898 l S
 1 1 1 rg
 n
-82.2 337.8898 m
-82.2 339.1048 81.21503 340.0898 80 340.0898 c
-78.78497 340.0898 77.8 339.1048 77.8 337.8898 c
-77.8 336.6747 78.78497 335.6898 80 335.6898 c
-81.21503 335.6898 82.2 336.6747 82.2 337.8898 c
+82.2 381.8898 m
+82.2 383.1048 81.21503 384.0898 80 384.0898 c
+78.78497 384.0898 77.8 383.1048 77.8 381.8898 c
+77.8 380.6747 78.78497 379.6898 80 379.6898 c
+81.21503 379.6898 82.2 380.6747 82.2 381.8898 c
 f*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 74 334.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
+BT 1 0 0 1 74 378.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 88 361.8898 Tm /F2+0 7.8 Tf 9.36 TL (Anatomical reference) Tj T* ET
-n 80 337.8898 m 56 337.8898 l S
-n 56 337.8898 m 56 284.8898 l S
-n 56 284.8898 m 80 284.8898 l S
+BT 1 0 0 1 88 405.8898 Tm /F2+0 7.8 Tf 9.36 TL (Anatomical reference) Tj T* ET
+n 80 381.8898 m 56 381.8898 l S
+n 56 381.8898 m 56 328.8898 l S
+n 56 328.8898 m 80 328.8898 l S
 1 1 1 rg
 n
-82.2 284.8898 m
-82.2 286.1048 81.21503 287.0898 80 287.0898 c
-78.78497 287.0898 77.8 286.1048 77.8 284.8898 c
-77.8 283.6747 78.78497 282.6898 80 282.6898 c
-81.21503 282.6898 82.2 283.6747 82.2 284.8898 c
+82.2 328.8898 m
+82.2 330.1048 81.21503 331.0898 80 331.0898 c
+78.78497 331.0898 77.8 330.1048 77.8 328.8898 c
+77.8 327.6747 78.78497 326.6898 80 326.6898 c
+81.21503 326.6898 82.2 327.6747 82.2 328.8898 c
 f*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 74 281.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
+BT 1 0 0 1 74 325.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 88 308.8898 Tm /F2+0 7.8 Tf 9.36 TL (Adjusted pose) Tj T* ET
-n 80 284.8898 m 56 284.8898 l S
-n 56 284.8898 m 56 231.8898 l S
-n 56 231.8898 m 80 231.8898 l S
+BT 1 0 0 1 88 352.8898 Tm /F2+0 7.8 Tf 9.36 TL (Adjusted pose) Tj T* ET
+n 80 328.8898 m 56 328.8898 l S
+n 56 328.8898 m 56 275.8898 l S
+n 56 275.8898 m 80 275.8898 l S
 1 1 1 rg
 n
-82.2 231.8898 m
-82.2 233.1048 81.21503 234.0898 80 234.0898 c
-78.78497 234.0898 77.8 233.1048 77.8 231.8898 c
-77.8 230.6747 78.78497 229.6898 80 229.6898 c
-81.21503 229.6898 82.2 230.6747 82.2 231.8898 c
+82.2 275.8898 m
+82.2 277.1048 81.21503 278.0898 80 278.0898 c
+78.78497 278.0898 77.8 277.1048 77.8 275.8898 c
+77.8 274.6747 78.78497 273.6898 80 273.6898 c
+81.21503 273.6898 82.2 274.6747 82.2 275.8898 c
 f*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 74 228.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
+BT 1 0 0 1 74 272.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 88 255.8898 Tm /F2+0 7.8 Tf 9.36 TL (Contact and distance results) Tj T* ET
-n 80 231.8898 m 56 231.8898 l S
-n 56 231.8898 m 56 178.8898 l S
-n 56 178.8898 m 80 178.8898 l S
+BT 1 0 0 1 88 299.8898 Tm /F2+0 7.8 Tf 9.36 TL (Contact and distance results) Tj T* ET
+n 80 275.8898 m 56 275.8898 l S
+n 56 275.8898 m 56 222.8898 l S
+n 56 222.8898 m 80 222.8898 l S
 1 1 1 rg
 n
-82.2 178.8898 m
-82.2 180.1048 81.21503 181.0898 80 181.0898 c
-78.78497 181.0898 77.8 180.1048 77.8 178.8898 c
-77.8 177.6747 78.78497 176.6898 80 176.6898 c
-81.21503 176.6898 82.2 177.6747 82.2 178.8898 c
+82.2 222.8898 m
+82.2 224.1048 81.21503 225.0898 80 225.0898 c
+78.78497 225.0898 77.8 224.1048 77.8 222.8898 c
+77.8 221.6747 78.78497 220.6898 80 220.6898 c
+81.21503 220.6898 82.2 221.6747 82.2 222.8898 c
 f*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 74 175.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
+BT 1 0 0 1 74 219.8898 Tm /F4+0 8 Tf 9.6 TL (\001) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 88 202.8898 Tm /F2+0 7.8 Tf 9.36 TL (Evaluation results) Tj T* ET
+BT 1 0 0 1 88 246.8898 Tm /F2+0 7.8 Tf 9.36 TL (Evaluation results) Tj T* ET
 1 1 1 rg
 .878431 .878431 .878431 RG
 .8 w
 n
-83 480.8898 m
-544.2756 480.8898 l
-545.934 480.8898 547.2756 482.2314 547.2756 483.8898 c
-547.2756 509.8898 l
-547.2756 511.5482 545.934 512.8898 544.2756 512.8898 c
-83 512.8898 l
-81.3416 512.8898 80 511.5482 80 509.8898 c
-80 483.8898 l
-80 482.2314 81.3416 480.8898 83 480.8898 c
+83 524.8898 m
+544.2756 524.8898 l
+545.934 524.8898 547.2756 526.2314 547.2756 527.8898 c
+547.2756 553.8898 l
+547.2756 555.5482 545.934 556.8898 544.2756 556.8898 c
+83 556.8898 l
+81.3416 556.8898 80 555.5482 80 553.8898 c
+80 527.8898 l
+80 526.2314 81.3416 524.8898 83 524.8898 c
 h
 B*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 90 499.8898 Tm /F3+0 8 Tf 9.6 TL (01) Tj T* ET
+BT 1 0 0 1 90 543.8898 Tm /F3+0 8 Tf 9.6 TL (01) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 118 500.8898 Tm /F3+0 8.5 Tf 10.2 TL (Model preparation) Tj T* ET
+BT 1 0 0 1 118 544.8898 Tm /F3+0 8.5 Tf 10.2 TL (Model preparation) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 296 500.8898 Tm /F2+0 7.8 Tf 9.36 TL (Four STLs \002 working models) Tj T* ET
+BT 1 0 0 1 296 544.8898 Tm /F2+0 7.8 Tf 9.36 TL (Four STLs \002 working models) Tj T* ET
 1 1 1 rg
 .878431 .878431 .878431 RG
 .8 w
 n
-83 427.8898 m
-544.2756 427.8898 l
-545.934 427.8898 547.2756 429.2314 547.2756 430.8898 c
-547.2756 456.8898 l
-547.2756 458.5482 545.934 459.8898 544.2756 459.8898 c
-83 459.8898 l
-81.3416 459.8898 80 458.5482 80 456.8898 c
-80 430.8898 l
-80 429.2314 81.3416 427.8898 83 427.8898 c
+83 471.8898 m
+544.2756 471.8898 l
+545.934 471.8898 547.2756 473.2314 547.2756 474.8898 c
+547.2756 500.8898 l
+547.2756 502.5482 545.934 503.8898 544.2756 503.8898 c
+83 503.8898 l
+81.3416 503.8898 80 502.5482 80 500.8898 c
+80 474.8898 l
+80 473.2314 81.3416 471.8898 83 471.8898 c
 h
 B*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 90 446.8898 Tm /F3+0 8 Tf 9.6 TL (02) Tj T* ET
+BT 1 0 0 1 90 490.8898 Tm /F3+0 8 Tf 9.6 TL (02) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 118 447.8898 Tm /F3+0 8.5 Tf 10.2 TL (Landmarks) Tj T* ET
+BT 1 0 0 1 118 491.8898 Tm /F3+0 8.5 Tf 10.2 TL (Landmarks) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 296 447.8898 Tm /F2+0 7.8 Tf 9.36 TL (30 dental \001 30 maxillofacial) Tj T* ET
+BT 1 0 0 1 296 491.8898 Tm /F2+0 7.8 Tf 9.36 TL (30 dental \001 30 maxillofacial) Tj T* ET
 1 1 1 rg
 .878431 .878431 .878431 RG
 .8 w
 n
-83 374.8898 m
-544.2756 374.8898 l
-545.934 374.8898 547.2756 376.2314 547.2756 377.8898 c
-547.2756 403.8898 l
-547.2756 405.5482 545.934 406.8898 544.2756 406.8898 c
-83 406.8898 l
-81.3416 406.8898 80 405.5482 80 403.8898 c
-80 377.8898 l
-80 376.2314 81.3416 374.8898 83 374.8898 c
+83 418.8898 m
+544.2756 418.8898 l
+545.934 418.8898 547.2756 420.2314 547.2756 421.8898 c
+547.2756 447.8898 l
+547.2756 449.5482 545.934 450.8898 544.2756 450.8898 c
+83 450.8898 l
+81.3416 450.8898 80 449.5482 80 447.8898 c
+80 421.8898 l
+80 420.2314 81.3416 418.8898 83 418.8898 c
 h
 B*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 90 393.8898 Tm /F3+0 8 Tf 9.6 TL (03) Tj T* ET
+BT 1 0 0 1 90 437.8898 Tm /F3+0 8 Tf 9.6 TL (03) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 118 394.8898 Tm /F3+0 8.5 Tf 10.2 TL (Anatomical frame) Tj T* ET
+BT 1 0 0 1 118 438.8898 Tm /F3+0 8.5 Tf 10.2 TL (Anatomical frame) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 296 394.8898 Tm /F2+0 7.8 Tf 9.36 TL (Landmark-based reference) Tj T* ET
+BT 1 0 0 1 296 438.8898 Tm /F2+0 7.8 Tf 9.36 TL (Landmark-based reference) Tj T* ET
 1 1 1 rg
 .878431 .878431 .878431 RG
 .8 w
 n
-83 321.8898 m
-544.2756 321.8898 l
-545.934 321.8898 547.2756 323.2314 547.2756 324.8898 c
-547.2756 350.8898 l
-547.2756 352.5482 545.934 353.8898 544.2756 353.8898 c
-83 353.8898 l
-81.3416 353.8898 80 352.5482 80 350.8898 c
-80 324.8898 l
-80 323.2314 81.3416 321.8898 83 321.8898 c
+83 365.8898 m
+544.2756 365.8898 l
+545.934 365.8898 547.2756 367.2314 547.2756 368.8898 c
+547.2756 394.8898 l
+547.2756 396.5482 545.934 397.8898 544.2756 397.8898 c
+83 397.8898 l
+81.3416 397.8898 80 396.5482 80 394.8898 c
+80 368.8898 l
+80 367.2314 81.3416 365.8898 83 365.8898 c
 h
 B*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 90 340.8898 Tm /F3+0 8 Tf 9.6 TL (04) Tj T* ET
+BT 1 0 0 1 90 384.8898 Tm /F3+0 8 Tf 9.6 TL (04) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 118 341.8898 Tm /F3+0 8.5 Tf 10.2 TL (Occlusion and adjustment) Tj T* ET
+BT 1 0 0 1 118 385.8898 Tm /F3+0 8.5 Tf 10.2 TL (Occlusion and adjustment) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 296 341.8898 Tm /F2+0 7.8 Tf 9.36 TL (Automatic occlusion \001 6-DOF \001 pivot rotation) Tj T* ET
+BT 1 0 0 1 296 385.8898 Tm /F2+0 7.8 Tf 9.36 TL (Automatic occlusion \001 6-DOF \001 pivot rotation) Tj T* ET
 1 1 1 rg
 .878431 .878431 .878431 RG
 .8 w
 n
-83 268.8898 m
-544.2756 268.8898 l
-545.934 268.8898 547.2756 270.2314 547.2756 271.8898 c
-547.2756 297.8898 l
-547.2756 299.5482 545.934 300.8898 544.2756 300.8898 c
-83 300.8898 l
-81.3416 300.8898 80 299.5482 80 297.8898 c
-80 271.8898 l
-80 270.2314 81.3416 268.8898 83 268.8898 c
+83 312.8898 m
+544.2756 312.8898 l
+545.934 312.8898 547.2756 314.2314 547.2756 315.8898 c
+547.2756 341.8898 l
+547.2756 343.5482 545.934 344.8898 544.2756 344.8898 c
+83 344.8898 l
+81.3416 344.8898 80 343.5482 80 341.8898 c
+80 315.8898 l
+80 314.2314 81.3416 312.8898 83 312.8898 c
 h
 B*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 90 287.8898 Tm /F3+0 8 Tf 9.6 TL (05) Tj T* ET
+BT 1 0 0 1 90 331.8898 Tm /F3+0 8 Tf 9.6 TL (05) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 118 288.8898 Tm /F3+0 8.5 Tf 10.2 TL (Contact analysis) Tj T* ET
+BT 1 0 0 1 118 332.8898 Tm /F3+0 8.5 Tf 10.2 TL (Contact analysis) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 296 288.8898 Tm /F2+0 7.8 Tf 9.36 TL (Contact state \001 distance view) Tj T* ET
+BT 1 0 0 1 296 332.8898 Tm /F2+0 7.8 Tf 9.36 TL (Contact state \001 distance view) Tj T* ET
 1 1 1 rg
 .878431 .878431 .878431 RG
 .8 w
 n
-83 215.8898 m
-544.2756 215.8898 l
-545.934 215.8898 547.2756 217.2314 547.2756 218.8898 c
-547.2756 244.8898 l
-547.2756 246.5482 545.934 247.8898 544.2756 247.8898 c
-83 247.8898 l
-81.3416 247.8898 80 246.5482 80 244.8898 c
-80 218.8898 l
-80 217.2314 81.3416 215.8898 83 215.8898 c
+83 259.8898 m
+544.2756 259.8898 l
+545.934 259.8898 547.2756 261.2314 547.2756 262.8898 c
+547.2756 288.8898 l
+547.2756 290.5482 545.934 291.8898 544.2756 291.8898 c
+83 291.8898 l
+81.3416 291.8898 80 290.5482 80 288.8898 c
+80 262.8898 l
+80 261.2314 81.3416 259.8898 83 259.8898 c
 h
 B*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 90 234.8898 Tm /F3+0 8 Tf 9.6 TL (06) Tj T* ET
+BT 1 0 0 1 90 278.8898 Tm /F3+0 8 Tf 9.6 TL (06) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 118 235.8898 Tm /F3+0 8.5 Tf 10.2 TL (Evaluation) Tj T* ET
+BT 1 0 0 1 118 279.8898 Tm /F3+0 8.5 Tf 10.2 TL (Evaluation) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 296 235.8898 Tm /F2+0 7.8 Tf 9.36 TL (RMSE \001 Gap \001 FRE) Tj T* ET
+BT 1 0 0 1 296 279.8898 Tm /F2+0 7.8 Tf 9.36 TL (RMSE \001 Gap \001 FRE) Tj T* ET
 1 1 1 rg
 .878431 .878431 .878431 RG
 .8 w
 n
-83 162.8898 m
-544.2756 162.8898 l
-545.934 162.8898 547.2756 164.2314 547.2756 165.8898 c
-547.2756 191.8898 l
-547.2756 193.5482 545.934 194.8898 544.2756 194.8898 c
-83 194.8898 l
-81.3416 194.8898 80 193.5482 80 191.8898 c
-80 165.8898 l
-80 164.2314 81.3416 162.8898 83 162.8898 c
+83 206.8898 m
+544.2756 206.8898 l
+545.934 206.8898 547.2756 208.2314 547.2756 209.8898 c
+547.2756 235.8898 l
+547.2756 237.5482 545.934 238.8898 544.2756 238.8898 c
+83 238.8898 l
+81.3416 238.8898 80 237.5482 80 235.8898 c
+80 209.8898 l
+80 208.2314 81.3416 206.8898 83 206.8898 c
 h
 B*
 .101961 .337255 .858824 rg
-BT 1 0 0 1 90 181.8898 Tm /F3+0 8 Tf 9.6 TL (07) Tj T* ET
+BT 1 0 0 1 90 225.8898 Tm /F3+0 8 Tf 9.6 TL (07) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 118 182.8898 Tm /F3+0 8.5 Tf 10.2 TL (Save and export) Tj T* ET
+BT 1 0 0 1 118 226.8898 Tm /F3+0 8.5 Tf 10.2 TL (Save and export) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 296 182.8898 Tm /F2+0 7.8 Tf 9.36 TL (Project \001 evaluation results) Tj T* ET
+BT 1 0 0 1 296 226.8898 Tm /F2+0 7.8 Tf 9.36 TL (Project \001 evaluation results) Tj T* ET
 .603922 .203922 .070588 rg
-BT 1 0 0 1 48 146.8898 Tm /F3+0 8.5 Tf 10.2 TL (Implemented scope \001 Under researcher validation) Tj T* ET
+BT 1 0 0 1 48 190.8898 Tm /F3+0 8.5 Tf 10.2 TL (Implemented scope \001 Under researcher validation) Tj T* ET
  
 endstream
 endobj
@@ -1732,7 +1727,7 @@ endstream
 endobj
 40 0 obj
 <<
-/Length 3424
+/Length 3463
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -1751,7 +1746,7 @@ BT 1 0 0 1 530.7705 17 Tm /F2+0 7.5 Tf 9 TL (5 / 6) Tj T* ET
 BT 1 0 0 1 415.3925 17 Tm /F2+0 7.5 Tf 9 TL (uiop3847@naver.com) Tj T* ET
 q
 242.6378 0 0 116.2639 48 628.2578 cm
-/FormXob.d301ebc0be86d43c4504a7552481061a Do
+/FormXob.edb05bde49ddc49309c66b857b762e5a Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 599.8898 Tm /F2+0 7.7 Tf 9.24 TL (Figure 2. Researchers enter landmarks while viewing a reference) Tj T* ET
@@ -1761,7 +1756,7 @@ BT 1 0 0 1 48 589.8898 Tm /F2+0 7.7 Tf 9.24 TL (image beside a zoomable 3D view.
 BT 1 0 0 1 48 579.8898 Tm /F2+0 7.7 Tf 9.24 TL (data.) Tj T* ET
 q
 242.6378 0 0 116.2639 304.6378 628.2578 cm
-/FormXob.ba028070e07cd20cad9bf237cc3f27e5 Do
+/FormXob.cc9b703d289dbaa204c198531cfed52e Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 304.6378 599.8898 Tm /F2+0 7.7 Tf 9.24 TL (Figure 3. The occlusion workspace compares the occlusal state and) Tj T* ET
@@ -1771,7 +1766,7 @@ BT 1 0 0 1 304.6378 589.8898 Tm /F2+0 7.7 Tf 9.24 TL (contact-distance map acros
 BT 1 0 0 1 304.6378 579.8898 Tm /F2+0 7.7 Tf 9.24 TL (test data.) Tj T* ET
 q
 499.2756 0 0 239.2362 48 309.6535 cm
-/FormXob.065bf8bf84337ecc5b3ee6aa0a736974 Do
+/FormXob.ab39c8a70a2245a055310868c728218c Do
 Q
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 289.1535 Tm /F2+0 8.5 Tf 10.2 TL (Figure 4. The evaluation screen combines RMSE, Gap, and FRE calculation with result export. Displayed values illustrate the UI,) Tj T* ET
@@ -1789,21 +1784,21 @@ BT 1 0 0 1 48 166.6535 Tm /F2+0 10 Tf 12 TL (Samsung Medical Center researchers 
 .333333 .333333 .333333 rg
 BT 1 0 0 1 48 150.6535 Tm /F2+0 10 Tf 12 TL (and directly review development builds. The AI landmark model was provided by the Samsung Medical) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 134.6535 Tm /F2+0 10 Tf 12 TL (Center research team; I integrated it as a separate process \(CPU/CUDA selection, rollback on cancel,) Tj T* ET
+BT 1 0 0 1 48 134.6535 Tm /F2+0 10 Tf 12 TL (Center research team; I integrated it into the app and did not train it. The DIGITRACK team supports) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 118.6535 Tm /F2+0 10 Tf 12 TL (ground-truth comparison\) and did not train it. The DIGITRACK team supports occlusion-engine) Tj T* ET
-.333333 .333333 .333333 rg
-BT 1 0 0 1 48 102.6535 Tm /F2+0 10 Tf 12 TL (implementation and research.) Tj T* ET
+BT 1 0 0 1 48 118.6535 Tm /F2+0 10 Tf 12 TL (occlusion-engine implementation and research.) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 73.65354 Tm /F3+0 11 Tf 13.2 TL (Limitations) Tj T* ET
+BT 1 0 0 1 48 89.65354 Tm /F3+0 11 Tf 13.2 TL (Limitations) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 53.65354 Tm /F2+0 10 Tf 12 TL (The software is under researcher validation as a development and demonstration build. This case does not) Tj T* ET
+BT 1 0 0 1 48 69.65354 Tm /F2+0 10 Tf 12 TL (The software is under researcher validation as a development and demonstration build. This case does not) Tj T* ET
+.333333 .333333 .333333 rg
+BT 1 0 0 1 48 53.65354 Tm /F2+0 10 Tf 12 TL (claim hospital installation, use in real surgery, medical-device status, or clinical efficacy, accuracy, or safety;) Tj T* ET
  
 endstream
 endobj
 41 0 obj
 <<
-/Length 3562
+/Length 2994
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -1821,51 +1816,45 @@ BT 1 0 0 1 530.7705 17 Tm /F2+0 7.5 Tf 9 TL (6 / 6) Tj T* ET
 .101961 .337255 .858824 rg
 BT 1 0 0 1 415.3925 17 Tm /F2+0 7.5 Tf 9 TL (uiop3847@naver.com) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 753.8898 Tm /F2+0 10 Tf 12 TL (claim hospital installation, use in real surgery, medical-device status, or clinical efficacy, accuracy, or safety;) Tj T* ET
-.333333 .333333 .333333 rg
-BT 1 0 0 1 48 737.8898 Tm /F2+0 10 Tf 12 TL (displayed values are not performance outcomes.) Tj T* ET
+BT 1 0 0 1 48 753.8898 Tm /F2+0 10 Tf 12 TL (displayed values are not performance outcomes.) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 708.8898 Tm /F3+0 11 Tf 13.2 TL (Collaboration boundary) Tj T* ET
+BT 1 0 0 1 48 724.8898 Tm /F3+0 11 Tf 13.2 TL (Collaboration boundary) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 688.8898 Tm /F2+0 10 Tf 12 TL (The long-term Samsung Medical Center and DIGITRACK R&D direction expands from digital occlusion) Tj T* ET
+BT 1 0 0 1 48 704.8898 Tm /F2+0 10 Tf 12 TL (The long-term Samsung Medical Center and DIGITRACK R&D direction expands from digital occlusion) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 672.8898 Tm /F2+0 10 Tf 12 TL (toward normal-occlusion-based mandibular motion and complete oral and maxillofacial surgical planning.) Tj T* ET
+BT 1 0 0 1 48 688.8898 Tm /F2+0 10 Tf 12 TL (toward normal-occlusion-based mandibular motion and complete oral and maxillofacial surgical planning.) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 656.8898 Tm /F2+0 10 Tf 12 TL (The 2026 discussions specified hospital-defined landmarks in the original STL coordinate frame and) Tj T* ET
-.333333 .333333 .333333 rg
-BT 1 0 0 1 48 640.8898 Tm /F2+0 10 Tf 12 TL (distinguished annotation, model training, and application integration responsibilities. Redesign began in) Tj T* ET
-.333333 .333333 .333333 rg
-BT 1 0 0 1 48 624.8898 Tm /F2+0 10 Tf 12 TL (March; the first commit in the new repository dates to April.) Tj T* ET
+BT 1 0 0 1 48 672.8898 Tm /F2+0 10 Tf 12 TL (The hospital research team handles annotation and model training; I handle application integration.) Tj T* ET
 .101961 .101961 .101961 RG
 .9 w
-n 48 592.8898 m 547.2756 592.8898 l S
+n 48 640.8898 m 547.2756 640.8898 l S
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 558.8898 Tm /F3+0 14 Tf 16.8 TL (Implementation technologies) Tj T* ET
+BT 1 0 0 1 48 606.8898 Tm /F3+0 14 Tf 16.8 TL (Implementation technologies) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 534.8898 Tm /F2+0 10 Tf 12 TL (3D Slicer \001 C++ \001 Qt 6 \001 Python \001 VTK \001 PyBullet \001 SOFA \001 ONNX Runtime \001 CTest \001 NSIS) Tj T* ET
+BT 1 0 0 1 48 582.8898 Tm /F2+0 10 Tf 12 TL (3D Slicer \001 C++ \001 Qt 6 \001 Python \001 VTK \001 PyBullet \001 SOFA) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 509.8898 Tm /F3+0 11 Tf 13.2 TL (Primary capability) Tj T* ET
+BT 1 0 0 1 48 557.8898 Tm /F3+0 11 Tf 13.2 TL (Primary capability) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 489.8898 Tm /F2+0 10 Tf 12 TL (Surgical Navigation & Optical Tracking \001 3D Registration & Computer Vision) Tj T* ET
+BT 1 0 0 1 48 537.8898 Tm /F2+0 10 Tf 12 TL (Surgical Navigation & Optical Tracking \001 3D Registration & Computer Vision) Tj T* ET
 .101961 .101961 .101961 RG
 .9 w
-n 48 457.8898 m 547.2756 457.8898 l S
+n 48 505.8898 m 547.2756 505.8898 l S
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 423.8898 Tm /F3+0 14 Tf 16.8 TL (Registered public evidence) Tj T* ET
+BT 1 0 0 1 48 471.8898 Tm /F3+0 14 Tf 16.8 TL (Registered public evidence) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 399.8898 Tm /F2+0 10 Tf 12 TL (No external public link is currently registered.) Tj T* ET
+BT 1 0 0 1 48 447.8898 Tm /F2+0 10 Tf 12 TL (No external public link is currently registered.) Tj T* ET
 .101961 .101961 .101961 rg
-BT 1 0 0 1 48 370.8898 Tm /F3+0 11 Tf 13.2 TL (What to bring) Tj T* ET
+BT 1 0 0 1 48 418.8898 Tm /F3+0 11 Tf 13.2 TL (What to bring) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 350.8898 Tm /F2+0 10 Tf 12 TL (Share the problem, data or sensors, target validation, and schedule. We can define coordinate and evidence) Tj T* ET
+BT 1 0 0 1 48 398.8898 Tm /F2+0 10 Tf 12 TL (Share the problem, data or sensors, target validation, and schedule. We can define coordinate and evidence) Tj T* ET
 .333333 .333333 .333333 rg
-BT 1 0 0 1 48 334.8898 Tm /F2+0 10 Tf 12 TL (boundaries together.) Tj T* ET
+BT 1 0 0 1 48 382.8898 Tm /F2+0 10 Tf 12 TL (boundaries together.) Tj T* ET
 .101961 .337255 .858824 rg
-BT 1 0 0 1 48 309.8898 Tm /F2+0 9.5 Tf 11.4 TL (uiop3847@naver.com) Tj T* ET
-n 48 307.8898 m 141.5852 307.8898 l S
+BT 1 0 0 1 48 357.8898 Tm /F2+0 9.5 Tf 11.4 TL (uiop3847@naver.com) Tj T* ET
+n 48 355.8898 m 141.5852 355.8898 l S
 .101961 .337255 .858824 rg
-BT 1 0 0 1 48 289.8898 Tm /F2+0 9.5 Tf 11.4 TL (rafaam11.github.io) Tj T* ET
-n 48 287.8898 m 128.2212 287.8898 l S
+BT 1 0 0 1 48 337.8898 Tm /F2+0 9.5 Tf 11.4 TL (rafaam11.github.io) Tj T* ET
+n 48 335.8898 m 128.2212 335.8898 l S
  
 endstream
 endobj
@@ -1909,10 +1898,10 @@ xref
 0001340986 00000 n 
 0001341079 00000 n 
 0001344539 00000 n 
-0001351737 00000 n 
-0001362300 00000 n 
-0001370784 00000 n 
-0001374260 00000 n 
+0001351629 00000 n 
+0001361754 00000 n 
+0001370238 00000 n 
+0001373753 00000 n 
 trailer
 <<
 /ID 
@@ -1924,5 +1913,5 @@ trailer
 /Size 42
 >>
 startxref
-1377874
+1376799
 %%EOF

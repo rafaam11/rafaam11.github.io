@@ -25,7 +25,7 @@
   }
   // Editorial labels only. Event dates, prose, links and evidence stay canonical.
   var labels = {
-    'neuropilot-evaluation-review-2026': ['research', 'NeuroPilot 평가 도구와 기준 데이터 검토', 'NeuroPilot evaluation and reference-data review'],
+    'blog-series-2026': ['software', '블로그 연재 「수술 내비게이션을 위한 컴퓨터 비전」 시작', 'Blog series on computer vision for surgical navigation'],
     'shanghai-field-trip-2018': ['activity', '상하이 로봇전시회·글로벌 기업 탐방', 'Shanghai robot show and company tour'],
     'club-mt-2018': ['activity', '발명동아리 봄 MT', 'Invention club spring trip'],
     'invention-club-camp-2018': ['activity', '2018 하계 발명·창의 캠프 운영', '2018 summer invention camp'],
@@ -45,7 +45,7 @@
     'surface-guidance-research-2026': ['research', '표면유도 호흡추적 연구 시작', 'Surface-guided respiratory tracking research'],
     'omfs-vr-poster-2026': ['conference', 'OMFS VR 상담 플랫폼 포스터 발표', 'OMFS VR consultation poster'],
     'digital-occlusion-redesign-2026': ['research', '디지털 교합 워크플로우 재설계', 'Digital occlusion workflow redesign'],
-    'dotori-development-start-2025': ['research', 'DOTORI 센서 정합·안전 소프트웨어 개발', 'DOTORI sensor registration and safety software'],
+    'forklift-development-start-2025': ['research', '무인지게차 비전·센서 통합 개발 시작', 'Autonomous forklift vision and sensor integration'],
     'server-client-study-public-2025': ['software', '서버·클라이언트 학습 저장소 공개', 'Server-client study repository'],
     'lightglue-experiment-public-2025': ['software', 'LightGlue 특징점 매칭 실험 공개', 'LightGlue feature-matching experiments'],
     'samurai-yolo-experiment-public-2025': ['software', 'SAMURAI·YOLO 객체 추적 실험 공개', 'SAMURAI and YOLO tracking experiments'],

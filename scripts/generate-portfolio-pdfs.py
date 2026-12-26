@@ -32,10 +32,6 @@ EXPECTED_SLUGS = [
     "mandibular-fracture",
     "digital-occlusion-workflow",
     "life-careverse",
-    "rtms-navigation",
-    "respiratory-surface-guidance",
-    "skadi-tracking-software",
-    "unmanned-forklift",
     "ai-build-lab",
 ]
 LEGACY_MIGRATION_SLUGS = set(EXPECTED_SLUGS) - {"digital-occlusion-workflow"}
@@ -46,10 +42,6 @@ EXPECTED_DIAGRAM_KIND = {
     "digital-occlusion-workflow": "system-flow",
     "mandibular-fracture": "optimization-loop",
     "life-careverse": "sync-topology",
-    "rtms-navigation": "navigation-loop",
-    "respiratory-surface-guidance": "surface-gating-chain",
-    "skadi-tracking-software": "tracking-sdk-stack",
-    "unmanned-forklift": "sensor-convergence",
     "ai-build-lab": "product-loop",
 }
 LOCALES = ["ko", "en"]
@@ -496,7 +488,7 @@ def validate_export_schema(payload: dict[str, Any]) -> None:
         capability_keys.add(key)
         validate_translation_record(capability, f"PDF input capability {index}", ["title"])
 
-    tiers = require_array(payload.get("tiers"), "PDF input tiers", 5)
+    tiers = require_array(payload.get("tiers"), "PDF input tiers", 3)
     tier_keys: set[str] = set()
     for index, value in enumerate(tiers, start=1):
         tier = require_object(value, f"PDF input tier {index}")
@@ -581,81 +573,6 @@ def validate_export_schema(payload: dict[str, Any]) -> None:
         require(evidence_id == require_text(lead.get("id"), f"PDF input project {slug} lead media id"),
                 f"PDF input project {slug} PDF sequence evidenceId must reference lead media.")
         project_sequence_evidence[slug] = evidence_id
-        case_layout = project.get("caseLayout")
-        require(case_layout is None or case_layout in {"standard", "product-console"},
-                f"PDF input project {slug} case layout must be standard or product-console.")
-        if case_layout == "product-console":
-            require("video" not in media and "poster" not in media,
-                    f"PDF input project {slug} product-console media must not contain video or poster entries.")
-            gallery = require_array(media.get("gallery"), f"PDF input project {slug} product-console gallery", 4)
-            media_items = [lead, *gallery]
-            media_ids: set[str] = set()
-            for media_index, media_value in enumerate(media_items, start=1):
-                item = require_object(media_value, f"PDF input project {slug} product media {media_index}")
-                identifier = require_text(item.get("id"), f"PDF input project {slug} product media {media_index} id")
-                require(identifier not in media_ids, f"PDF input project {slug} product media id is duplicated: {identifier}.")
-                media_ids.add(identifier)
-                require(item.get("type") == "image" and item.get("status") == "approved",
-                        f"PDF input project {slug} product-console media must contain five approved images.")
-                validate_translation_record(item, f"PDF input project {slug} product media {media_index}", ["caption", "alt"])
-
-            history = require_object(project.get("productHistory"), f"PDF input project {slug} productHistory")
-            validate_translation_record(history, f"PDF input project {slug} productHistory", ["body"])
-
-            modules = require_array(project.get("consoleModules"),
-                                    f"PDF input project {slug} consoleModules", 2)
-            require([module.get("key") if isinstance(module, dict) else None for module in modules]
-                    == ["desktop-app", "api"],
-                    f"PDF input project {slug} console modules must be desktop-app and api in order.")
-            for module_index, module_value in enumerate(modules, start=1):
-                module = require_object(module_value, f"PDF input project {slug} console module {module_index}")
-                module_evidence = require_array(module.get("evidenceIds"),
-                                                f"PDF input project {slug} console module {module_index} evidenceIds")
-                require(bool(module_evidence)
-                        and all(isinstance(identifier, str) and identifier in media_ids for identifier in module_evidence)
-                        and len(set(module_evidence)) == len(module_evidence),
-                        f"PDF input project {slug} console module {module_index} must reference distinct product media.")
-                validate_translation_record(module, f"PDF input project {slug} console module {module_index}",
-                                            ["title", "summary", "ownedRole", "teamBoundary"])
-
-            flow = require_object(project.get("apiFlow"), f"PDF input project {slug} apiFlow")
-            require(flow.get("nodes") == ["Application", "DtSkadi.dll", "OpenEx()"],
-                    f"PDF input project {slug} API flow nodes are invalid.")
-            require(flow.get("outcomes") == ["Ready", "Error handled"],
-                    f"PDF input project {slug} API flow outcomes are invalid.")
-            require(require_text(flow.get("changeNoteHref"), f"PDF input project {slug} API change note").startswith("https://"),
-                    f"PDF input project {slug} API change note must use HTTPS.")
-            validate_translation_record(flow, f"PDF input project {slug} apiFlow",
-                                        ["title", "summary", "changeNoteLabel"])
-
-            tracks = require_array(project.get("applicationTracks"),
-                                   f"PDF input project {slug} applicationTracks", 2)
-            require([(track.get("key"), track.get("kind")) if isinstance(track, dict) else (None, None)
-                     for track in tracks] == [("medical", "primary"), ("industrial", "extension")],
-                    f"PDF input project {slug} application tracks must be medical primary and industrial extension.")
-            for track_index, track_value in enumerate(tracks, start=1):
-                track = require_object(track_value, f"PDF input project {slug} application track {track_index}")
-                track_evidence = require_array(track.get("evidenceIds"),
-                                               f"PDF input project {slug} application track {track_index} evidenceIds")
-                require(bool(track_evidence)
-                        and all(isinstance(identifier, str) and identifier in media_ids
-                                for identifier in track_evidence)
-                        and len(set(track_evidence)) == len(track_evidence),
-                        f"PDF input project {slug} application track {track_index} must reference distinct product media.")
-                validate_translation_record(track, f"PDF input project {slug} application track {track_index}",
-                                            ["title", "summary", "ownedRole", "teamBoundary"])
-
-            resources = require_array(project.get("publicResources"),
-                                      f"PDF input project {slug} publicResources", 4)
-            for resource_index, resource_value in enumerate(resources, start=1):
-                resource = require_object(resource_value, f"PDF input project {slug} public resource {resource_index}")
-                require(resource.get("type") in {"documentation", "product"},
-                        f"PDF input project {slug} public resource {resource_index} has an invalid type.")
-                href = require_text(resource.get("href"), f"PDF input project {slug} public resource {resource_index} href")
-                require(href.startswith("https://") and "github.com" not in href.lower(),
-                        f"PDF input project {slug} public resource {resource_index} must use a non-GitHub HTTPS URL.")
-                validate_translation_record(resource, f"PDF input project {slug} public resource {resource_index}",
-                                            ["title", "description"])
         if story_keys:
             raw_references = sequence.get("diagrams") if "diagrams" in sequence else [sequence.get("diagram")]
             references = require_array(raw_references, f"PDF input project {slug} PDF sequence diagrams")
@@ -738,7 +655,7 @@ def validate_export_schema(payload: dict[str, Any]) -> None:
             href = require_text(link.get("href"), f"PDF input project {slug} link {link_index} href")
             require(href.startswith("https://"), f"PDF input project {slug} link {link_index} must use HTTPS.")
             validate_translation_record(link, f"PDF input project {slug} link {link_index}", ["label"])
-    require(project_slugs == EXPECTED_SLUGS, "PDF input must contain the nine canonical projects in order.")
+    require(project_slugs == EXPECTED_SLUGS, "PDF input must contain the five canonical projects in order.")
 
     evidence_entries = require_array(payload.get("evidence"), "PDF input evidence")
     evidence_ids: set[str] = set()
@@ -1426,21 +1343,6 @@ class TechnicalDocument:
             box(*centers[0], 146, 46, nodes[0], 0)
             for index in range(1, 4):
                 box(*centers[index], 126, 46, nodes[index], index)
-        elif kind == "navigation-loop":
-            centers = [(center_x - 150, center_y + 41), (center_x, center_y + 41),
-                       (center_x + 150, center_y + 41), (center_x, center_y - 42)]
-            for start, end in [(0, 1), (1, 2), (2, 3), (3, 0)]:
-                connector(centers[start], centers[end], "warm" if start == 3 else "signal")
-            for index, center in enumerate(centers):
-                box(*center, 124, 48, nodes[index], index)
-        elif kind == "sensor-convergence":
-            centers = [(self.left + 98, center_y + 54), (self.left + 98, center_y + 6),
-                       (self.left + 98, center_y - 42), (self.right - 118, center_y + 6)]
-            for index in range(3):
-                connector((centers[index][0] + 66, centers[index][1]), (centers[3][0] - 76, centers[3][1]))
-            for index in range(3):
-                box(*centers[index], 132, 42, nodes[index], index)
-            box(*centers[3], 152, 62, nodes[3], 3)
         elif kind == "product-loop":
             centers = [(center_x, center_y + 54), (center_x + 155, center_y + 6),
                        (center_x, center_y - 42), (center_x - 155, center_y + 6)]
@@ -1448,25 +1350,6 @@ class TechnicalDocument:
                 connector(centers[index], centers[(index + 1) % 4], "warm" if index == 3 else "signal")
             for index, center in enumerate(centers):
                 box(*center, 132, 46, nodes[index], index)
-        elif kind == "surface-gating-chain":
-            # One sensor stack feeds a far-field and a near-field track that converge on the
-            # same output, so this geometry forks and rejoins rather than running as a line.
-            left_center = (self.left + 78, center_y)
-            track_centers = [(center_x, center_y + 36), (center_x, center_y - 36)]
-            right_center = (self.right - 88, center_y)
-            for track in track_centers:
-                connector((left_center[0] + 60, center_y), (track[0] - 74, track[1]))
-                connector((track[0] + 74, track[1]), (right_center[0] - 62, center_y), "warm")
-            box(*left_center, 120, 50, nodes[0], 0)
-            box(*track_centers[0], 148, 44, nodes[1], 1)
-            box(*track_centers[1], 148, 44, nodes[2], 2)
-            box(*right_center, 124, 50, nodes[3], 3)
-        elif kind == "tracking-sdk-stack":
-            centers = [(self.left + 62 + index * ((self.right - self.left - 124) / 3), center_y) for index in range(4)]
-            for index in range(3):
-                connector((centers[index][0] + 58, center_y), (centers[index + 1][0] - 58, center_y))
-            for index, center in enumerate(centers):
-                box(*center, 116, 58, nodes[index], index)
         else:
             raise ValueError(f"Unknown PDF diagram kind: {kind}.")
         return bottom
@@ -1839,171 +1722,9 @@ def public_project_links(payload: dict[str, Any], project: dict[str, Any],
     return links
 
 
-def product_console_pdf_labels(locale: str) -> dict[str, str]:
-    if locale == "ko":
-        return {
-            "overview": "개요",
-            "desktop_app": "데스크톱 앱",
-            "api_role": "API·개인 역할",
-            "medical": "의료 통합",
-            "industrial": "산업 확장 · 공개 문서 · 한계",
-            "history": "제품 명칭 안내",
-            "problem": "제품이 다루는 문제",
-            "api_flow": "API 연결 흐름",
-            "owned": "내 역할",
-            "team": "팀·협력자 경계",
-            "resources": "공개 문서와 제품 정보",
-            "limits": "한계와 팀 결과",
-        }
-    return {
-        "overview": "Overview",
-        "desktop_app": "Desktop app",
-        "api_role": "API · personal role",
-        "medical": "Medical integration",
-        "industrial": "Industrial extension · public resources · limits",
-        "history": "Product naming note",
-        "problem": "Product problem",
-        "api_flow": "API connection flow",
-        "owned": "My role",
-        "team": "Team and partner boundary",
-        "resources": "Public documentation and product information",
-        "limits": "Limits and team result",
-    }
-
-
-def generate_product_console_project_pdf(dependencies: dict[str, Any], payload: dict[str, Any],
-                                         project: dict[str, Any], locale: str, output: Path,
-                                         local_evidence: dict[str, Path]) -> int:
-    """Render the SKADI product-console contract as exactly five authored pages."""
-    copy = localized(project, locale)
-    labels = product_console_pdf_labels(locale)
-    common = project_labels(locale)
-    doc = TechnicalDocument(dependencies, output, copy["title"], copy["thesis"], locale, 5)
-    media_items = [project["media"]["lead"], *project["media"]["gallery"]]
-    media_by_id = {item["id"]: item for item in media_items}
-    figure_numbers = {item["id"]: index + 1 for index, item in enumerate(media_items)}
-    modules = project["consoleModules"]
-    desktop = modules[0]
-    desktop_copy = localized(desktop, locale)
-    api = modules[1]
-    api_copy = localized(api, locale)
-    medical = project["applicationTracks"][0]
-    medical_copy = localized(medical, locale)
-    industrial = project["applicationTracks"][1]
-    industrial_copy = localized(industrial, locale)
-    history_copy = localized(project["productHistory"], locale)
-    flow = project["apiFlow"]
-    flow_copy = localized(flow, locale)
-
-    def begin_fixed_page(number: int, title: str) -> None:
-        if number > 1:
-            require(doc.page_no == number - 1,
-                    f"{output.name}: product-console page {number - 1} overflowed its fixed layout.")
-            doc.finish_page()
-        doc.page_no = number
-        doc.section_name = title
-        doc.begin_page(number, title)
-        doc.y = doc.top - 30
-
-    def media_figure(identifier: str) -> tuple[Path, str, str]:
-        item = media_by_id[identifier]
-        path = local_evidence.get(identifier)
-        require(path is not None, f"{output.name}: missing evidence image {identifier}.")
-        caption = clean_text(localized(item, locale).get("caption"))
-        return path, f"{common['figure']} {figure_numbers[identifier]}.", caption
-
-    blocks = {block["key"]: (block, localized(block, locale)) for block in project["blocks"]}
-    diagram = project["pdfSequence"]["diagram"]
-    diagram_copy = diagram["translations"][locale]
-
-    # 1 / 5: product overview, naming note, and the app-to-application sequence.
-    begin_fixed_page(1, labels["overview"])
-    doc.kicker(copy["eyebrow"])
-    doc.para(copy["title"], size=23, leading=29, font="MalgunGothic-Bold", gap=12)
-    doc.para(copy["thesis"], size=12.5, leading=19, font="MalgunGothic-Bold", gap=10)
-    doc.meta_line([
-        (common["period"], project["period"]),
-        (common["state"], copy["status"]),
-        (common["tier"], tier_label(payload, project["tier"], locale)),
-    ])
-    doc.rule(before=8, after=10)
-    doc.para(copy["summary"], color="muted", gap=10)
-    doc.h2(labels["history"])
-    doc.para(history_copy["body"], size=9.2, leading=13, color="muted", gap=6)
-    doc.h2(labels["problem"])
-    doc.para(copy["problem"], size=9.2, leading=13, color="muted", gap=4)
-    doc.note_grid([(desktop_copy["title"], desktop_copy["summary"]),
-                   (api_copy["title"], api_copy["summary"])], height=78)
-    doc.note_grid([(medical_copy["title"], medical_copy["summary"]),
-                   (industrial_copy["title"], industrial_copy["summary"])], height=78)
-
-    # 2 / 5: the same desktop product across marker/file work and tracker/6DoF state.
-    begin_fixed_page(2, labels["desktop_app"])
-    doc.h2(desktop_copy["title"])
-    doc.para(desktop_copy["summary"], size=9.5, leading=14, color="muted", gap=8)
-    doc.figure_grid([media_figure(desktop["evidenceIds"][0])], columns=1, image_height=130)
-    doc.figure_grid([media_figure(desktop["evidenceIds"][1])], columns=1, image_height=195)
-    doc.note_grid([(labels["owned"], desktop_copy["ownedRole"]),
-                   (labels["team"], desktop_copy["teamBoundary"])], height=92)
-    doc.para(copy["evidence"], size=8.2, leading=11.5, color="muted", gap=2)
-
-    # 3 / 5: accessible web flow mirrored as a PDF diagram with explicit personal ownership.
-    begin_fixed_page(3, labels["api_role"])
-    doc.h2(api_copy["title"])
-    doc.para(api_copy["summary"], size=9.5, leading=14, color="muted", gap=8)
-    doc.y = doc.diagram(diagram["kind"], diagram_copy["title"],
-                        [clean_text(node) for node in diagram_copy["nodes"]], doc.y) - 8
-    doc.note_grid([(labels["owned"], api_copy["ownedRole"]),
-                   (labels["team"], api_copy["teamBoundary"])], height=100)
-    api_block, api_block_copy = blocks["api-stability"]
-    doc.h3(api_block_copy["heading"])
-    doc.para(block_body(api_block, api_block_copy), size=8.7, leading=12.5, color="muted", gap=6)
-    doc.para(flow_copy["summary"], size=8.4, leading=12, color="muted", gap=4)
-    doc.link_line(clean_text(flow_copy["changeNoteLabel"]), clean_text(flow["changeNoteHref"]))
-
-    # 4 / 5: medical primary integration with its two approved real screens.
-    begin_fixed_page(4, labels["medical"])
-    doc.h2(medical_copy["title"])
-    doc.para(medical_copy["summary"], size=9.5, leading=14, color="muted", gap=8)
-    doc.figure_grid([media_figure(identifier) for identifier in medical["evidenceIds"]], columns=2, image_height=220)
-    doc.note_grid([
-        (labels["owned"], medical_copy["ownedRole"]),
-        (labels["team"], medical_copy["teamBoundary"]),
-    ], height=94)
-
-    # 5 / 5: industrial extension, four descriptive public resources, and explicit limits.
-    begin_fixed_page(5, labels["industrial"])
-    doc.h3(industrial_copy["title"])
-    doc.para(industrial_copy["summary"], size=8.7, leading=12.5, color="muted", gap=5)
-    doc.figure_grid([media_figure(industrial["evidenceIds"][0])], columns=1, image_height=125)
-    doc.note_grid([
-        (labels["owned"], industrial_copy["ownedRole"]),
-        (labels["team"], industrial_copy["teamBoundary"]),
-    ], height=66)
-    doc.h3(labels["resources"])
-    resource_cards = []
-    for resource in project["publicResources"]:
-        resource_copy = localized(resource, locale)
-        resource_cards.append((resource["type"], resource_copy["title"],
-                               resource_copy["description"], resource["href"]))
-    doc.link_card_grid(resource_cards, height=58)
-    doc.h3(labels["limits"])
-    doc.para(copy["limitation"], size=8, leading=11, color="muted", gap=4)
-    doc.para(copy["teamResult"], size=8, leading=11, color="muted", gap=4)
-
-    require(doc.page_no == 5, f"{output.name}: product-console page 5 overflowed its fixed layout.")
-    doc.finish_page()
-    doc.save()
-    return 5
-
-
 def generate_project_pdf(dependencies: dict[str, Any], payload: dict[str, Any], project: dict[str, Any],
                          locale: str, output: Path, local_evidence: dict[str, Path]) -> int:
     """Compose one case as a flowing document and return how many pages it needed."""
-    if project.get("caseLayout") == "product-console":
-        return generate_product_console_project_pdf(
-            dependencies, payload, project, locale, output, local_evidence
-        )
     copy = localized(project, locale)
     labels = project_labels(locale)
     has_story = bool(project.get("storySections"))

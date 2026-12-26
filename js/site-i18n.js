@@ -8,10 +8,6 @@
     'mandibular-fracture',
     'digital-occlusion-workflow',
     'life-careverse',
-    'rtms-navigation',
-    'respiratory-surface-guidance',
-    'skadi-tracking-software',
-    'unmanned-forklift',
     'ai-build-lab'
   ];
   var routeDescriptors = [
@@ -34,6 +30,7 @@
         projects: '프로젝트',
         cv: 'CV',
         contact: '연락처',
+        blog: '블로그',
         currentPage: '현재 페이지: ',
         skipToContent: '본문으로 건너뛰기',
         primaryNavigation: '주요 탐색',
@@ -73,6 +70,7 @@
         projects: 'Projects',
         cv: 'CV',
         contact: 'Contact',
+        blog: 'Blog',
         currentPage: 'Current page: ',
         skipToContent: 'Skip to main content',
         primaryNavigation: 'Primary navigation',

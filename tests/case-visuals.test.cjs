@@ -6,8 +6,8 @@ const path = require('node:path');
 const render = require('../js/portfolio-render.js');
 
 const data = require('../js/portfolio-data.js');
-const videoLead = ['surgical-navigation', 'digital-occlusion-workflow', 'life-careverse', 'rtms-navigation', 'unmanned-forklift'];
-const sceneFirst = ['mandibular-fracture', 'respiratory-surface-guidance'];
+const videoLead = ['surgical-navigation', 'digital-occlusion-workflow', 'life-careverse'];
+const sceneFirst = ['mandibular-fracture'];
 const all = data.projects.map((p) => p.slug);
 
 function afterHeader(html) {
@@ -23,10 +23,6 @@ test('first figure follows the header and precedes the summary grid', () => {
     for (const slug of all) {
       const html = render.caseStudyHtml(data, slug, '', true, locale);
       const rest = afterHeader(html);
-      if (slug === 'skadi-tracking-software') {
-        assert.match(html.match(/<figure\b[\s\S]*?<\/figure>/)[0], /data-scene3d/, `${slug}: console first figure is 3D`);
-        continue;
-      }
       assert.ok(rest.startsWith('<figure'), `${slug} ${locale}: figure directly after header`);
       if (data.projects.find((p) => p.slug === slug).film) {
         // A film takes the first position without a figure number; Figure 1 follows the brief.
@@ -80,9 +76,6 @@ test('local-projects no longer relocates lead media or carries a placement table
 const legacyKinds = {
   'mandibular-fracture': { kind: 'optimization-loop', edges: 4, levels: [1, 1, 1, 1] },
   'life-careverse': { kind: 'sync-topology', edges: 3, levels: [1, 3] },
-  'rtms-navigation': { kind: 'navigation-loop', edges: 4, levels: [1, 1, 1, 1] },
-  'respiratory-surface-guidance': { kind: 'surface-gating-chain', edges: 4, levels: [1, 2, 1] },
-  'unmanned-forklift': { kind: 'sensor-convergence', edges: 3, levels: [3, 1] },
   'ai-build-lab': { kind: 'product-loop', edges: 4, levels: [1, 1, 1, 1] }
 };
 
@@ -103,10 +96,10 @@ const svgTextOf = (svg) => [...svg.matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].ma
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#039;/g, "'").replace(/&quot;/g, '"');
 const squash = (s) => s.replace(/\s+/g, '');
 
-test('normalizeDiagram covers 3 system-flow and 6 legacy diagrams, skadi is unsupported', () => {
+test('normalizeDiagram covers 3 system-flow and 3 legacy diagrams and refuses unknown kinds', () => {
   const diagrams = realDiagrams();
   assert.equal(diagrams.filter((d) => d.system).length, 3);
-  assert.equal(diagrams.filter((d) => !d.system).length, 6);
+  assert.equal(diagrams.filter((d) => !d.system).length, 3);
   for (const locale of ['ko', 'en']) {
     for (const item of diagrams) {
       const model = render.normalizeDiagram(item.diagram, locale);
@@ -128,8 +121,7 @@ test('normalizeDiagram covers 3 system-flow and 6 legacy diagrams, skadi is unsu
       }
     }
   }
-  const skadi = data.projects.find((p) => p.slug === 'skadi-tracking-software').pdfSequence.diagram;
-  assert.equal(render.normalizeDiagram(skadi, 'en'), null);
+  assert.equal(render.normalizeDiagram({ ...diagrams.find((d) => !d.system).diagram, kind: 'unknown-kind' }, 'en'), null);
   assert.equal(render.normalizeDiagram(null, 'en'), null);
 });
 
@@ -139,11 +131,10 @@ test('legacy synthesis shapes: loop returns, bidirectional topology, planned det
   assert.deepEqual(loop.edges.map((e) => e.from + '>' + e.to), ['n0>n1', 'n1>n2', 'n2>n3', 'n3>n0']);
   const sync = render.normalizeDiagram(byKind('sync-topology'), 'ko');
   assert.ok(sync.edges.every((e) => e.direction === 'bidirectional' && e.from === 'n0'));
-  const sensor = render.normalizeDiagram(byKind('sensor-convergence'), 'en');
-  assert.ok(sensor.edges.every((e) => e.to === 'n3' && e.direction === 'forward'));
-  const sgrt = render.normalizeDiagram(byKind('surface-gating-chain'), 'ko');
-  assert.deepEqual(sgrt.nodes.map((n) => n.planned), [false, false, false, true]);
-  assert.equal(render.normalizeDiagram(byKind('surface-gating-chain'), 'en').nodes[3].planned, true);
+  const planned = JSON.parse(JSON.stringify(byKind('product-loop')));
+  planned.translations.ko.nodes[3] += '(계획)';
+  planned.translations.en.nodes[3] += ' (planned)';
+  for (const locale of ['ko', 'en']) assert.deepEqual(render.normalizeDiagram(planned, locale).nodes.map((n) => n.planned), [false, false, false, true]);
   assert.ok(loop.nodes.every((n) => n.planned === false));
 });
 
@@ -257,7 +248,7 @@ test('long English labels wrap by word and overflow ends in an ellipsis', () => 
 
 test('loop-back edges route below the boxes (wide) and on a right rail (tall)', () => {
   const loops = realDiagrams().filter((d) => !d.system && /loop$/.test(d.diagram.kind));
-  assert.equal(loops.length, 3);
+  assert.equal(loops.length, 2);
   for (const item of loops) {
     const model = render.normalizeDiagram(item.diagram, 'en');
     const wide = render.diagramSvg(model, { orientation: 'wide' });
@@ -287,7 +278,7 @@ test('edge paths are orthogonal and labelled edges get a white backing rect', ()
 });
 
 test('case pages carry wide and tall flow SVGs with a hidden sentence and unique marker ids', () => {
-  const withFlow = all.filter((slug) => slug !== 'skadi-tracking-software');
+  const withFlow = all;
   let pagesWithDiagram = 0;
   for (const locale of ['ko', 'en']) {
     for (const slug of withFlow) {
@@ -328,9 +319,7 @@ test('case pages carry wide and tall flow SVGs with a hidden sentence and unique
       assert.deepEqual(labels(html), labels(html).map((_, i) => i + 1), `${slug} ${locale}: consecutive labels`);
     }
   }
-  assert.equal(pagesWithDiagram, 16, '8 cases x 2 locales');
-  const skadi = render.caseStudyHtml(data, 'skadi-tracking-software', '', true, 'en');
-  assert.doesNotMatch(skadi, /sc-flow-svg/);
+  assert.equal(pagesWithDiagram, 10, '5 cases x 2 locales');
 });
 
 test('flow CSS swaps wide for tall at 760px and avoids forbidden properties', () => {
@@ -341,14 +330,6 @@ test('flow CSS swaps wide for tall at 760px and avoids forbidden properties', ()
   const flowRules = css.split('\n').filter((line) => line.includes('sc-flow')).join('\n');
   assert.doesNotMatch(flowRules, /box-shadow|gradient|uppercase|monospace/i);
   assert.ok(css.split(/\r?\n/).length <= 420);
-});
-
-test('product-console 3D poster is lazy because it sits below the fold', () => {
-  for (const locale of ['ko', 'en']) {
-    const html = render.caseStudyHtml(data, 'skadi-tracking-software', '', true, locale);
-    const scene = html.match(/<figure class="sc-figure sc-figure3d"[\s\S]*?<\/figure>/)[0];
-    assert.match(scene, /loading="lazy"/);
-  }
 });
 
 test('tall flow viewBox width keeps the computed 390px text size of detail and edge text at 9px or more', () => {
@@ -365,9 +346,9 @@ test('tall flow viewBox width keeps the computed 390px text size of detail and e
 });
 
 test('tall rail edges each get their own lane with at least 10 units between vertical segments', () => {
-  const sgrt = realDiagrams().find((d) => !d.system && d.diagram.kind === 'surface-gating-chain').diagram;
+  const topology = realDiagrams().find((d) => !d.system && d.diagram.kind === 'sync-topology').diagram;
   for (const locale of ['ko', 'en']) {
-    const svg = render.diagramSvg(render.normalizeDiagram(sgrt, locale), { orientation: 'tall' });
+    const svg = render.diagramSvg(render.normalizeDiagram(topology, locale), { orientation: 'tall' });
     const paths = [...svg.matchAll(/class="sc-flow-svg__edge-line" d="([^"]+)"/g)].map((m) => m[1]);
     const rails = paths.filter((d) => / H [\d.]+ V [\d.]+ H /.test(d)).map((d) => Number(d.match(/ H ([\d.]+) V /)[1]));
     assert.equal(rails.length, 2, `${locale}: two rail edges`);
@@ -408,8 +389,7 @@ test('callouts render pins at percentage positions and a list before the caption
     ['surgical-navigation', 'surgical-navigation-smcnavi-ui-01'], // story media
     ['mandibular-fracture', 'mandibular-fracture-lead-01'], // lead moved into the gallery
     ['ai-build-lab', 'ai-build-lab-lead-01'], // image lead
-    ['life-careverse', 'life-careverse-gallery-01'], // gallery
-    ['skadi-tracking-software', 'skadi-desktop-tracker-6dof-01'] // product console
+    ['life-careverse', 'life-careverse-gallery-01'] // gallery
   ];
   for (const locale of ['ko', 'en']) {
     for (const [slug, id] of cases) {
@@ -485,8 +465,8 @@ test('validation accepts the fixture and rejects each broken callout rule', () =
   assert.ok(errorsOf(posterCopy).some((error) => /not allowed on a poster/.test(error)), 'poster');
 });
 
-test('callouts are accepted on lead, gallery, story media and console slots', () => {
-  for (const id of ['mandibular-fracture-lead-01', 'life-careverse-gallery-01', 'surgical-navigation-smcnavi-ui-01', 'skadi-desktop-tracker-6dof-01']) {
+test('callouts are accepted on lead, gallery and story media slots', () => {
+  for (const id of ['mandibular-fracture-lead-01', 'life-careverse-gallery-01', 'surgical-navigation-smcnavi-ui-01']) {
     assert.deepEqual(errorsOf(withCallouts(id)), [], id);
   }
 });
@@ -496,7 +476,7 @@ test('PDF source digest ignores callouts at every depth', () => {
   const cv = { identity: {} };
   const before = pdfSourceDigest(canonicalPdfSource(data, evidence, cv));
   const copy = clone(data);
-  for (const id of ['mandibular-fracture-lead-01', 'life-careverse-gallery-01', 'surgical-navigation-smcnavi-ui-01', 'skadi-desktop-tracker-6dof-01']) findItem(copy.projects, id).callouts = threeCallouts();
+  for (const id of ['mandibular-fracture-lead-01', 'life-careverse-gallery-01', 'surgical-navigation-smcnavi-ui-01']) findItem(copy.projects, id).callouts = threeCallouts();
   const source = canonicalPdfSource(copy, evidence, cv);
   assert.equal(pdfSourceDigest(source), before);
   assert.doesNotMatch(JSON.stringify(source), /callouts/);
@@ -506,8 +486,6 @@ test('PDF source digest ignores callouts at every depth', () => {
 test('callout CSS pins by percentage, ignores the pointer and avoids forbidden properties', () => {
   const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'scholar.css'), 'utf8');
   assert.match(css, /\.sc-callout-frame \{ position: relative;/);
-  assert.match(css, /\.sc-product-figure \.sc-callout-frame img \{ height: auto; max-height: none; padding: 0; border: 0; \}/);
-  assert.match(css, /\.sc-product-figure \.sc-callout-frame \{ align-self: start;/);
   const pin = css.split(/\r?\n/).find((line) => line.startsWith('.sc-callout-pin '));
   assert.match(pin, /position: absolute/);
   assert.match(pin, /pointer-events: none/);
@@ -523,11 +501,7 @@ const calloutTargets = {
   'surgical-navigation': 'surgical-navigation-smcnavi-ui-01',
   'mandibular-fracture': 'mandibular-fracture-lead-01',
   'digital-occlusion-workflow': 'digital-occlusion-workflow-landmark-01',
-  'life-careverse': 'life-careverse-gallery-01',
-  'rtms-navigation': 'rtms-navigation-lead-01',
-  'respiratory-surface-guidance': 'respiratory-surface-guidance-lead-01',
-  'skadi-tracking-software': 'skadi-desktop-tracker-6dof-01',
-  'unmanned-forklift': 'unmanned-forklift-gallery-01'
+  'life-careverse': 'life-careverse-gallery-01'
 };
 function collectCallouts(root, found = []) {
   if (Array.isArray(root)) root.forEach((entry) => collectCallouts(entry, found));
@@ -547,7 +521,7 @@ test('each case but ai-build-lab carries callouts on exactly one pinned image', 
     assert.equal(carriers[0].type, 'image');
     assert.ok(carriers[0].callouts.length >= 3 && carriers[0].callouts.length <= 5, `${project.slug}: 3-5 pins`);
   }
-  assert.equal(Object.keys(calloutTargets).length, 8);
+  assert.equal(Object.keys(calloutTargets).length, 4);
 });
 
 // Screens only the callout labels for the word "고객사" and digit-percent patterns; partner-name screening is the --private validator.
@@ -635,11 +609,6 @@ test('leadCaption is web-only, budgeted and stripped from the PDF digest', () =>
   assert.equal(pdfSourceDigest(canonicalPdfSource(other, evidence, cv)), pdfSourceDigest(source));
 });
 
-test('rtms-navigation bullseye callout label does not clash with the gallery caption', () => {
-  const item = findItem(data.projects, 'rtms-navigation-lead-01');
-  assert.equal(item.callouts[2].translations.en.label, 'Bullseye view');
-});
-
 test('callout images carry intrinsic width and height; the numbers are web-only and validated', () => {
   for (const [slug, id] of Object.entries(calloutTargets)) {
     const item = findItem(data.projects, id);
@@ -659,12 +628,4 @@ test('callout images carry intrinsic width and height; the numbers are web-only 
   const bare = clone(data);
   collectCallouts(bare.projects).forEach((i) => { delete i.width; delete i.height; });
   assert.equal(pdfSourceDigest(canonicalPdfSource(data, evidence, cv)), pdfSourceDigest(canonicalPdfSource(bare, evidence, cv)));
-  assert.doesNotMatch(JSON.stringify(canonicalPdfSource(data, evidence, cv).projects.find((p) => p.slug === 'rtms-navigation')), /"width":1471/);
-});
-
-test('console callout numerals use the accent token and pins survive printing', () => {
-  const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'scholar.css'), 'utf8');
-  assert.match(css, /\.sc-product-console \.sc-callout-list li::marker \{ color: var\(--pc-signal\);/);
-  assert.match(css, /@media print \{[^}]*\.sc-callout-pin \{[^}]*print-color-adjust: exact;[^}]*-webkit-print-color-adjust: exact;/);
-  assert.ok(css.split(/\r?\n/).length <= 420);
 });

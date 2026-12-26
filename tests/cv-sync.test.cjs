@@ -55,8 +55,8 @@ test('PDF comparison binds a publication year to its own bibliography entry', ()
 test('CV positioning fields: interests, JIIM authors, and case links', () => {
   const value = cv();
   assert.deepEqual(publicCvDataErrors(value), []);
-  assert.deepEqual(value.interests.en, ['Surgical Robotics', 'Physical AI', 'Surgical AI', '3D Vision', 'Robot Perception', 'Multimodal Perception', 'Spatial Intelligence']);
-  assert.equal(value.interests.ko.length, 7);
+  assert.deepEqual(value.interests.en, ['Real-time 3D perception over space and time', 'Real-to-Sim']);
+  assert.equal(value.interests.ko.length, 2);
   const jiim = value.publications.find((entry) => /s10278-024-01014-z/.test(entry.href || ''));
   assert.deepEqual(jiim.authors, ['Jinmin Kim', 'Deokgi Jeung', 'Ranyeong Cho', 'Byoungeun Yang', 'Jaesung Hong']);
   assert.equal(value.publications.filter((entry) => entry.authors).length, 1);
@@ -134,7 +134,7 @@ test('CV skills and languages render as tags inside the definition list', () => 
   const value = cv();
   const html = summary().renderPublicCvSummary(value, 'en').html;
   assert.match(html, /<dl class="sc-cv__skills">/);
-  assert.ok(html.includes('<dd><ul class="sc-tags"><li class="sc-tag">Zenoh</li><li class="sc-tag">behaviour trees (BehaviorTree.CPP)</li><li class="sc-tag">Isaac Sim</li>'));
+  assert.ok(html.includes('<dd><ul class="sc-tags"><li class="sc-tag">behaviour trees</li><li class="sc-tag">Isaac Sim</li>'));
   assert.ok(html.includes('<li class="sc-tag">Japanese - JLPT N2 (2021)</li>'));
   const ko = summary().renderPublicCvSummary(value, 'ko').html;
   assert.ok(ko.includes('<li class="sc-tag">세그멘테이션(SAM 계열)</li>'));

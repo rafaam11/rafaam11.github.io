@@ -17,16 +17,12 @@
   var evidenceStates = ['verified', 'ongoing', 'prototype'];
   var lifecycleStates = ['ongoing', 'completed', 'expected', 'research'];
   var capabilityKeys = ['medical-navigation', 'registration', 'xr-engineering', 'sensor-fusion', 'ai-product-engineering'];
-  var tierKeys = ['surgical-robotics', 'spatial-computing', 'xr', 'robotics', 'ai-build-lab'];
-  var projectSlugs = ['surgical-navigation', 'mandibular-fracture', 'digital-occlusion-workflow', 'life-careverse', 'rtms-navigation', 'respiratory-surface-guidance', 'skadi-tracking-software', 'unmanned-forklift', 'ai-build-lab'];
+  var tierKeys = ['surgical-robotics', 'xr', 'ai-build-lab'];
+  var projectSlugs = ['surgical-navigation', 'mandibular-fracture', 'digital-occlusion-workflow', 'life-careverse', 'ai-build-lab'];
   var pdfDiagramKindsBySlug = {
     'surgical-navigation': 'system-flow',
     'mandibular-fracture': 'optimization-loop',
     'life-careverse': 'sync-topology',
-    'rtms-navigation': 'navigation-loop',
-    'respiratory-surface-guidance': 'surface-gating-chain',
-    'skadi-tracking-software': 'tracking-sdk-stack',
-    'unmanned-forklift': 'sensor-convergence',
     'ai-build-lab': 'product-loop'
   };
   var blockTypes = ['text', 'list', 'system', 'evidence', 'limitation'];
@@ -43,11 +39,6 @@
   var mediaTypes = ['video', 'image', 'repository', 'publication'];
   var leadMediaTypes = ['video', 'image', 'repository'];
   var referenceMediaTypes = ['repository', 'publication'];
-  var caseLayouts = ['standard', 'product-console'];
-  var consoleModuleKeys = ['desktop-app', 'api'];
-  var applicationTrackKeys = ['medical', 'industrial'];
-  var applicationTrackKinds = ['primary', 'extension'];
-  var publicResourceTypes = ['documentation', 'product'];
   var aiBuildLabSubcaseKeys = ['llm-wiki', 'multi-cli-work', 'harness-manager', 'view-anything', 'daegu-bus', 'deck', 'bolt', 'jk-video-editor'];
   // Web-only 3D figure: { name, poster: 'assets/3d/<name>.webp', translations: { ko: { caption, alt }, en } }.
   var scene3dKeys = ['name', 'poster', 'translations'];
@@ -85,8 +76,6 @@
       personalRole: '내 역할', teamResult: '팀 성과', period: '기간', technology: '기술',
       evidence: '근거', problem: '문제', projectOverview: '프로젝트 개요', approach: '접근', results: '결과와 근거', limits: '한계와 팀 성과',
       components: '구성', details: '자세히', pdf: 'PDF', openPdf: '사례 PDF 열기', figure: '그림', figures: '그림 모음',
-      productHistory: '제품 명칭 안내', apiFlow: 'API 연결 흐름',
-      publicResources: '공개 문서와 제품 정보', ownedRole: '내 역할', teamBoundary: '팀·협력자 경계', evidenceRefs: '연결 근거',
       relatedProjects: '관련 프로젝트', brief: '요약', briefProblem: '문제', briefDid: '한 일', briefResult: '결과', team: '팀', owned: '담당',
       contact: '연락처', publications: '논문', patents: '특허', awards: '수상',
       patentSummary: function (filed, registered) { return '출원 ' + filed + '건 · 등록 ' + registered + '건'; }
@@ -95,8 +84,6 @@
       personalRole: 'My role', teamResult: 'Team result', period: 'Period', technology: 'Technology',
       evidence: 'Evidence', problem: 'Problem', projectOverview: 'Project overview', approach: 'Approach', results: 'Results and evidence', limits: 'Limits and team result',
       components: 'Components', details: 'Details', pdf: 'PDF', openPdf: 'Open case PDF', figure: 'Figure', figures: 'Figures',
-      productHistory: 'Product naming note', apiFlow: 'API connection flow',
-      publicResources: 'Public documentation and product information', ownedRole: 'My role', teamBoundary: 'Team and partner boundary', evidenceRefs: 'Linked evidence',
       relatedProjects: 'Related projects', brief: 'Summary', briefProblem: 'Problem', briefDid: 'What I did', briefResult: 'Result', team: 'Team', owned: 'My part',
       contact: 'Contact', publications: 'Publications', patents: 'Patents', awards: 'Awards',
       patentSummary: function (filed, registered) { return filed + ' filed · ' + registered + ' registered'; }
@@ -157,11 +144,6 @@
     (project && project.blocks || []).forEach(function (block) { surfaces.push(block && block.translations); });
     (project && project.subcases || []).forEach(function (subcase) { surfaces.push(subcase && subcase.translations); });
     (project && project.links || []).forEach(function (link) { surfaces.push(link && link.translations); });
-    surfaces.push(project && project.productHistory && project.productHistory.translations);
-    (project && project.consoleModules || []).forEach(function (module) { surfaces.push(module && module.translations); });
-    surfaces.push(project && project.apiFlow && project.apiFlow.translations);
-    (project && project.applicationTracks || []).forEach(function (track) { surfaces.push(track && track.translations); });
-    (project && project.publicResources || []).forEach(function (resource) { surfaces.push(resource && resource.translations); });
     if (project && project.scene3d) surfaces.push(project.scene3d.translations);
     if (project && project.film) surfaces.push(project.film.ko, project.film.en);
     if (project && project.web) surfaces.push(project.web);
@@ -177,22 +159,13 @@
     return decodedPublicCopy(collectStrings(surfaces, []).join('\n'));
   }
 
-  function pipelinePublicSurfaces(data) {
-    var pipe = data && data.pipeline;
-    if (!pipe) return [];
-    return [pipe.translations].concat(
-      (pipe.stages || []).map(function (stage) { return stage && stage.translations; }),
-      (pipe.placements || []).concat(pipe.tools || []).map(function (entry) { return entry && entry.translations; })
-    );
-  }
-
   function portfolioPublicCopy(data) {
     var surfaces = [];
     (data && data.capabilities || []).forEach(function (capability) {
       surfaces.push(capability && capability.methods, capability && capability.translations);
     });
     (data && data.tiers || []).forEach(function (tier) { surfaces.push(tier && tier.translations); });
-    surfaces.push(pipelinePublicSurfaces(data));
+    (data && data.projectTable || []).forEach(function (row) { surfaces.push(row && row.translations); });
     (data && data.projects || []).forEach(function (project) { surfaces.push(projectPublicCopy(project)); });
     // Highlights only surface `translations` here, not `href` values: an `https://` URL matches
     // the private-path pattern's `[a-z]:[\/]` clause as a false positive. Hrefs are validated separately by `isSafeProjectLink` in `highlightsErrors`.
@@ -341,7 +314,6 @@
           lifecycleState: project.lifecycleState,
           statusLabel: copy.statusLabel || '',
           route: project.route,
-          caseLayout: project.caseLayout,
           capabilityKeys: Array.isArray(project.capabilityKeys) ? project.capabilityKeys.slice() : [],
           tech: Array.isArray(project.tech) ? project.tech.slice() : [],
           media: project.media || {},
@@ -667,107 +639,6 @@
     return errors;
   }
 
-  function productConsoleErrors(project, slug) {
-    var errors = [];
-    if (project.caseLayout !== undefined && !caseLayouts.includes(project.caseLayout)) {
-      errors.push(slug + ': case layout must be standard or product-console.');
-      return errors;
-    }
-    if (project.caseLayout !== 'product-console') return errors;
-
-    var mediaItems = [];
-    if (project.media && project.media.lead) mediaItems.push(project.media.lead);
-    var gallery = project.media && project.media.gallery;
-    if (Array.isArray(gallery)) mediaItems = mediaItems.concat(gallery);
-    if (mediaItems.length !== 5 || mediaItems.some(function (item) { return !isApprovedImage(item); })) {
-      errors.push(slug + ': product-console case requires exactly five approved image media items.');
-    }
-    if (project.media && (project.media.video !== undefined || project.media.poster !== undefined) ||
-        mediaItems.some(function (item) { return item && item.type === 'video'; })) {
-      errors.push(slug + ': product-console case must not declare video or poster media.');
-    }
-    var approvedMediaIds = mediaItems.filter(isApprovedImage).map(function (item) { return item.id; });
-
-    errors = errors.concat(translationErrors(project.productHistory, ['body'], slug + ' product history'));
-
-    var modules = project.consoleModules;
-    if (!Array.isArray(modules) || modules.length !== consoleModuleKeys.length ||
-        JSON.stringify(modules.map(function (module) { return module && module.key; })) !== JSON.stringify(consoleModuleKeys)) {
-      errors.push(slug + ': console modules must use ordered desktop-app and api keys.');
-    }
-    (Array.isArray(modules) ? modules : []).forEach(function (module, index) {
-      var key = consoleModuleKeys[index] || (module && module.key) || String(index);
-      var label = slug + ' console module ' + key;
-      var evidenceIds = module && module.evidenceIds;
-      if (!Array.isArray(evidenceIds) || evidenceIds.length === 0 ||
-          evidenceIds.some(function (id) { return typeof id !== 'string' || !id; })) {
-        errors.push(label + ': requires evidence ids.');
-      } else {
-        if (new Set(evidenceIds).size !== evidenceIds.length) errors.push(label + ': duplicate evidence id.');
-        if (evidenceIds.some(function (id) { return !approvedMediaIds.includes(id); })) {
-          errors.push(label + ': evidence ids must reference approved SKADI media.');
-        }
-      }
-      errors = errors.concat(translationErrors(module, ['title', 'summary', 'ownedRole', 'teamBoundary'], label));
-    });
-
-    var flow = project.apiFlow;
-    if (!flow || typeof flow !== 'object' || Array.isArray(flow)) {
-      errors.push(slug + ': missing API flow.');
-    } else {
-      if (JSON.stringify(flow.nodes) !== JSON.stringify(['Application', 'DtSkadi.dll', 'OpenEx()'])) {
-        errors.push(slug + ': API flow nodes must be ordered Application, DtSkadi.dll, OpenEx().');
-      }
-      if (JSON.stringify(flow.outcomes) !== JSON.stringify(['Ready', 'Error handled'])) {
-        errors.push(slug + ': API flow outcomes must be ordered Ready and Error handled.');
-      }
-      if (!isSafeProjectLink(flow.changeNoteHref)) errors.push(slug + ': API flow has an unsafe change note URL.');
-      errors = errors.concat(translationErrors(flow, ['title', 'summary', 'changeNoteLabel'], slug + ' API flow'));
-    }
-
-    var tracks = project.applicationTracks;
-    if (!Array.isArray(tracks) || tracks.length !== applicationTrackKeys.length ||
-        JSON.stringify(tracks.map(function (track) { return track && track.key; })) !== JSON.stringify(applicationTrackKeys)) {
-      errors.push(slug + ': application tracks must use ordered medical and industrial keys.');
-    }
-    (Array.isArray(tracks) ? tracks : []).forEach(function (track, index) {
-      var key = applicationTrackKeys[index] || (track && track.key) || String(index);
-      var label = slug + ' application track ' + key;
-      if (!track || !applicationTrackKinds.includes(track.kind) || track.kind !== applicationTrackKinds[index]) {
-        errors.push(label + ': kind must be primary or extension in canonical order.');
-      }
-      var evidenceIds = track && track.evidenceIds;
-      if (!Array.isArray(evidenceIds) || evidenceIds.length === 0 || evidenceIds.some(function (id) { return typeof id !== 'string' || !id; })) {
-        errors.push(label + ': requires evidence ids.');
-      } else {
-        if (new Set(evidenceIds).size !== evidenceIds.length) errors.push(label + ': duplicate evidence id.');
-        if (evidenceIds.some(function (id) { return !approvedMediaIds.includes(id); })) {
-          errors.push(label + ': evidence ids must reference approved SKADI media.');
-        }
-      }
-      errors = errors.concat(translationErrors(track, ['title', 'summary', 'ownedRole', 'teamBoundary'], label));
-    });
-
-    var resources = project.publicResources;
-    if (!Array.isArray(resources) || resources.length !== 4) {
-      errors.push(slug + ': product-console case requires exactly four public resources.');
-    }
-    (Array.isArray(resources) ? resources : []).forEach(function (resource, index) {
-      var label = slug + ' public resource ' + index;
-      if (!resource || !publicResourceTypes.includes(resource.type)) {
-        errors.push(label + ': type must be documentation or product.');
-      }
-      if (!resource || !isSafeProjectLink(resource.href) || /(?:^|\.)github\.com$/i.test((function () {
-        try { return new URL(resource.href).hostname; } catch (_) { return ''; }
-      })())) {
-        errors.push(label + ': unsafe public resource URL.');
-      }
-      errors = errors.concat(translationErrors(resource, ['title', 'description'], label));
-    });
-    if (/SkadiApp/i.test(projectPublicCopy(project))) errors.push(slug + ': product-console copy must not use the unverified SkadiApp name.');
-    return errors;
-  }
-
   function yearErrors(item, label) {
     return item && typeof item.year === 'string' && /^\d{4}$/.test(item.year) ? [] : [label + ': requires a four-digit year.'];
   }
@@ -880,11 +751,7 @@
     if (!web || typeof web !== 'object' || Array.isArray(web)) return [label + ': must be an object.'];
     var errors = [];
     if (JSON.stringify(Object.keys(web).sort()) !== JSON.stringify(['en', 'ko'])) errors.push(label + ': must contain exactly ko and en.');
-    var isConsole = project.caseLayout === 'product-console';
-    // Story layouts key sections by storySections; the product console by history, its modules, and its application tracks.
-    var sectionKeys = isConsole
-      ? ['history'].concat((project.consoleModules || []).concat(project.applicationTracks || []).map(function (record) { return record && record.key; }))
-      : (Array.isArray(project.storySections) ? project.storySections : []).map(function (section) { return section && section.key; });
+    var sectionKeys = (Array.isArray(project.storySections) ? project.storySections : []).map(function (section) { return section && section.key; });
     ['ko', 'en'].forEach(function (locale) {
       var copy = web[locale];
       var where = label + ' ' + locale;
@@ -919,14 +786,13 @@
           errors.push(where + ' sections: must be an object.');
         } else {
           Object.keys(copy.sections).forEach(function (key) {
-            if (sectionKeys.indexOf(key) === -1) errors.push(where + ' sections: unknown ' + (isConsole ? 'console' : 'story') + ' section ' + key + '.');
+            if (sectionKeys.indexOf(key) === -1) errors.push(where + ' sections: unknown story section ' + key + '.');
             var section = copy.sections[key];
             if (!section || typeof section !== 'object' || Array.isArray(section)) {
               errors.push(where + ' sections.' + key + ': must be an object.');
             } else if (section.hidden !== undefined) {
               // hidden: true drops a story section from the dense page; it carries no copy of its own.
               if (section.hidden !== true || Object.keys(section).length !== 1) errors.push(where + ' sections.' + key + ': hidden must be true and stand alone.');
-              if (isConsole) errors.push(where + ' sections.' + key + ': product-console sections cannot be hidden.');
             } else if (Object.keys(section).some(function (name) { return webSectionKeys.indexOf(name) === -1; })) {
               errors.push(where + ' sections.' + key + ': allows only ' + webSectionKeys.join(', ') + '.');
             } else {
@@ -943,69 +809,30 @@
     return errors;
   }
 
-  var pipelineBudgets = { title: { ko: 14, en: 40 }, blurb: { ko: 38, en: 70 }, chip: { ko: 14, en: 32 }, label: { ko: 14, en: 40 }, tools: { ko: 14, en: 40 } };
+  // The full project list: one row per project; a slug links the row to its case page.
+  var projectTableFields = { name: { ko: 24, en: 60 }, kind: { ko: 16, en: 50 }, role: { ko: 28, en: 70 }, tech: { ko: 48, en: 60 } };
 
-  function pipelineErrors(data) {
+  function projectTableErrors(data) {
     var errors = [];
-    var pipe = data && data.pipeline;
-    if (!pipe || typeof pipe !== 'object' || Array.isArray(pipe)) return ['pipeline: must be an object.'];
-    function text(record, locale, key, kind, where) {
-      var value = record && record.translations && record.translations[locale] && record.translations[locale][key];
-      if (typeof value !== 'string' || !value.trim()) { errors.push(where + ' ' + locale + ' ' + key + ': must be a non-empty string.'); return; }
-      var budget = pipelineBudgets[kind][locale];
-      if (Array.from(value).length > budget) errors.push(where + ' ' + locale + ' ' + key + ': "' + value + '" exceeds ' + budget + ' characters.');
-      if (/\.$/.test(value.trim()) || (locale === 'ko' && webSentenceEndingPattern.test(value.trim()))) {
-        errors.push(where + ' ' + locale + ' ' + key + ': "' + value + '" must be a noun phrase, not a sentence.');
-      }
-    }
-    ['ko', 'en'].forEach(function (locale) {
-      text(pipe, locale, 'label', 'label', 'pipeline');
-      text(pipe, locale, 'tools', 'tools', 'pipeline');
-    });
-    var stages = Array.isArray(pipe.stages) ? pipe.stages : [];
-    if (stages.length !== 5) errors.push('pipeline: stages must contain exactly 5 entries.');
-    var ids = [];
-    stages.forEach(function (stage, index) {
-      var where = 'pipeline stage ' + (index + 1);
-      if (!stage || stage.n !== index + 1) errors.push(where + ': n must be ' + (index + 1) + '.');
-      if (!stage) return;
-      if (typeof stage.id !== 'string' || !stage.id) errors.push(where + ': id must be a non-empty string.');
-      else if (ids.indexOf(stage.id) !== -1) errors.push(where + ': duplicate id ' + stage.id + '.');
-      ids.push(stage.id);
-      if (stage.thumb !== 'assets/pipeline/stage-' + stage.n + '.webp') errors.push(where + ': thumb must be assets/pipeline/stage-' + stage.n + '.webp.');
+    var rows = data && data.projectTable;
+    if (!Array.isArray(rows) || !rows.length) return ['projectTable: must be a non-empty array.'];
+    var slugs = (Array.isArray(data.projects) ? data.projects : []).map(function (project) { return project && project.slug; });
+    rows.forEach(function (row, index) {
+      var where = 'projectTable row ' + (index + 1);
+      if (!row || typeof row !== 'object') { errors.push(where + ': must be an object.'); return; }
+      if (!/^20\d{2}(?:\.\d{2})?(?: – (?:20\d{2}(?:\.\d{2})?|\d{2})?)?$/.test(String(row.period || '').replace(/ –$/, ' – '))) errors.push(where + ': invalid period.');
+      if (row.slug !== undefined && slugs.indexOf(row.slug) === -1) errors.push(where + ': unknown project ' + row.slug + '.');
       ['ko', 'en'].forEach(function (locale) {
-        text(stage, locale, 'title', 'title', where);
-        text(stage, locale, 'blurb', 'blurb', where);
+        var copy = row.translations && row.translations[locale];
+        Object.keys(projectTableFields).forEach(function (field) {
+          var text = copy && copy[field];
+          if (typeof text !== 'string' || !text.trim()) errors.push(where + ': missing ' + locale + ' ' + field + '.');
+          else if (Array.from(text).length > projectTableFields[field][locale]) errors.push(where + ': ' + locale + ' ' + field + ' exceeds ' + projectTableFields[field][locale] + ' characters.');
+        });
       });
     });
-    var seen = {};
-    function claim(slug, where) {
-      if (seen[slug]) errors.push(where + ': project ' + slug + ' is placed more than once.');
-      seen[slug] = true;
-    }
-    (Array.isArray(pipe.placements) ? pipe.placements : []).forEach(function (placement) {
-      var slug = placement && placement.slug;
-      var where = 'pipeline placement ' + slug;
-      claim(slug, where);
-      var spans = placement && placement.spans;
-      var ok = Array.isArray(spans) && spans.length > 0 && spans.every(function (n, i) {
-        return Number.isInteger(n) && n >= 1 && n <= 5 && (i === 0 || n > spans[i - 1]);
-      });
-      if (!ok) errors.push(where + ': spans must be ascending unique integers within 1..5.');
-      if (!Array.isArray(spans) || spans.indexOf(placement.primary) === -1) errors.push(where + ': primary must be one of spans.');
-      ['ko', 'en'].forEach(function (locale) { text(placement, locale, 'chip', 'chip', where); });
-    });
-    (Array.isArray(pipe.tools) ? pipe.tools : []).forEach(function (tool) {
-      var where = 'pipeline tool ' + (tool && tool.slug);
-      claim(tool && tool.slug, where);
-      ['ko', 'en'].forEach(function (locale) { text(tool, locale, 'chip', 'chip', where); });
-    });
-    var projects = Array.isArray(data.projects) ? data.projects : [];
-    projects.forEach(function (project) {
-      if (!seen[project.slug]) errors.push('pipeline: project ' + project.slug + ' is missing from placements and tools.');
-    });
-    Object.keys(seen).forEach(function (slug) {
-      if (!projects.some(function (project) { return project.slug === slug; })) errors.push('pipeline: unknown project ' + slug + '.');
+    slugs.forEach(function (slug) {
+      if (!rows.some(function (row) { return row && row.slug === slug; })) errors.push('projectTable: case ' + slug + ' is missing.');
     });
     return errors;
   }
@@ -1030,7 +857,7 @@
     }
 
     if (!Array.isArray(data.tiers) || data.tiers.length !== tierKeys.length) {
-      errors.push('Portfolio data must contain exactly five tiers.');
+      errors.push('Portfolio data must contain exactly three tiers.');
     } else {
       if (JSON.stringify(data.tiers.map(function (tier) { return tier && tier.key; })) !== JSON.stringify(tierKeys)) {
         errors.push('Portfolio tiers must use the known ordered keys.');
@@ -1048,7 +875,7 @@
     }
 
     if (!Array.isArray(data.projects) || data.projects.length !== projectSlugs.length) {
-      errors.push('Portfolio data must contain exactly nine projects.');
+      errors.push('Portfolio data must contain exactly five projects.');
     } else {
       if (JSON.stringify(data.projects.map(function (project) { return project && project.slug; })) !== JSON.stringify(projectSlugs)) {
         errors.push('Portfolio projects must use the known ordered slugs.');
@@ -1115,7 +942,6 @@
         var hasStorySections = Array.isArray(project.storySections) && project.storySections.length > 0;
         var storyErrors = storySectionsErrors(project, slug);
         errors = errors.concat(storyErrors);
-        errors = errors.concat(productConsoleErrors(project, slug));
         if ((!hasStorySections || storyErrors.length > 0) && (!Array.isArray(project.blocks) || project.blocks.length === 0)) {
           errors.push(slug + ': missing structural blocks.');
         } else if (Array.isArray(project.blocks)) {
@@ -1294,7 +1120,7 @@
       });
     }
 
-    errors = errors.concat(pipelineErrors(data));
+    errors = errors.concat(projectTableErrors(data));
     errors = errors.concat(highlightsErrors(data.highlights));
     errors = errors.concat(publicCopySafetyErrors(data));
     var serialized = JSON.stringify(data);
@@ -1493,10 +1319,7 @@
   };
   var FLOW_LEGACY = {
     'optimization-loop': { levels: [[0], [1], [2], [3]], edges: [[0, 1], [1, 2], [2, 3], [3, 0]] },
-    'navigation-loop': { levels: [[0], [1], [2], [3]], edges: [[0, 1], [1, 2], [2, 3], [3, 0]] },
     'product-loop': { levels: [[0], [1], [2], [3]], edges: [[0, 1], [1, 2], [2, 3], [3, 0]] },
-    'surface-gating-chain': { levels: [[0], [1, 2], [3]], edges: [[0, 1], [0, 2], [1, 3], [2, 3]] },
-    'sensor-convergence': { levels: [[0, 1, 2], [3]], edges: [[0, 3], [1, 3], [2, 3]] },
     'sync-topology': { levels: [[0], [1, 2, 3]], edges: [[0, 1, true], [0, 2, true], [0, 3, true]] }
   };
 
@@ -1986,101 +1809,9 @@
     return '<section class="sc-gallery" aria-label="' + escapeHtml(copy.figures) + '"><div class="sc-gallery__grid">' + figures + '</div></section>';
   }
 
-  function capabilityIndexHtml(data, locale) {
-    var localized = localizePortfolioData(data, locale);
-    return '<dl class="sc-capabilities">' + localized.capabilities.map(function (capability) {
-      return '<div><dt>' + escapeHtml(capability.title) + '</dt><dd>' + capability.methods.map(escapeHtml).join(', ') + '</dd></div>';
-    }).join('') + '</dl>';
-  }
-
   function projectLinksInline(project, locale) {
     return (project.links || []).filter(function (link) { return link && isSafeProjectLink(link.href); }).map(function (link) {
       return ' · <a href="' + escapeHtml(link.href) + '" target="_blank" rel="noopener">' + escapeHtml(translatedField(link, 'label', locale)) + '</a>';
-    }).join('');
-  }
-
-  function pipelineMapHtml(data, base, isFile, locale) {
-    if (pipelineErrors(data).length) return '';
-    var normalized = localeOf(locale);
-    var pipe = data.pipeline;
-    var projects = data.projects || [];
-    function chip(entry, attrs, spans) {
-      var project = projects.filter(function (item) { return item.slug === entry.slug; })[0];
-      if (!project) return '';
-      var href = i18n.routeHref(base, normalized, project.route, Boolean(isFile));
-      var stagesNote = spans && spans.length
-        ? '<span class="sc-visually-hidden"> ' + (normalized === 'ko' ? '(' + spans.join('·') + '단계)' : '(stages ' + spans.join(', ') + ')') + '</span>'
-        : '';
-      return '<a class="sc-map__chip" href="' + escapeHtml(href) + '"' + attrs + '>' + escapeHtml(translation(entry, normalized).chip) + stagesNote + '</a>';
-    }
-    var band = '';
-    var arrows = '';
-    var dots = '';
-    for (var i = 0; i < 5; i++) {
-      var x = i * 200 + 4;
-      band += '<rect class="sc-map__track" x="' + x + '" y="18" width="184" height="36" rx="3"/>';
-      dots += '<circle class="sc-map__dot" cx="' + (x + 92) + '" cy="36" r="13"/><text class="sc-map__digit" x="' + (x + 92) + '" y="41" text-anchor="middle">' + (i + 1) + '</text>';
-      if (i < 4) arrows += '<path class="sc-map__arrow" d="M' + (x + 188) + ' 36h20m-6-5l6 5l-6 5"/>';
-    }
-    var svg = '<svg class="sc-map__band" viewBox="0 0 1000 72" aria-hidden="true" focusable="false">' + band + arrows + dots + '</svg>';
-    var stages = pipe.stages.map(function (stage) {
-      var copy = translation(stage, normalized);
-      var chips = pipe.placements.filter(function (placement) { return placement.primary === stage.n; }).map(function (placement) {
-        var html = chip(placement, ' data-primary="' + placement.primary + '" data-spans="' + placement.spans.join(' ') + '"', placement.spans);
-        return html ? '<li>' + html + '</li>' : '';
-      }).join('');
-      return '<li class="sc-map__stage" data-n="' + stage.n + '"><img class="sc-map__thumb" src="' + escapeHtml(assetHref(base, stage.thumb)) + '" alt="" width="640" height="360" decoding="async">' +
-        '<h3 class="sc-map__title"><span class="sc-map__n">' + stage.n + '</span> ' + escapeHtml(copy.title) + '</h3>' +
-        '<p class="sc-map__blurb">' + escapeHtml(copy.blurb) + '</p>' +
-        '<ul class="sc-map__chips">' + chips + '</ul></li>';
-    }).join('');
-    var tools = pipe.tools.map(function (tool) { return chip(tool, ' data-spans=""'); }).join(' ');
-    var label = translation(pipe, normalized);
-    return '<section class="sc-map" aria-labelledby="pipeline-title"><h2 id="pipeline-title" class="sc-visually-hidden">' + escapeHtml(label.label) + '</h2>' + svg +
-      '<ol class="sc-map__stages">' + stages + '</ol>' +
-      '<p class="sc-map__tools"><span>' + escapeHtml(label.tools) + '</span> ' + tools + '</p></section>';
-  }
-
-  function projectItemHtml(project, base, isFile, locale, settings) {
-    var normalized = localeOf(locale);
-    var copy = pageCopy[normalized];
-    var href = i18n.routeHref(base, normalized, project.route, Boolean(isFile));
-    var thumb = thumbnailItem(project);
-    var visual = thumb
-      ? '<a class="sc-project__thumb" href="' + escapeHtml(href) + '" tabindex="-1" aria-hidden="true"><img src="' + escapeHtml(assetHref(base, thumb.publicPath)) + '" alt="" loading="lazy" decoding="async"></a>'
-      : '';
-    var facts = settings.detailed
-      ? '<dl class="sc-project__facts">' +
-          '<div><dt>' + escapeHtml(copy.problem) + '</dt><dd>' + escapeHtml(project.problem) + '</dd></div>' +
-          '<div><dt>' + escapeHtml(copy.personalRole) + '</dt><dd>' + escapeHtml(project.role) + '</dd></div>' +
-          '<div><dt>' + escapeHtml(copy.evidence) + '</dt><dd>' + escapeHtml(project.evidence) + '</dd></div>' +
-        '</dl>'
-      : '';
-    var tag = settings.headingTag;
-    return '<li class="sc-project' + (thumb ? '' : ' sc-project--text') + '" data-project="' + escapeHtml(project.slug) + '">' + visual +
-      '<div class="sc-project__body">' +
-        '<' + tag + ' class="sc-project__title"><a href="' + escapeHtml(href) + '">' + escapeHtml(project.title) + '</a></' + tag + '>' +
-        '<p class="sc-project__meta">' + escapeHtml(project.period) + ' · ' + escapeHtml(projectStateLabel(project, normalized)) + '</p>' +
-        '<p class="sc-project__summary">' + escapeHtml(project.summary) + '</p>' + facts +
-        (settings.tech && project.tech.length ? '<p class="sc-project__tech">' + project.tech.map(escapeHtml).join(', ') + '</p>' : '') +
-        '<p class="sc-project__links"><a href="' + escapeHtml(href) + '">' + escapeHtml(copy.details) + '</a> · <a href="' + escapeHtml(assetHref(base, project.pdf[normalized])) + '">' + escapeHtml(copy.pdf) + '</a>' + projectLinksInline(project, normalized) + '</p>' +
-      '</div></li>';
-  }
-
-  function projectListHtml(data, base, isFile, locale, settings) {
-    var normalized = localeOf(locale);
-    var localized = localizePortfolioData(data, normalized);
-    var projects = validProjects(data, normalized);
-    return localized.tiers.map(function (tier) {
-      var tierProjects = projects.filter(function (project) { return project.tier === tier.key; });
-      if (tier.slugs) {
-        tierProjects.sort(function (left, right) { return tier.slugs.indexOf(left.slug) - tier.slugs.indexOf(right.slug); });
-      }
-      if (!tierProjects.length) return '';
-      return '<section class="sc-group" data-tier="' + escapeHtml(tier.key) + '">' +
-        '<' + settings.groupHeadingTag + ' class="sc-group__title">' + escapeHtml(tier.label) + '</' + settings.groupHeadingTag + '>' +
-        '<ol class="sc-project-list">' + tierProjects.map(function (project) { return projectItemHtml(project, base, isFile, normalized, settings); }).join('') + '</ol>' +
-      '</section>';
     }).join('');
   }
 
@@ -2092,31 +1823,36 @@
       ? '<a class="sc-project__thumb" href="' + escapeHtml(href) + '" tabindex="-1" aria-hidden="true"><img src="' + escapeHtml(assetHref(base, thumb.publicPath)) + '" alt="" loading="lazy" decoding="async"></a>'
       : '';
     return '<li class="sc-project sc-project--tile" data-project="' + escapeHtml(project.slug) + '">' + visual +
-      '<h3 class="sc-project__title"><a href="' + escapeHtml(href) + '">' + escapeHtml(project.title) + '</a></h3>' +
-      '<p class="sc-project__meta">' + escapeHtml(project.period) + ' · ' + escapeHtml(projectStateLabel(project, locale)) + '</p>' +
+      '<h3 class="sc-project__title"><a href="' + escapeHtml(href) + '">' + escapeHtml(project.shortTitle || project.title) + '</a></h3>' +
       '<p class="sc-project__summary">' + escapeHtml(webCopy.thesis || project.thesis || project.summary) + '</p></li>';
   }
 
-  function homeProjectGalleryHtml(data, base, isFile, locale, options) {
+  function homeProjectGalleryHtml(data, base, isFile, locale) {
     var projects = validProjects(data, locale);
-    if (!projects.length) return '';
     var selected = (data.homeProjectSlugs || []).map(function (slug) {
       return projects.find(function (project) { return project.slug === slug; });
     }).filter(Boolean);
     if (!selected.length) return '';
-    if (options && options.tile) {
-      return '<ol class="sc-project-list sc-project-list--tiles">' + selected.map(function (project) {
-        var raw = (data.projects || []).filter(function (item) { return item.slug === project.slug; })[0];
-        return projectTileHtml(project, raw, base, isFile, locale);
-      }).join('') + '</ol>';
-    }
-    return '<ol class="sc-project-list">' + selected.map(function (project) {
-      return projectItemHtml(project, base, isFile, locale, { detailed: false, headingTag: 'h3' });
+    return '<ol class="sc-project-list sc-project-list--tiles">' + selected.map(function (project) {
+      var raw = (data.projects || []).filter(function (item) { return item.slug === project.slug; })[0];
+      return projectTileHtml(project, raw, base, isFile, locale);
     }).join('') + '</ol>';
   }
 
-  function projectGroupsHtml(data, base, isFile, locale) {
-    return projectListHtml(data, base, isFile, locale, { detailed: false, tech: true, groupHeadingTag: 'h2', headingTag: 'h3' });
+  function projectTableHtml(data, base, isFile, locale) {
+    if (projectTableErrors(data).length) return '';
+    var normalized = localeOf(locale);
+    var head = normalized === 'ko' ? ['프로젝트', '기간', '구분', '역할', '핵심 기술'] : ['Project', 'Period', 'Type', 'Role', 'Key technology'];
+    var rows = data.projectTable.map(function (row) {
+      var copy = translation(row, normalized);
+      var name = escapeHtml(copy.name);
+      if (row.slug) name = '<a href="' + escapeHtml(i18n.routeHref(base, normalized, 'projects/' + row.slug + '/', Boolean(isFile))) + '">' + name + '</a>';
+      return '<tr' + (row.slug ? ' data-project="' + escapeHtml(row.slug) + '"' : '') + '><th scope="row">' + name + '</th>' +
+        '<td class="sc-table__period">' + escapeHtml(row.period) + '</td><td class="sc-table__kind">' + escapeHtml(copy.kind) + '</td>' +
+        '<td class="sc-table__role">' + escapeHtml(copy.role) + '</td><td class="sc-table__tech">' + escapeHtml(copy.tech) + '</td></tr>';
+    }).join('');
+    return '<table class="sc-table"><thead><tr>' + head.map(function (label) { return '<th scope="col">' + escapeHtml(label) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + rows + '</tbody></table>';
   }
 
   function highlightsHtml(data, locale) {
@@ -2161,126 +1897,6 @@
     }).join('') + '</ul></section>';
   }
 
-  function productConsoleMediaItems(sourceProject) {
-    var items = [];
-    if (sourceProject.media && sourceProject.media.lead) items.push(sourceProject.media.lead);
-    return items.concat(sourceProject.media && Array.isArray(sourceProject.media.gallery) ? sourceProject.media.gallery : []);
-  }
-
-  // figureOffset: figures placed before the media figures (the 3D figure) shift every media number.
-  function productConsoleFigureHtml(sourceProject, identifier, locale, base, modifier, figureOffset) {
-    var normalized = localeOf(locale);
-    var copy = pageCopy[normalized];
-    var items = productConsoleMediaItems(sourceProject);
-    var item = items.find(function (candidate) { return candidate.id === identifier; });
-    if (!isApprovedImage(item)) return '';
-    var itemCopy = translation(item, normalized);
-    var number = items.findIndex(function (candidate) { return candidate.id === identifier; }) + 1 + (figureOffset || 0);
-    return '<figure class="sc-product-figure sc-product-figure--' + escapeHtml(modifier || 'default') + '" id="evidence-' +
-      escapeHtml(item.id) + '" data-media-status="approved" data-evidence-id="' + escapeHtml(item.id) + '">' +
-      calloutFigureHtml(mediaImgHtml(base, item, itemCopy.alt || ''), item, normalized) +
-      '<figcaption><span class="sc-figure__label">' + escapeHtml(copy.figure + ' ' + number + '.') + '</span> ' +
-      escapeHtml(itemCopy.caption || '') + '</figcaption></figure>';
-  }
-
-  function productConsoleBoundaryHtml(record, locale) {
-    var normalized = localeOf(locale);
-    var copy = pageCopy[normalized];
-    var recordCopy = translation(record, normalized);
-    return '<dl class="sc-boundary-panel"><div><dt>' + escapeHtml(copy.ownedRole) + '</dt><dd>' + escapeHtml(recordCopy.ownedRole || '') +
-      '</dd></div><div><dt>' + escapeHtml(copy.teamBoundary) + '</dt><dd>' + escapeHtml(recordCopy.teamBoundary || '') + '</dd></div></dl>';
-  }
-
-  function productConsoleEvidenceLinksHtml(sourceProject, evidenceIds, locale, figureOffset) {
-    var normalized = localeOf(locale);
-    var copy = pageCopy[normalized];
-    var items = productConsoleMediaItems(sourceProject);
-    var links = (evidenceIds || []).map(function (id) {
-      var index = items.findIndex(function (item) { return item.id === id; });
-      if (index < 0) return '';
-      return '<a href="#evidence-' + escapeHtml(id) + '">' + escapeHtml(copy.figure + ' ' + (index + 1 + (figureOffset || 0))) + '</a>';
-    }).filter(Boolean).join(', ');
-    return links ? '<p class="sc-product-evidence"><span>' + escapeHtml(copy.evidenceRefs) + ':</span> ' + links + '</p>' : '';
-  }
-
-  // Dense product console (webSections set): web items replace the summary paragraph and one owned line replaces
-  // the role boundary panel. Without webSections the legacy paragraph and panel render.
-  function productConsoleCopyHtml(text, webSections, key) {
-    var webSection = webSections && webSections[key];
-    return webSection && webSection.items ? pointsHtml(webSection.items) : '<p>' + escapeHtml(text || '') + '</p>';
-  }
-
-  function productConsoleRoleHtml(record, locale, webSections) {
-    if (!webSections) return productConsoleBoundaryHtml(record, locale);
-    var webSection = webSections[record.key];
-    return webOwnedHtml(webSection && webSection.owned, locale);
-  }
-
-  function productConsoleHistoryHtml(sourceProject, locale, webSections) {
-    var normalized = localeOf(locale);
-    var copy = pageCopy[normalized];
-    var historyCopy = translation(sourceProject.productHistory, normalized);
-    return '<section class="sc-product-history" data-product-console-section="history"><h2>' + escapeHtml(copy.productHistory) +
-      '</h2>' + productConsoleCopyHtml(historyCopy.body, webSections, 'history') + '</section>';
-  }
-
-  function productConsoleDesktopHtml(sourceProject, module, locale, base, figureOffset, webSections) {
-    var moduleCopy = translation(module, locale);
-    var figures = (module.evidenceIds || []).map(function (id) {
-      return productConsoleFigureHtml(sourceProject, id, locale, base, 'console', figureOffset);
-    }).join('');
-    return '<section class="sc-product-console" data-product-console-section="desktop-app"><div class="sc-product-console__heading">' +
-      '<span class="sc-product-console__signal" aria-hidden="true"></span><div><p class="sc-product-console__kicker">Desktop product / live state</p>' +
-      '<h2>' + escapeHtml(moduleCopy.title || '') + '</h2>' + productConsoleCopyHtml(moduleCopy.summary, webSections, module.key) + '</div></div>' +
-      '<div class="sc-product-console__screens">' + figures + '</div>' + productConsoleRoleHtml(module, locale, webSections) + '</section>';
-  }
-
-  function productConsoleApiHtml(sourceProject, module, locale, figureOffset, webSections) {
-    var normalized = localeOf(locale);
-    var moduleCopy = translation(module, normalized);
-    var flow = sourceProject.apiFlow;
-    var flowCopy = translation(flow, normalized);
-    var nodeKeys = ['application', 'library', 'entry'];
-    var outcomeKeys = ['ready', 'error-handled'];
-    var nodes = flow.nodes.map(function (node, index) {
-      return '<li data-api-node="' + nodeKeys[index] + '"><code>' + escapeHtml(node) + '</code></li>';
-    }).join('');
-    var outcomes = flow.outcomes.map(function (outcome, index) {
-      return '<li data-api-outcome="' + outcomeKeys[index] + '"><code>' + escapeHtml(outcome) + '</code></li>';
-    }).join('');
-    var titleId = 'sc-api-flow-title-' + normalized;
-    return '<section class="sc-case__section sc-product-api" data-product-console-section="api"><h2>' + escapeHtml(moduleCopy.title || '') +
-      '</h2>' + productConsoleCopyHtml(moduleCopy.summary, webSections, module.key) + '<div class="sc-api-flow" role="group" aria-labelledby="' + titleId + '">' +
-      '<div class="sc-api-flow__heading"><h3 id="' + titleId + '">' + escapeHtml(flowCopy.title || pageCopy[normalized].apiFlow) + '</h3><p>' +
-      escapeHtml(flowCopy.summary || '') + '</p></div><ol class="sc-api-flow__nodes">' + nodes + '</ol><div class="sc-api-flow__outcomes"><span aria-hidden="true">↳</span>' +
-      '<ul>' + outcomes + '</ul></div><p class="sc-change-note"><a href="' + escapeHtml(flow.changeNoteHref) + '" target="_blank" rel="noopener">' +
-      escapeHtml(flowCopy.changeNoteLabel || '') + '</a></p></div>' + productConsoleRoleHtml(module, normalized, webSections) +
-      productConsoleEvidenceLinksHtml(sourceProject, module.evidenceIds, normalized, figureOffset) + '</section>';
-  }
-
-  function productConsoleTrackHtml(sourceProject, track, locale, base, figureOffset, webSections) {
-    var trackCopy = translation(track, locale);
-    var figures = (track.evidenceIds || []).map(function (id) {
-      return productConsoleFigureHtml(sourceProject, id, locale, base, track.key, figureOffset);
-    }).join('');
-    return '<section class="sc-case__section sc-product-application" data-product-console-section="' + escapeHtml(track.key) + '" data-track="' +
-      escapeHtml(track.key) + '" data-track-kind="' + escapeHtml(track.kind) + '"><p class="sc-product-application__kind">' +
-      escapeHtml(track.kind) + '</p><h2>' + escapeHtml(trackCopy.title || '') + '</h2>' + productConsoleCopyHtml(trackCopy.summary, webSections, track.key) +
-      '<div class="sc-product-application__screens">' + figures + '</div>' + productConsoleRoleHtml(track, locale, webSections) + '</section>';
-  }
-
-  function productConsoleResourcesHtml(sourceProject, locale) {
-    var copy = pageCopy[localeOf(locale)];
-    var resources = (sourceProject.publicResources || []).map(function (resource) {
-      var resourceCopy = translation(resource, locale);
-      return '<li class="sc-resource-card" data-resource-type="' + escapeHtml(resource.type) + '"><a href="' + escapeHtml(resource.href) +
-        '" target="_blank" rel="noopener"><span class="sc-resource-card__type">' + escapeHtml(resource.type) + '</span><strong>' +
-        escapeHtml(resourceCopy.title || '') + '</strong><span>' + escapeHtml(resourceCopy.description || '') + '</span></a></li>';
-    }).join('');
-    return '<section class="sc-case__section" data-product-console-section="resources"><h2>' + escapeHtml(copy.publicResources) +
-      '</h2><ul class="sc-resource-list">' + resources + '</ul></section>';
-  }
-
   function caseStudyHtml(data, slug, base, isFile, locale) {
     var normalized = localeOf(locale);
     var copy = pageCopy[normalized];
@@ -2294,17 +1910,14 @@
     var contactHref = i18n.routeHref(base, normalized, 'contact/', Boolean(isFile));
     var lead = evidenceMediaHtml(sourceProject, normalized, base, isFile);
     // Dense pages put the first visual (lead video/image or the 3D poster) between the header and the brief; js/local-projects.js only renumbers the figures.
-    // Product-console cases have no lead: the 3D figure is Figure 1 after the product history and the media figures
-    // (and their "Figure N" evidence links) shift by one.
-    var isConsole = Boolean(sourceProject && sourceProject.caseLayout === 'product-console');
     // Dense layout: cases with web-only condensed copy (`web`) replace the long prose sections.
     var webCopy = sourceProject && sourceProject.web ? sourceProject.web[normalized] : null;
     var hasStory = Boolean(sourceProject && Array.isArray(sourceProject.storySections) && sourceProject.storySections.length);
     // Dense default layout with an image lead and a 3D scene: the 3D figure is Figure 1 above the brief and the lead image joins the gallery.
-    var sceneFirst = Boolean(webCopy && !isConsole && !hasStory && lead && sourceProject.media && isApprovedImage(sourceProject.media.lead));
+    var sceneFirst = Boolean(webCopy && !hasStory && lead && sourceProject.media && isApprovedImage(sourceProject.media.lead));
     var film = sourceProject ? filmFigureHtml(sourceProject.film, slug, normalized, base) : '';
     // Eager only when the 3D poster is the first visual.
-    var sceneFigure = sourceProject ? scene3dFigureHtml(sourceProject.scene3d, normalized, base, isConsole || sceneFirst ? 1 : (lead ? 2 : 1), webCopy && webCopy.sceneCaption, !film && (sceneFirst || (!lead && !isConsole))) : '';
+    var sceneFigure = sourceProject ? scene3dFigureHtml(sourceProject.scene3d, normalized, base, sceneFirst ? 1 : (lead ? 2 : 1), webCopy && webCopy.sceneCaption, !film && (sceneFirst || !lead)) : '';
     if (sceneFirst && !sceneFigure) sceneFirst = false;
     var afterSceneFigure = sceneFirst ? 2 : (lead ? 2 : 1) + (sceneFigure ? 1 : 0);
     var header = '<header class="sc-case__header"><h1>' + title + '</h1>' +
@@ -2315,26 +1928,6 @@
     var denseHeader = webCopy ? '<header class="sc-case__header"><h1>' + title + '</h1>' +
       '<p class="sc-case__meta"><span>' + escapeHtml(project.period) + '</span> · <span>' + escapeHtml(projectStateLabel(project, normalized)) + '</span></p>' +
       webTagsHtml(webCopy.tags) + '<p class="sc-case__thesis">' + escapeHtml(webCopy.thesis || project.thesis) + '</p></header>' : '';
-    if (isConsole) {
-      // Dense console: brief after the header, web items and one owned line per section, no limits section.
-      var consoleWebSections = webCopy ? webCopy.sections || {} : null;
-      var modules = sourceProject.consoleModules || [];
-      var mediaOffset = sceneFigure ? 1 : 0;
-      var tracks = (sourceProject.applicationTracks || []).map(function (track) {
-        return productConsoleTrackHtml(sourceProject, track, normalized, base, mediaOffset, consoleWebSections);
-      }).join('');
-      var consoleScene = sceneFigure ? '<section class="sc-product-figure3d" data-product-console-section="figure3d">' + sceneFigure + '</section>' : '';
-      var consoleLimits = webCopy ? '' : '<section class="sc-case__section sc-product-limits" data-product-console-section="limits"><h2>' + escapeHtml(copy.limits) + '</h2><p>' +
-        escapeHtml(project.limitation) + '</p><p>' + escapeHtml(project.teamResult) + '</p></section>';
-      return '<article class="sc-case sc-case--product-console" data-case="' + escapeHtml(project.slug) + '" data-case-layout="product-console">' +
-        (webCopy ? denseHeader + film + webBriefHtml(webCopy, normalized) : header + film) +
-        productConsoleHistoryHtml(sourceProject, normalized, consoleWebSections) + consoleScene +
-        productConsoleDesktopHtml(sourceProject, modules[0], normalized, base, mediaOffset, consoleWebSections) +
-        productConsoleApiHtml(sourceProject, modules[1], normalized, mediaOffset, consoleWebSections) + tracks +
-        productConsoleResourcesHtml(sourceProject, normalized) + consoleLimits +
-        '<p class="sc-case__links"><a href="' + escapeHtml(pdfHref) + '">' + escapeHtml(copy.openPdf) + '</a>' +
-          ' · <a href="' + escapeHtml(contactHref) + '">' + escapeHtml(copy.contact) + '</a></p></article>';
-    }
     if (webCopy) {
       var denseOpen = '<article class="sc-case" data-case="' + escapeHtml(project.slug) + '">' + denseHeader +
         (film ? film + webBriefHtml(webCopy, normalized) + (sceneFirst ? sceneFigure : lead) : (sceneFirst ? sceneFigure : lead) + webBriefHtml(webCopy, normalized));
@@ -2353,10 +1946,7 @@
     }
     var redundantLimitBlockKeys = {
       'mandibular-fracture': 'research-boundary',
-      'rtms-navigation': 'clinical-product-boundary',
-      'respiratory-surface-guidance': 'research-boundary',
-      'unmanned-forklift': 'field-boundary',
-      'ai-build-lab': 'privacy-metric-boundary'
+            'ai-build-lab': 'privacy-metric-boundary'
     };
     function blocksOfType(types) {
       return types.reduce(function (ordered, type) {
@@ -2409,10 +1999,9 @@
       });
     }
 
-    fill('[data-portfolio="home-projects"]', function (node) { return homeProjectGalleryHtml(data, base, isFile, locale, { tile: node && node.getAttribute && node.getAttribute('data-tile') === 'true' }); });
-    fill('[data-portfolio="capability-index"]', function () { return capabilityIndexHtml(data, locale); });
+    fill('[data-portfolio="home-projects"]', function () { return homeProjectGalleryHtml(data, base, isFile, locale); });
     // Home achievements are generated from public-cv.json and remain accessible without JavaScript.
-    fill('[data-portfolio="project-groups"]', function () { return projectGroupsHtml(data, base, isFile, locale); });
+    fill('[data-portfolio="project-table"]', function () { return projectTableHtml(data, base, isFile, locale); });
     fill('[data-portfolio="case-study"]', function (node) {
       var slug = node && node.getAttribute ? node.getAttribute('data-project') : '';
       return mountedSlugs.indexOf(slug) === -1 ? '' : caseStudyHtml(data, slug, base, isFile, locale);
@@ -2426,12 +2015,10 @@
     displayPeriod: displayPeriod,
     localizePortfolioData: localizePortfolioData,
     validatePortfolioData: validatePortfolioData,
-    pipelineErrors: pipelineErrors,
-    pipelineMapHtml: pipelineMapHtml,
+    projectTableErrors: projectTableErrors,
+    projectTableHtml: projectTableHtml,
     homeProjectGalleryHtml: homeProjectGalleryHtml,
-    capabilityIndexHtml: capabilityIndexHtml,
     highlightsHtml: highlightsHtml,
-    projectGroupsHtml: projectGroupsHtml,
     mediaPreload: mediaPreload,
     evidenceMediaHtml: evidenceMediaHtml,
     caseGalleryHtml: caseGalleryHtml,

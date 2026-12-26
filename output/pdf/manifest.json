@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "sourceDigest": "16f3ad669ded0e7cf3d97064254a22d96f8d2161b934bb006f5be9db49855523",
+  "sourceDigest": "f72cc06cdd0d9c3e205aeb5d0575fcbf126d490d8c30f0d7ba7b7724b16e12a7",
   "generator": "scripts/generate-portfolio-pdfs.py",
   "generatorVersion": "3.3",
-  "generatorSha256": "e911307ba8dbaaa9cf11a7c3e5bfb650cce5875eac0d7afa7cc1aafb0082133f",
+  "generatorSha256": "96ebc09d7de2fcbe100a2c2abccbc9abf53d75786fff2aa7254fc4e313f0f85b",
   "documents": [
     {
       "name": "surgical-navigation-ko.pdf",
@@ -12,20 +12,20 @@
       "locale": "ko",
       "pages": 6,
       "links": 8,
-      "characters": 4489,
-      "bytes": 6679834,
-      "sha256": "d78ac0e04e625aa9289b7541d9187f1226a1f1cf0b784c62992ff5e3a0747706"
+      "characters": 3803,
+      "bytes": 6667293,
+      "sha256": "20bb137cfe39bb91fe790c4d3d921c59a499bbfae042f4ed9eefac1b84f0b2e9"
     },
     {
       "name": "surgical-navigation-en.pdf",
       "kind": "project",
       "slug": "surgical-navigation",
       "locale": "en",
-      "pages": 7,
-      "links": 9,
-      "characters": 8890,
-      "bytes": 6525016,
-      "sha256": "7a56f59da586c0698a09fb1f214fe52cd23bdeca8c04e8b7b4839eedb09f77b2"
+      "pages": 6,
+      "links": 8,
+      "characters": 7375,
+      "bytes": 6521089,
+      "sha256": "6a867520b3b236b6269951a8f484f69fc08ef9ae0d5d8751da9a3c597131430b"
     },
     {
       "name": "mandibular-fracture-ko.pdf",
@@ -36,7 +36,7 @@
       "links": 8,
       "characters": 1812,
       "bytes": 7811991,
-      "sha256": "e55d0103e31509fe272934d81b74395ed460b90d57bf126ca053e9e8b1583042"
+      "sha256": "ac6dea7af8610d09a02f690389c47302eb2cbd9bd28fd97dd8e5794e39258298"
     },
     {
       "name": "mandibular-fracture-en.pdf",
@@ -47,7 +47,7 @@
       "links": 8,
       "characters": 3653,
       "bytes": 7705962,
-      "sha256": "4ebb01415c585ce656943e10e8adaf3f00baa798a7ddbba8da067f34b149a1d5"
+      "sha256": "05474545dcbe585b4074cece2cfea6a43853a3c7e19d814ff9a25c9e591cdeb8"
     },
     {
       "name": "digital-occlusion-workflow-ko.pdf",
@@ -56,9 +56,9 @@
       "locale": "ko",
       "pages": 6,
       "links": 8,
-      "characters": 4352,
-      "bytes": 1543892,
-      "sha256": "8c4bfc6702b961b3947929f4143c3ff63f80725292f2191f77a0ef484f32ba7d"
+      "characters": 4030,
+      "bytes": 1535483,
+      "sha256": "e335220ad1214b55e082c1a26f42d2f1489a1c87fbd21adcf89998c5786609aa"
     },
     {
       "name": "digital-occlusion-workflow-en.pdf",
@@ -67,9 +67,9 @@
       "locale": "en",
       "pages": 6,
       "links": 8,
-      "characters": 8897,
-      "bytes": 1378932,
-      "sha256": "385807799041e83e57e4bef83b534c782e2b7a065872cc62e2ef188701303de9"
+      "characters": 8302,
+      "bytes": 1377857,
+      "sha256": "e6b9f60a4d165ba50411211bdf5d0c7e85ea10ba2fc02d0d58ad3c85fa7a765f"
     },
     {
       "name": "life-careverse-ko.pdf",
@@ -78,9 +78,9 @@
       "locale": "ko",
       "pages": 5,
       "links": 7,
-      "characters": 3023,
-      "bytes": 3159971,
-      "sha256": "1dc5c002b2b2a6619882ab629f233e0706f9761314d1cd4c304ffa0e0bb467e5"
+      "characters": 3003,
+      "bytes": 3159200,
+      "sha256": "efd08fa68c4ae76d7860444409ddb80b0f5c6aee098011d9ac7d01d824a4337e"
     },
     {
       "name": "life-careverse-en.pdf",
@@ -89,97 +89,9 @@
       "locale": "en",
       "pages": 5,
       "links": 7,
-      "characters": 5984,
-      "bytes": 3008535,
-      "sha256": "413e9dd73b4f8cde39da9e066ec33f338c77cbdabac4444f9e1463e7d3216a08"
-    },
-    {
-      "name": "rtms-navigation-ko.pdf",
-      "kind": "project",
-      "slug": "rtms-navigation",
-      "locale": "ko",
-      "pages": 5,
-      "links": 7,
-      "characters": 3256,
-      "bytes": 9248736,
-      "sha256": "6bc13c2f46aa08fcf1d9f99924dc5ac5607db554ac6343ea99c07e4ed91fb7fe"
-    },
-    {
-      "name": "rtms-navigation-en.pdf",
-      "kind": "project",
-      "slug": "rtms-navigation",
-      "locale": "en",
-      "pages": 6,
-      "links": 8,
-      "characters": 6454,
-      "bytes": 9092630,
-      "sha256": "1b1d3e4088605bc594f6b016951428bcdfbe8877ea68da3581821df9148197a7"
-    },
-    {
-      "name": "respiratory-surface-guidance-ko.pdf",
-      "kind": "project",
-      "slug": "respiratory-surface-guidance",
-      "locale": "ko",
-      "pages": 6,
-      "links": 8,
-      "characters": 3632,
-      "bytes": 3423223,
-      "sha256": "05a491052cb994fe145a635ccd670f6e21fcb41bcfa9459935663ed93db346a5"
-    },
-    {
-      "name": "respiratory-surface-guidance-en.pdf",
-      "kind": "project",
-      "slug": "respiratory-surface-guidance",
-      "locale": "en",
-      "pages": 7,
-      "links": 9,
-      "characters": 7393,
-      "bytes": 3251713,
-      "sha256": "80ba29769b56167a6f8d9c9cef0c19a61aa15e429a4b9d5358e224ef06f35bea"
-    },
-    {
-      "name": "skadi-tracking-software-ko.pdf",
-      "kind": "project",
-      "slug": "skadi-tracking-software",
-      "locale": "ko",
-      "pages": 5,
-      "links": 10,
-      "characters": 3211,
-      "bytes": 2383688,
-      "sha256": "8c465546e084df7b47a883936542d66875116d105d29ac3c9ad0c14f750a3a30"
-    },
-    {
-      "name": "skadi-tracking-software-en.pdf",
-      "kind": "project",
-      "slug": "skadi-tracking-software",
-      "locale": "en",
-      "pages": 5,
-      "links": 10,
-      "characters": 6126,
-      "bytes": 2264712,
-      "sha256": "7a2f3eb00024f9dfbed817b60452b6fe061e9d5534794776c808a8c552f9a6f0"
-    },
-    {
-      "name": "unmanned-forklift-ko.pdf",
-      "kind": "project",
-      "slug": "unmanned-forklift",
-      "locale": "ko",
-      "pages": 5,
-      "links": 7,
-      "characters": 3901,
-      "bytes": 9330096,
-      "sha256": "2663f997ec6feab0163ecf567b2dfffbe48facd088f5db601a3e90b921ec6929"
-    },
-    {
-      "name": "unmanned-forklift-en.pdf",
-      "kind": "project",
-      "slug": "unmanned-forklift",
-      "locale": "en",
-      "pages": 5,
-      "links": 7,
-      "characters": 7803,
-      "bytes": 9182802,
-      "sha256": "8d3e3f5eec84ac5d286dbfc3b5af5a88e5726eddbecf2e42a8a4bf4eb5179afd"
+      "characters": 5956,
+      "bytes": 3008507,
+      "sha256": "f9e50253949748ac621a0774f23ca993b60f5e4e616c88b7e831d48bb8a60671"
     },
     {
       "name": "ai-build-lab-ko.pdf",
@@ -188,9 +100,9 @@
       "locale": "ko",
       "pages": 6,
       "links": 12,
-      "characters": 2695,
-      "bytes": 1246544,
-      "sha256": "24f291956e826c259435d14a168ec0da2483b5dd0251aea908e74a2ae5c49d91"
+      "characters": 2711,
+      "bytes": 1244249,
+      "sha256": "b46aef035a92b26837d3a2c3271fc3f4f920ec1562235bd625012524c3a6b2bf"
     },
     {
       "name": "ai-build-lab-en.pdf",
@@ -199,9 +111,9 @@
       "locale": "en",
       "pages": 6,
       "links": 12,
-      "characters": 4750,
-      "bytes": 1120332,
-      "sha256": "9bad3507712db8a5ee373b410c27b7d2b37455ce77d82b6ed8ff2c50251ed3b5"
+      "characters": 4658,
+      "bytes": 1120076,
+      "sha256": "f50c91c73a879a8128ceaf9d07f2ea0b8d82d6e7b5a579b44cf9d3b09ce7e3a4"
     }
   ],
   "artifacts": [
@@ -211,8 +123,8 @@
       "slug": "ai-build-lab",
       "locale": "en",
       "pages": 6,
-      "bytes": 1120332,
-      "sha256": "9bad3507712db8a5ee373b410c27b7d2b37455ce77d82b6ed8ff2c50251ed3b5"
+      "bytes": 1120076,
+      "sha256": "f50c91c73a879a8128ceaf9d07f2ea0b8d82d6e7b5a579b44cf9d3b09ce7e3a4"
     },
     {
       "path": "assets/pdfs/ai-build-lab-ko.pdf",
@@ -220,8 +132,8 @@
       "slug": "ai-build-lab",
       "locale": "ko",
       "pages": 6,
-      "bytes": 1246544,
-      "sha256": "24f291956e826c259435d14a168ec0da2483b5dd0251aea908e74a2ae5c49d91"
+      "bytes": 1244249,
+      "sha256": "b46aef035a92b26837d3a2c3271fc3f4f920ec1562235bd625012524c3a6b2bf"
     },
     {
       "path": "assets/pdfs/digital-occlusion-workflow-en.pdf",
@@ -229,8 +141,8 @@
       "slug": "digital-occlusion-workflow",
       "locale": "en",
       "pages": 6,
-      "bytes": 1378932,
-      "sha256": "385807799041e83e57e4bef83b534c782e2b7a065872cc62e2ef188701303de9"
+      "bytes": 1377857,
+      "sha256": "e6b9f60a4d165ba50411211bdf5d0c7e85ea10ba2fc02d0d58ad3c85fa7a765f"
     },
     {
       "path": "assets/pdfs/digital-occlusion-workflow-ko.pdf",
@@ -238,8 +150,8 @@
       "slug": "digital-occlusion-workflow",
       "locale": "ko",
       "pages": 6,
-      "bytes": 1543892,
-      "sha256": "8c4bfc6702b961b3947929f4143c3ff63f80725292f2191f77a0ef484f32ba7d"
+      "bytes": 1535483,
+      "sha256": "e335220ad1214b55e082c1a26f42d2f1489a1c87fbd21adcf89998c5786609aa"
     },
     {
       "path": "assets/pdfs/life-careverse-en.pdf",
@@ -247,8 +159,8 @@
       "slug": "life-careverse",
       "locale": "en",
       "pages": 5,
-      "bytes": 3008535,
-      "sha256": "413e9dd73b4f8cde39da9e066ec33f338c77cbdabac4444f9e1463e7d3216a08"
+      "bytes": 3008507,
+      "sha256": "f9e50253949748ac621a0774f23ca993b60f5e4e616c88b7e831d48bb8a60671"
     },
     {
       "path": "assets/pdfs/life-careverse-ko.pdf",
@@ -256,8 +168,8 @@
       "slug": "life-careverse",
       "locale": "ko",
       "pages": 5,
-      "bytes": 3159971,
-      "sha256": "1dc5c002b2b2a6619882ab629f233e0706f9761314d1cd4c304ffa0e0bb467e5"
+      "bytes": 3159200,
+      "sha256": "efd08fa68c4ae76d7860444409ddb80b0f5c6aee098011d9ac7d01d824a4337e"
     },
     {
       "path": "assets/pdfs/mandibular-fracture-en.pdf",
@@ -266,7 +178,7 @@
       "locale": "en",
       "pages": 5,
       "bytes": 7705962,
-      "sha256": "4ebb01415c585ce656943e10e8adaf3f00baa798a7ddbba8da067f34b149a1d5"
+      "sha256": "05474545dcbe585b4074cece2cfea6a43853a3c7e19d814ff9a25c9e591cdeb8"
     },
     {
       "path": "assets/pdfs/mandibular-fracture-ko.pdf",
@@ -275,70 +187,16 @@
       "locale": "ko",
       "pages": 5,
       "bytes": 7811991,
-      "sha256": "e55d0103e31509fe272934d81b74395ed460b90d57bf126ca053e9e8b1583042"
-    },
-    {
-      "path": "assets/pdfs/respiratory-surface-guidance-en.pdf",
-      "kind": "project-pdf",
-      "slug": "respiratory-surface-guidance",
-      "locale": "en",
-      "pages": 7,
-      "bytes": 3251713,
-      "sha256": "80ba29769b56167a6f8d9c9cef0c19a61aa15e429a4b9d5358e224ef06f35bea"
-    },
-    {
-      "path": "assets/pdfs/respiratory-surface-guidance-ko.pdf",
-      "kind": "project-pdf",
-      "slug": "respiratory-surface-guidance",
-      "locale": "ko",
-      "pages": 6,
-      "bytes": 3423223,
-      "sha256": "05a491052cb994fe145a635ccd670f6e21fcb41bcfa9459935663ed93db346a5"
-    },
-    {
-      "path": "assets/pdfs/rtms-navigation-en.pdf",
-      "kind": "project-pdf",
-      "slug": "rtms-navigation",
-      "locale": "en",
-      "pages": 6,
-      "bytes": 9092630,
-      "sha256": "1b1d3e4088605bc594f6b016951428bcdfbe8877ea68da3581821df9148197a7"
-    },
-    {
-      "path": "assets/pdfs/rtms-navigation-ko.pdf",
-      "kind": "project-pdf",
-      "slug": "rtms-navigation",
-      "locale": "ko",
-      "pages": 5,
-      "bytes": 9248736,
-      "sha256": "6bc13c2f46aa08fcf1d9f99924dc5ac5607db554ac6343ea99c07e4ed91fb7fe"
-    },
-    {
-      "path": "assets/pdfs/skadi-tracking-software-en.pdf",
-      "kind": "project-pdf",
-      "slug": "skadi-tracking-software",
-      "locale": "en",
-      "pages": 5,
-      "bytes": 2264712,
-      "sha256": "7a2f3eb00024f9dfbed817b60452b6fe061e9d5534794776c808a8c552f9a6f0"
-    },
-    {
-      "path": "assets/pdfs/skadi-tracking-software-ko.pdf",
-      "kind": "project-pdf",
-      "slug": "skadi-tracking-software",
-      "locale": "ko",
-      "pages": 5,
-      "bytes": 2383688,
-      "sha256": "8c465546e084df7b47a883936542d66875116d105d29ac3c9ad0c14f750a3a30"
+      "sha256": "ac6dea7af8610d09a02f690389c47302eb2cbd9bd28fd97dd8e5794e39258298"
     },
     {
       "path": "assets/pdfs/surgical-navigation-en.pdf",
       "kind": "project-pdf",
       "slug": "surgical-navigation",
       "locale": "en",
-      "pages": 7,
-      "bytes": 6525016,
-      "sha256": "7a56f59da586c0698a09fb1f214fe52cd23bdeca8c04e8b7b4839eedb09f77b2"
+      "pages": 6,
+      "bytes": 6521089,
+      "sha256": "6a867520b3b236b6269951a8f484f69fc08ef9ae0d5d8751da9a3c597131430b"
     },
     {
       "path": "assets/pdfs/surgical-navigation-ko.pdf",
@@ -346,26 +204,8 @@
       "slug": "surgical-navigation",
       "locale": "ko",
       "pages": 6,
-      "bytes": 6679834,
-      "sha256": "d78ac0e04e625aa9289b7541d9187f1226a1f1cf0b784c62992ff5e3a0747706"
-    },
-    {
-      "path": "assets/pdfs/unmanned-forklift-en.pdf",
-      "kind": "project-pdf",
-      "slug": "unmanned-forklift",
-      "locale": "en",
-      "pages": 5,
-      "bytes": 9182802,
-      "sha256": "8d3e3f5eec84ac5d286dbfc3b5af5a88e5726eddbecf2e42a8a4bf4eb5179afd"
-    },
-    {
-      "path": "assets/pdfs/unmanned-forklift-ko.pdf",
-      "kind": "project-pdf",
-      "slug": "unmanned-forklift",
-      "locale": "ko",
-      "pages": 5,
-      "bytes": 9330096,
-      "sha256": "2663f997ec6feab0163ecf567b2dfffbe48facd088f5db601a3e90b921ec6929"
+      "bytes": 6667293,
+      "sha256": "20bb137cfe39bb91fe790c4d3d921c59a499bbfae042f4ed9eefac1b84f0b2e9"
     },
     {
       "path": "output/pdf/ai-build-lab-en.pdf",
@@ -373,8 +213,8 @@
       "slug": "ai-build-lab",
       "locale": "en",
       "pages": 6,
-      "bytes": 1120332,
-      "sha256": "9bad3507712db8a5ee373b410c27b7d2b37455ce77d82b6ed8ff2c50251ed3b5"
+      "bytes": 1120076,
+      "sha256": "f50c91c73a879a8128ceaf9d07f2ea0b8d82d6e7b5a579b44cf9d3b09ce7e3a4"
     },
     {
       "path": "output/pdf/ai-build-lab-ko.pdf",
@@ -382,8 +222,8 @@
       "slug": "ai-build-lab",
       "locale": "ko",
       "pages": 6,
-      "bytes": 1246544,
-      "sha256": "24f291956e826c259435d14a168ec0da2483b5dd0251aea908e74a2ae5c49d91"
+      "bytes": 1244249,
+      "sha256": "b46aef035a92b26837d3a2c3271fc3f4f920ec1562235bd625012524c3a6b2bf"
     },
     {
       "path": "output/pdf/digital-occlusion-workflow-en.pdf",
@@ -391,8 +231,8 @@
       "slug": "digital-occlusion-workflow",
       "locale": "en",
       "pages": 6,
-      "bytes": 1378932,
-      "sha256": "385807799041e83e57e4bef83b534c782e2b7a065872cc62e2ef188701303de9"
+      "bytes": 1377857,
+      "sha256": "e6b9f60a4d165ba50411211bdf5d0c7e85ea10ba2fc02d0d58ad3c85fa7a765f"
     },
     {
       "path": "output/pdf/digital-occlusion-workflow-ko.pdf",
@@ -400,8 +240,8 @@
       "slug": "digital-occlusion-workflow",
       "locale": "ko",
       "pages": 6,
-      "bytes": 1543892,
-      "sha256": "8c4bfc6702b961b3947929f4143c3ff63f80725292f2191f77a0ef484f32ba7d"
+      "bytes": 1535483,
+      "sha256": "e335220ad1214b55e082c1a26f42d2f1489a1c87fbd21adcf89998c5786609aa"
     },
     {
       "path": "output/pdf/life-careverse-en.pdf",
@@ -409,8 +249,8 @@
       "slug": "life-careverse",
       "locale": "en",
       "pages": 5,
-      "bytes": 3008535,
-      "sha256": "413e9dd73b4f8cde39da9e066ec33f338c77cbdabac4444f9e1463e7d3216a08"
+      "bytes": 3008507,
+      "sha256": "f9e50253949748ac621a0774f23ca993b60f5e4e616c88b7e831d48bb8a60671"
     },
     {
       "path": "output/pdf/life-careverse-ko.pdf",
@@ -418,8 +258,8 @@
       "slug": "life-careverse",
       "locale": "ko",
       "pages": 5,
-      "bytes": 3159971,
-      "sha256": "1dc5c002b2b2a6619882ab629f233e0706f9761314d1cd4c304ffa0e0bb467e5"
+      "bytes": 3159200,
+      "sha256": "efd08fa68c4ae76d7860444409ddb80b0f5c6aee098011d9ac7d01d824a4337e"
     },
     {
       "path": "output/pdf/mandibular-fracture-en.pdf",
@@ -428,7 +268,7 @@
       "locale": "en",
       "pages": 5,
       "bytes": 7705962,
-      "sha256": "4ebb01415c585ce656943e10e8adaf3f00baa798a7ddbba8da067f34b149a1d5"
+      "sha256": "05474545dcbe585b4074cece2cfea6a43853a3c7e19d814ff9a25c9e591cdeb8"
     },
     {
       "path": "output/pdf/mandibular-fracture-ko.pdf",
@@ -437,70 +277,16 @@
       "locale": "ko",
       "pages": 5,
       "bytes": 7811991,
-      "sha256": "e55d0103e31509fe272934d81b74395ed460b90d57bf126ca053e9e8b1583042"
-    },
-    {
-      "path": "output/pdf/respiratory-surface-guidance-en.pdf",
-      "kind": "project-pdf",
-      "slug": "respiratory-surface-guidance",
-      "locale": "en",
-      "pages": 7,
-      "bytes": 3251713,
-      "sha256": "80ba29769b56167a6f8d9c9cef0c19a61aa15e429a4b9d5358e224ef06f35bea"
-    },
-    {
-      "path": "output/pdf/respiratory-surface-guidance-ko.pdf",
-      "kind": "project-pdf",
-      "slug": "respiratory-surface-guidance",
-      "locale": "ko",
-      "pages": 6,
-      "bytes": 3423223,
-      "sha256": "05a491052cb994fe145a635ccd670f6e21fcb41bcfa9459935663ed93db346a5"
-    },
-    {
-      "path": "output/pdf/rtms-navigation-en.pdf",
-      "kind": "project-pdf",
-      "slug": "rtms-navigation",
-      "locale": "en",
-      "pages": 6,
-      "bytes": 9092630,
-      "sha256": "1b1d3e4088605bc594f6b016951428bcdfbe8877ea68da3581821df9148197a7"
-    },
-    {
-      "path": "output/pdf/rtms-navigation-ko.pdf",
-      "kind": "project-pdf",
-      "slug": "rtms-navigation",
-      "locale": "ko",
-      "pages": 5,
-      "bytes": 9248736,
-      "sha256": "6bc13c2f46aa08fcf1d9f99924dc5ac5607db554ac6343ea99c07e4ed91fb7fe"
-    },
-    {
-      "path": "output/pdf/skadi-tracking-software-en.pdf",
-      "kind": "project-pdf",
-      "slug": "skadi-tracking-software",
-      "locale": "en",
-      "pages": 5,
-      "bytes": 2264712,
-      "sha256": "7a2f3eb00024f9dfbed817b60452b6fe061e9d5534794776c808a8c552f9a6f0"
-    },
-    {
-      "path": "output/pdf/skadi-tracking-software-ko.pdf",
-      "kind": "project-pdf",
-      "slug": "skadi-tracking-software",
-      "locale": "ko",
-      "pages": 5,
-      "bytes": 2383688,
-      "sha256": "8c465546e084df7b47a883936542d66875116d105d29ac3c9ad0c14f750a3a30"
+      "sha256": "ac6dea7af8610d09a02f690389c47302eb2cbd9bd28fd97dd8e5794e39258298"
     },
     {
       "path": "output/pdf/surgical-navigation-en.pdf",
       "kind": "project-pdf",
       "slug": "surgical-navigation",
       "locale": "en",
-      "pages": 7,
-      "bytes": 6525016,
-      "sha256": "7a56f59da586c0698a09fb1f214fe52cd23bdeca8c04e8b7b4839eedb09f77b2"
+      "pages": 6,
+      "bytes": 6521089,
+      "sha256": "6a867520b3b236b6269951a8f484f69fc08ef9ae0d5d8751da9a3c597131430b"
     },
     {
       "path": "output/pdf/surgical-navigation-ko.pdf",
@@ -508,26 +294,8 @@
       "slug": "surgical-navigation",
       "locale": "ko",
       "pages": 6,
-      "bytes": 6679834,
-      "sha256": "d78ac0e04e625aa9289b7541d9187f1226a1f1cf0b784c62992ff5e3a0747706"
-    },
-    {
-      "path": "output/pdf/unmanned-forklift-en.pdf",
-      "kind": "project-pdf",
-      "slug": "unmanned-forklift",
-      "locale": "en",
-      "pages": 5,
-      "bytes": 9182802,
-      "sha256": "8d3e3f5eec84ac5d286dbfc3b5af5a88e5726eddbecf2e42a8a4bf4eb5179afd"
-    },
-    {
-      "path": "output/pdf/unmanned-forklift-ko.pdf",
-      "kind": "project-pdf",
-      "slug": "unmanned-forklift",
-      "locale": "ko",
-      "pages": 5,
-      "bytes": 9330096,
-      "sha256": "2663f997ec6feab0163ecf567b2dfffbe48facd088f5db601a3e90b921ec6929"
+      "bytes": 6667293,
+      "sha256": "20bb137cfe39bb91fe790c4d3d921c59a499bbfae042f4ed9eefac1b84f0b2e9"
     }
   ]
 }

@@ -22,10 +22,6 @@ const slugs = [
   'mandibular-fracture',
   'digital-occlusion-workflow',
   'life-careverse',
-  'rtms-navigation',
-  'respiratory-surface-guidance',
-  'skadi-tracking-software',
-  'unmanned-forklift',
   'ai-build-lab'
 ];
 const capabilityKeys = [
@@ -35,7 +31,7 @@ const capabilityKeys = [
   'sensor-fusion',
   'ai-product-engineering'
 ];
-const tierKeys = ['surgical-robotics', 'spatial-computing', 'xr', 'robotics', 'ai-build-lab'];
+const tierKeys = ['surgical-robotics', 'xr', 'ai-build-lab'];
 const validPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
 
 function fixtureCrc32(buffer) {
@@ -295,7 +291,6 @@ function copyTask6Surface(targetRoot) {
     'assets/local-review',
     'assets/3d',
     'assets/films',
-    'assets/pipeline',
     'js/scenes',
     'js/vendor'
   ]) {
@@ -537,14 +532,14 @@ test('digital occlusion case preserves approved role, validation, and roadmap bo
 });
 
 test('digital occlusion routes and fallback order are canonical in both languages', () => {
-  assert.equal(i18n.routeDescriptors.length * 2, 28);
+  assert.equal(i18n.routeDescriptors.length * 2, 20);
   for (const file of [
     'projects/digital-occlusion-workflow/index.html',
     'en/projects/digital-occlusion-workflow/index.html'
   ]) assert.ok(fs.existsSync(path.join(root, file)), file);
   for (const file of ['index.html', 'projects/index.html', 'en/index.html', 'en/projects/index.html']) {
     const html = read(file);
-    const order = file.includes('projects/') ? ['surgical-navigation', 'digital-occlusion-workflow', 'rtms-navigation', 'mandibular-fracture', 'skadi-tracking-software', 'life-careverse', 'unmanned-forklift'] : ['digital-occlusion-workflow', 'mandibular-fracture', 'surgical-navigation'];
+    const order = file.includes('projects/') ? ['surgical-navigation', 'digital-occlusion-workflow', 'life-careverse', 'mandibular-fracture', 'ai-build-lab'] : ['surgical-navigation', 'digital-occlusion-workflow', 'mandibular-fracture', 'life-careverse'];
     assertInOrder(html, order.map(slug => `data-project="${slug}"`), file);
   }
 });
@@ -640,130 +635,6 @@ test('digital occlusion PDF validation accepts both published localized artifact
   }
 });
 
-test('SKADI product-console contract keeps the case identity and exposes one desktop app, API, applications, and public resources', () => {
-  const skadi = data.projects.find((project) => project.slug === 'skadi-tracking-software');
-  const standardProjects = data.projects.filter((project) => project.slug !== skadi.slug);
-  assert.deepEqual(standardProjects.map(project => project.slug), slugs.filter(slug => slug !== skadi.slug), 'the other eight cases remain available');
-  assert.equal(skadi.caseLayout, 'product-console');
-  assert.equal(skadi.period, '2023.02 – present');
-  assert.equal(skadi.evidenceState, 'ongoing');
-  assert.equal(skadi.lifecycleState, 'ongoing');
-  assert.equal(skadi.translations.ko.title, 'SKADI 데스크톱 앱·API');
-  assert.equal(skadi.translations.en.title, 'SKADI Desktop App & API');
-  assert.equal(skadi.media.video, undefined);
-  assert.equal(skadi.media.poster, undefined);
-  assert.equal(skadi.architectureSteps, undefined);
-  assert.doesNotMatch(JSON.stringify(skadi), /SkadiApp|evidence-first|\.mp4/i);
-  for (const project of standardProjects) {
-    assert.equal(project.caseLayout, undefined, `${project.slug}: standard layout should remain implicit`);
-    assert.equal(project.productHistory, undefined, `${project.slug}: unexpected productHistory`);
-    assert.equal(project.consoleModules, undefined, `${project.slug}: unexpected consoleModules`);
-    assert.equal(project.apiFlow, undefined, `${project.slug}: unexpected apiFlow`);
-    assert.equal(project.architectureSteps, undefined, `${project.slug}: unexpected architectureSteps`);
-    assert.equal(project.applicationTracks, undefined, `${project.slug}: unexpected applicationTracks`);
-    assert.equal(project.publicResources, undefined, `${project.slug}: unexpected publicResources`);
-  }
-
-  for (const locale of ['ko', 'en']) {
-    assert.ok(skadi.productHistory.translations[locale].body.trim());
-    assert.match(skadi.productHistory.translations[locale].body, /Viewer/);
-    assert.match(skadi.productHistory.translations[locale].body, /MarkerEditor/);
-  }
-  assert.deepEqual(skadi.consoleModules.map((module) => module.key), ['desktop-app', 'api']);
-  for (const module of skadi.consoleModules) {
-    assert.ok(module.evidenceIds.length > 0, `${module.key}: missing evidence ids`);
-    for (const locale of ['ko', 'en']) {
-      for (const field of ['title', 'summary', 'ownedRole', 'teamBoundary']) {
-        assert.ok(module.translations[locale][field].trim(), `${module.key}: missing ${locale}.${field}`);
-      }
-    }
-  }
-  assert.deepEqual(skadi.apiFlow.nodes, ['Application', 'DtSkadi.dll', 'OpenEx()']);
-  assert.deepEqual(skadi.apiFlow.outcomes, ['Ready', 'Error handled']);
-  assert.equal(skadi.apiFlow.changeNoteHref, 'https://digitrack.notion.site/Ver-7-1-2026-02-20-3071183735e080219c11ed0d51ea5b4f?pvs=25');
-
-  assert.deepEqual(skadi.applicationTracks.map((track) => [track.key, track.kind]), [
-    ['medical', 'primary'], ['industrial', 'extension']
-  ]);
-  const mediaItems = [skadi.media.lead, ...skadi.media.gallery];
-  assert.deepEqual(mediaItems.map((item) => item.id), [
-    'skadi-desktop-marker-files-01',
-    'skadi-desktop-tracker-6dof-01',
-    'skadi-medical-tray-01',
-    'skadi-medical-ct-workspace-01',
-    'skadi-industrial-robot-field-01'
-  ]);
-  const mediaIds = new Set(mediaItems.map((item) => item.id));
-  for (const item of mediaItems) {
-    assert.equal(item.type, 'image');
-    assert.equal(item.status, 'approved');
-    assert.match(item.publicPath, /^assets\/projects\/skadi-tracking-software\/[a-z0-9-]+\.png$/);
-    assert.ok(validator.imageDimensions(path.join(root, item.publicPath), '.png'));
-  }
-  assert.deepEqual(skadi.consoleModules.map((module) => module.evidenceIds), [
-    ['skadi-desktop-marker-files-01', 'skadi-desktop-tracker-6dof-01'],
-    ['skadi-desktop-tracker-6dof-01']
-  ]);
-  for (const track of skadi.applicationTracks) {
-    assert.ok(track.evidenceIds.length > 0, `${track.key}: missing evidence ids`);
-    assert.equal(new Set(track.evidenceIds).size, track.evidenceIds.length, `${track.key}: duplicate evidence ids`);
-    assert.ok(track.evidenceIds.every((id) => mediaIds.has(id)), `${track.key}: evidence must reference an approved SKADI image`);
-    for (const locale of ['ko', 'en']) {
-      for (const field of ['title', 'summary', 'ownedRole', 'teamBoundary']) {
-        assert.ok(track.translations[locale][field].trim(), `${track.key}: missing ${locale}.${field}`);
-      }
-    }
-  }
-
-  assert.deepEqual(skadi.publicResources.map((resource) => [resource.type, resource.href]), [
-    ['documentation', 'https://digitrack.notion.site/SKADI-Viewer-6a6710e4f7ba4d0b970376d07539e4c7'],
-    ['product', 'https://digitrack.co.kr/business/products/3d-position-sensor/3'],
-    ['documentation', 'https://digitrack.notion.site/SKADI-API-36c9be89b97b4dd58026021f95b06744'],
-    ['product', 'https://digitrack.co.kr/business/products/3d-position-sensor/4']
-  ]);
-  for (const resource of skadi.publicResources) {
-    assert.doesNotMatch(resource.href, /github\.com/i);
-    for (const locale of ['ko', 'en']) {
-      assert.ok(resource.translations[locale].title.trim());
-      assert.ok(resource.translations[locale].description.trim());
-    }
-  }
-
-  assert.match(`${skadi.translations.ko.role}\n${skadi.translations.en.role}`, /DtSkadi\.dll/);
-  assert.match(`${skadi.translations.ko.role}\n${skadi.translations.en.role}`, /OpenEx\(\)/);
-  assert.match(`${skadi.translations.ko.role}\n${skadi.translations.en.role}`, /MarkerEditor/);
-  assert.equal(skadi.links.some((link) => link.href === 'https://digitrack.notion.site/Ver-7-1-2026-02-20-3071183735e080219c11ed0d51ea5b4f?pvs=25'), true);
-});
-
-test('SKADI product-console validation rejects malformed modules, API flow, evidence references, and unsafe resource URLs', () => {
-  const mutations = [
-    [(project) => { project.caseLayout = 'hero-mosaic'; }, /case layout.*standard.*product-console/i],
-    [(project) => { delete project.productHistory.translations.en.body; }, /product history.*en.*body/i],
-    [(project) => { project.consoleModules.reverse(); }, /console modules.*desktop-app.*api/i],
-    [(project) => { delete project.consoleModules[1].translations.en.ownedRole; }, /console module.*api.*en.*ownedRole/i],
-    [(project) => { project.consoleModules[0].evidenceIds = ['unknown-evidence']; }, /console module.*desktop-app.*approved SKADI media/i],
-    [(project) => { project.apiFlow.nodes[1] = 'Skadi.dll'; }, /API flow.*Application.*DtSkadi\.dll.*OpenEx/i],
-    [(project) => { project.apiFlow.outcomes.pop(); }, /API flow.*Ready.*Error handled/i],
-    [(project) => { project.apiFlow.changeNoteHref = 'http://localhost/private'; }, /API flow.*unsafe change note/i],
-    [(project) => { project.applicationTracks[0].kind = 'clinical'; }, /application track.*medical.*kind.*primary.*extension/i],
-    [(project) => { project.applicationTracks[0].evidenceIds.push(project.applicationTracks[0].evidenceIds[0]); }, /application track.*medical.*duplicate evidence/i],
-    [(project) => { project.applicationTracks[1].evidenceIds = ['unknown-evidence']; }, /application track.*industrial.*approved SKADI media/i],
-    [(project) => { project.publicResources[0].type = 'repository'; }, /public resource.*type.*documentation.*product/i],
-    [(project) => { project.publicResources[0].href = 'http://digitrack.co.kr/docs'; }, /public resource.*unsafe/i],
-    [(project) => { project.publicResources[0].href = 'https://localhost/private/raw/manual.pdf'; }, /public resource.*unsafe/i],
-    [(project) => { delete project.publicResources[0].translations.en.description; }, /public resource.*en.*description/i]
-  ];
-  for (const [mutate, expected] of mutations) {
-    const candidate = clone(data);
-    const project = candidate.projects.find((item) => item.slug === 'skadi-tracking-software');
-    mutate(project);
-    const rendererErrors = render.dataErrors(candidate);
-    assert.match(rendererErrors.join('\n'), expected);
-    assert.deepEqual(rendererErrors, validator.portfolioDataErrors(candidate));
-    assert.equal(render.caseStudyHtml(candidate, project.slug, '../../', false, 'en'), '');
-  }
-});
-
 test('pending evidence remains pathless and approved evidence uses safe public paths', () => {
   for (const project of data.projects) {
     const lead = project.media.lead;
@@ -831,9 +702,9 @@ test('Task 4 evidence registry rejects missing, duplicate, mismatched, and unapp
   assert.deepEqual(canonical.errors, []);
   const rows = canonical.entries;
 
-  const missing = evidenceRegisterText(rows.filter((entry) => entry.id !== 'unmanned-forklift-clip-01'));
+  const missing = evidenceRegisterText(rows.filter((entry) => entry.id !== 'life-careverse-gallery-01'));
   withEvidenceRoot(missing, (temporaryRoot) => {
-    assert.match(validator.evidenceRegistryErrors(data, temporaryRoot).join(' '), /unmanned-forklift-clip-01.*not registered/i);
+    assert.match(validator.evidenceRegistryErrors(data, temporaryRoot).join(' '), /life-careverse-gallery-01.*not registered/i);
   });
 
   const duplicated = evidenceRegisterText(rows.concat(rows[0]));
@@ -851,8 +722,8 @@ test('Task 4 evidence registry rejects missing, duplicate, mismatched, and unapp
   });
 
   const pendingWithPath = evidenceRegisterText(rows.concat({
-    id: 'rtms-navigation-pending-demo', project: 'rtms-navigation', type: 'video', state: 'pending-review',
-    source: 'assets/projects/rtms-navigation/prototype.mp4', note: 'Synthetic pending row; no public derivative approved.'
+    id: 'life-careverse-pending-demo', project: 'life-careverse', type: 'video', state: 'pending-review',
+    source: 'assets/projects/life-careverse/prototype.mp4', note: 'Synthetic pending row; no public derivative approved.'
   }));
   withEvidenceRoot(pendingWithPath, (temporaryRoot) => {
     assert.match(validator.evidenceRegistryErrors(data, temporaryRoot).join(' '), /pending-review.*must not declare a public source/i);
@@ -954,12 +825,12 @@ test('Task 4 review rejects every unregistered file or directory below a project
   withEvidenceRoot(registerText, (temporaryRoot) => {
     seedEvidenceReadmes(temporaryRoot);
     assert.deepEqual(validator.evidenceDirectoryErrors(temporaryRoot), []);
-    const unexpectedDirectory = path.join(temporaryRoot, 'assets', 'projects', 'unmanned-forklift', 'exports');
+    const unexpectedDirectory = path.join(temporaryRoot, 'assets', 'projects', 'life-careverse', 'exports');
     fs.mkdirSync(unexpectedDirectory);
     fs.writeFileSync(path.join(unexpectedDirectory, 'field-frame.png'), validPng);
     const errors = validator.evidenceDirectoryErrors(temporaryRoot).join(' ');
     assert.match(errors, /unregistered evidence (?:directory|file)/i);
-    assert.match(errors, /unmanned-forklift[\\/]exports/i);
+    assert.match(errors, /life-careverse[\\/]exports/i);
   });
 
   const entries = validator.readEvidenceRegister(root).entries;
@@ -1009,7 +880,7 @@ test('Task 4 review structurally detects source paths while allowing plain exclu
   withEvidenceRoot(evidenceRegisterText(canonical), (temporaryRoot) => {
     seedEvidenceReadmes(temporaryRoot);
     fs.writeFileSync(
-      path.join(temporaryRoot, 'assets', 'projects', 'rtms-navigation', 'README.md'),
+      path.join(temporaryRoot, 'assets', 'projects', 'life-careverse', 'README.md'),
       'Review source path=/home/reviewer/prototype.mp4'
     );
     assert.match(validator.evidenceDirectoryErrors(temporaryRoot).join(' '), /README\.md.*private source path/i);
@@ -1377,7 +1248,7 @@ test('Task 4 review rejects an approved secondary video when the approved lead i
   });
 });
 
-test('Task 4 review root inventory permits only the register and nine canonical project directories', () => {
+test('Task 4 review root inventory permits only the register and the canonical project directories', () => {
   const registerText = fs.readFileSync(path.join(root, 'assets', 'projects', 'EVIDENCE_REGISTER.md'), 'utf8');
   withEvidenceRoot(registerText, (temporaryRoot) => {
     seedEvidenceReadmes(temporaryRoot);
@@ -1445,7 +1316,7 @@ test('Task 4 review validates source and prose columns structurally without reje
   }
 
   const blankPendingSource = evidenceRegisterText(canonical.concat({
-    id: 'rtms-navigation-pending-demo', project: 'rtms-navigation', type: 'video', state: 'pending-review',
+    id: 'life-careverse-pending-demo', project: 'life-careverse', type: 'video', state: 'pending-review',
     source: '', note: 'Synthetic pending row; no public derivative approved.'
   }));
   withEvidenceRoot(blankPendingSource, (temporaryRoot) => {
@@ -1569,21 +1440,15 @@ test('Task 4 review requires one exact header and one exact adjacent six-cell se
 test('positioning tiers preserve literal labels and evidence-state mappings', () => {
   assert.deepEqual(data.tiers.map((tier) => [tier.key, tier.translations.ko.label, tier.translations.en.label]), [
     ['surgical-robotics', '수술 로보틱스·내비게이션', 'Surgical Robotics & Navigation'],
-    ['spatial-computing', '컴퓨터비전·3D 공간 컴퓨팅', 'Computer Vision & 3D Spatial Computing'],
     ['xr', 'XR·공간 시각화', 'XR & Spatial Visualization'],
-    ['robotics', '로보틱스·자동화', 'Robotics & Automation'],
     ['ai-build-lab', 'AI 빌드 랩', 'AI Build Lab']
   ]);
-  assert.deepEqual(data.tiers[0].slugs, ['surgical-navigation', 'digital-occlusion-workflow', 'rtms-navigation', 'mandibular-fracture']);
+  assert.deepEqual(data.tiers[0].slugs, ['surgical-navigation', 'digital-occlusion-workflow', 'mandibular-fracture']);
   assert.deepEqual(data.projects.map((project) => [project.slug, project.tier, project.evidenceState]), [
     ['surgical-navigation', 'surgical-robotics', 'prototype'],
     ['mandibular-fracture', 'surgical-robotics', 'verified'],
     ['digital-occlusion-workflow', 'surgical-robotics', 'ongoing'],
     ['life-careverse', 'xr', 'ongoing'],
-    ['rtms-navigation', 'surgical-robotics', 'verified'],
-    ['respiratory-surface-guidance', 'spatial-computing', 'ongoing'],
-    ['skadi-tracking-software', 'spatial-computing', 'ongoing'],
-    ['unmanned-forklift', 'robotics', 'ongoing'],
     ['ai-build-lab', 'ai-build-lab', 'ongoing']
   ]);
   assert.deepEqual(
@@ -1636,7 +1501,7 @@ test('canonical validator rejects malformed capabilities, tiers, states, blocks,
     [(candidate) => { candidate.projects[0].evidenceState = 'completed'; }, /unknown evidence state/i],
     [(candidate) => { candidate.projects[1].blocks[0].type = 'timeline'; }, /unsupported block type/i],
     [(candidate) => {
-      candidate.projects[3].media.lead = { id: 'pending-with-path', type: 'image', status: 'pending-approval', publicPath: 'assets/projects/rtms-navigation/demo.png' };
+      candidate.projects[3].media.lead = { id: 'pending-with-path', type: 'image', status: 'pending-approval', publicPath: 'assets/projects/life-careverse/demo.png' };
       candidate.projects[3].pdfSequence.evidenceId = 'pending-with-path';
     }, /pending-approval media must not declare a public path/i],
     [(candidate) => { delete candidate.projects.at(-1).media.lead.publicPath; }, /approved media requires a public path/i],
@@ -1649,15 +1514,15 @@ test('canonical validator rejects malformed capabilities, tiers, states, blocks,
   }
 });
 
-test('route descriptors keep five public pages and nine paired case routes', () => {
+test('route descriptors keep five public pages and five paired case routes', () => {
   assert.deepEqual(i18n.supportedNavigationPages, ['home', 'news', 'projects', 'cv', 'contact']);
   assert.deepEqual(i18n.canonicalCaseSlugs, slugs);
   assert.deepEqual(validator.portfolioRoutes().map((item) => item.route), [
     '', 'news/', 'projects/', 'cv/', 'contact/', ...slugs.map((slug) => `projects/${slug}/`)
   ]);
   const files = canonicalPages();
-  assert.equal(files.length, 28);
-  assert.equal(new Set(files.map((item) => item.relativePath)).size, 28);
+  assert.equal(files.length, 20);
+  assert.equal(new Set(files.map((item) => item.relativePath)).size, 20);
 });
 
 test('route helpers preserve locale and explicit file protocol targets', () => {
@@ -1667,12 +1532,12 @@ test('route helpers preserve locale and explicit file protocol targets', () => {
   assert.equal(i18n.routeHref('', 'ko', '', true), 'index.html');
 });
 
-test('shared navigation contains only brand, Projects, CV, Contact, and explicit locale links', () => {
-  const html = nav.navigationHtml({ base: '../../../', current: 'projects', locale: 'en', route: 'projects/rtms-navigation/', isFile: true });
-  assertInOrder(html, ['Jinmin Kim', '>Projects<', '>CV<', '>Contact<', '>한국어<', '>EN<'], 'navigation');
-  assert.doesNotMatch(html, /Capabilities|Research|GitHub|fontawesome|navbar-toggler|data-bs-/i);
-  assert.match(html, /href="\.\.\/\.\.\/\.\.\/projects\/rtms-navigation\/index\.html"[^>]*>한국어<\/a>/);
-  assert.match(html, /href="\.\.\/\.\.\/\.\.\/en\/projects\/rtms-navigation\/index\.html"[^>]*aria-current="page"[^>]*>EN<\/a>/);
+test('shared navigation contains only brand, Projects, CV, Contact, Blog, and explicit locale links', () => {
+  const html = nav.navigationHtml({ base: '../../../', current: 'projects', locale: 'en', route: 'projects/life-careverse/', isFile: true });
+  assertInOrder(html, ['Jinmin Kim', '>Projects<', '>CV<', '>Contact<', '>Blog<', '>한국어<', '>EN<'], 'navigation');
+  assert.doesNotMatch(html, /Capabilities|Research|>GitHub<|fontawesome|navbar-toggler|data-bs-/i);
+  assert.match(html, /href="\.\.\/\.\.\/\.\.\/projects\/life-careverse\/index\.html"[^>]*>한국어<\/a>/);
+  assert.match(html, /href="\.\.\/\.\.\/\.\.\/en\/projects\/life-careverse\/index\.html"[^>]*aria-current="page"[^>]*>EN<\/a>/);
 });
 
 test('prototype evidence state is localized in both languages', () => {
@@ -1680,20 +1545,21 @@ test('prototype evidence state is localized in both languages', () => {
   assert.equal(i18n.ui.en.portfolio.evidenceStates.prototype, 'Prototype');
 });
 
-test('Scholar Home list renders the three selected research projects', () => {
+test('Home tiles show the four selected projects with a short title and one line', () => {
   const html = render.homeProjectGalleryHtml(data, '', false, 'en');
-  const selected = ['digital-occlusion-workflow', 'mandibular-fracture', 'surgical-navigation'].map(slug => data.projects.find(p => p.slug === slug));
-  assert.equal(count(html, '<li class="sc-project'), 3);
-  assertInOrder(html, selected.map(project => project.translations.en.title.replace(/&/g, '&amp;')), 'Home projects');
+  const selected = data.homeProjectSlugs.map((slug) => data.projects.find((project) => project.slug === slug));
+  assert.deepEqual(data.homeProjectSlugs, ['surgical-navigation', 'digital-occlusion-workflow', 'mandibular-fracture', 'life-careverse']);
+  assert.equal(count(html, '<li class="sc-project sc-project--tile"'), 4);
+  assertInOrder(html, selected.map((project) => `data-project="${project.slug}"`), 'Home projects');
   for (const project of selected) {
-    assert.match(html, new RegExp(`<h3 class="sc-project__title"><a href="en/projects/${project.slug}/">`));
-    assert.match(html, new RegExp(project.translations.en.summary.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-    assert.doesNotMatch(html, new RegExp(project.translations.en.role.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.ok(html.includes(`<h3 class="sc-project__title"><a href="en/projects/${project.slug}/">${project.translations.en.shortTitle.replace(/&/g, '&amp;')}</a></h3>`), project.slug);
+    assert.ok(html.includes(`<p class="sc-project__summary">${(project.web.en.thesis || project.translations.en.thesis).replace(/&/g, '&amp;')}</p>`), project.slug);
+    assert.ok(!html.includes(project.translations.en.role.replace(/&/g, '&amp;')), `${project.slug}: no role prose`);
   }
-  assert.doesNotMatch(html, /td-|sc-project__facts|Pending approval|Public evidence|role="img"|aria-label=|data-media-status/);
+  assert.doesNotMatch(html, /sc-project__meta|sc-project__facts|Pending approval|role="img"|data-media-status/);
 });
 
-test('Scholar list rows show an approved lead image as a decorative thumbnail', () => {
+test('Home tiles show an approved lead image as a decorative thumbnail', () => {
   const candidate = clone(data);
   candidate.homeProjectSlugs = ['surgical-navigation', 'mandibular-fracture', 'ai-build-lab'];
   candidate.projects[0].media.lead = { id: 'surgical-navigation-public-image', type: 'image', status: 'approved', publicPath: 'assets/projects/surgical-navigation/lead.png' };
@@ -1703,9 +1569,9 @@ test('Scholar list rows show an approved lead image as a decorative thumbnail', 
   last.media = { lead: { id: 'repository-lead', type: 'repository', status: 'approved', publicPath: 'https://github.com/rafaam11/multi-cli-work' }, gallery: [] };
   last.pdfSequence.evidenceId = last.media.lead.id;
   const html = render.homeProjectGalleryHtml(candidate, '../', true, 'en');
-  const firstRow = html.match(/<li class="sc-project"[\s\S]*?<\/li>/)?.[0] || '';
+  const firstRow = html.match(/<li class="sc-project sc-project--tile"[\s\S]*?<\/li>/)?.[0] || '';
   assert.match(firstRow, /<a class="sc-project__thumb" href="\.\.\/en\/projects\/surgical-navigation\/index\.html" tabindex="-1" aria-hidden="true"><img src="\.\.\/assets\/projects\/surgical-navigation\/lead\.png" alt="" loading="lazy" decoding="async"><\/a>/);
-  const pendingRow = html.match(/<li class="sc-project sc-project--text"[\s\S]*?<\/li>/)?.[0] || '';
+  const pendingRow = html.match(/<li class="[^"]*" data-project="ai-build-lab"[\s\S]*?<\/li>/)?.[0] || '';
   assert.ok(pendingRow, 'pending projects render as text-only rows');
   assert.doesNotMatch(pendingRow, /<img|sc-project__thumb|Pending approval|placeholder/i);
 });
@@ -1717,21 +1583,13 @@ test('Task 3 review Home video tiles use an approved poster without autoplay or 
   candidate.projects[0].media.poster = { id: 'surgical-navigation-public-poster', type: 'image', status: 'approved', publicPath: 'assets/projects/surgical-navigation/poster.png' };
   candidate.projects[0].pdfSequence.evidenceId = candidate.projects[0].media.lead.id;
   const html = render.homeProjectGalleryHtml(candidate, '', false, 'ko');
-  const firstRow = html.match(/<li class="sc-project"[\s\S]*?<\/li>/)?.[0] || '';
+  const firstRow = html.match(/<li class="sc-project sc-project--tile"[\s\S]*?<\/li>/)?.[0] || '';
   assert.match(firstRow, /<img src="assets\/projects\/surgical-navigation\/poster\.png" alt=""/);
   assert.doesNotMatch(firstRow, /<video\b|autoplay|demo\.mp4/);
 });
 
-test('Scholar capability list follows data order and the mosaic is gone', () => {
-  assert.equal(render.homeEvidenceMosaicHtml, undefined);
-  const index = render.capabilityIndexHtml(data, 'en');
-  assert.match(index, /^<dl class="sc-capabilities">/);
-  assert.equal(count(index, '<div><dt>'), data.capabilities.length);
-  assertInOrder(index, data.capabilities.map((item) => item.translations.en.title.replace(/&/g, '&amp;')), 'capability paragraph');
-  for (const capability of data.capabilities) {
-    assert.match(index, new RegExp(capability.methods[0].replace(/&/g, '&amp;').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  }
-  assert.doesNotMatch(index, /rating|progress|capability-card|td-/i);
+test('the capability list and the mosaic are gone from the renderer', () => {
+  for (const name of ['homeEvidenceMosaicHtml', 'capabilityIndexHtml', 'projectGroupsHtml', 'pipelineMapHtml']) assert.equal(render[name], undefined, name);
 });
 
 test('Scholar highlights render three numbered groups and a linked publication', () => {
@@ -1749,53 +1607,25 @@ test('Scholar highlights render three numbered groups and a linked publication',
   assert.equal(render.highlightsHtml(withoutHighlights, 'en'), '', 'no highlights data renders nothing');
 });
 
-test('Scholar Home shells carry introduction, news and selected research without JavaScript', () => {
-  const pages = [
-    ['index.html', '해부학 구조', 'assets/'],
-    ['en/index.html', 'anatomy, surgical instruments', '../assets/']
-  ];
-  for (const [file, identity, assetBase] of pages) {
+test('Home shells carry the introduction, tiles, paper and news without JavaScript', () => {
+  for (const [file, identity] of [['index.html', '의료영상, 수술 도구, 센서, XR 기기'], ['en/index.html', 'XR']]) {
     const html = read(file);
-    assert.match(html, new RegExp(identity, 'i'));
-    assertInOrder(html, ['class="sc-intro"', 'class="sc-map"', 'class="sc-intro__info"', 'id="implementation-title"', 'data-portfolio="home-projects"', 'id="publications-title"', 'data-portfolio="home-highlights"', 'id="news-title"', 'class="sc-contact"'], file);
-    assert.doesNotMatch(html, /id="highlights-title"|sc-intro__topics/, `${file}: highlights close the publications section; capabilities are the dl, not a topics line`);
-    // the intro has no 3D figure; the portrait sits small in the contact line
-    assert.doesNotMatch(html, /sc-figure3d|data-scene3d/);
-    assert.match(html, new RegExp(`<section class="sc-contact"[\\s\\S]*<img class="sc-contact__photo" src="${assetBase}img/profile_square\\.webp"`));
+    assert.ok(html.includes(identity), file);
+    assertInOrder(html, ['class="sc-intro"', 'data-portfolio="home-projects"', 'id="publications-title"', 'id="news-title"'], file);
+    assert.doesNotMatch(html, /sc-map|sc-capabilities|sc-contact|id="highlights-title"|sc-figure3d|data-scene3d/, file);
     assert.match(html, /mailto:uiop3847@naver\.com/);
     assert.match(html, /https:\/\/www\.linkedin\.com\/in\/rlawlsals/);
-    assert.match(html, new RegExp(`${assetBase}cv/jinmin-kim-cv-(?:ko|en)\\.pdf`));
-    assert.equal(count(html, '<li class="sc-project'), 3, `${file}: static project count`);
-    assert.equal(count(html, 'data-news-id='), profileHome.homeNews().length, `${file}: curated News count`);
-    assert.ok(count(html, 'data-news-id="multi-cli-work-') + count(html, 'data-news-id="bus-info-') <= 1, `${file}: at most one software release on Home`);
-    assert.doesNotMatch(html, /td-eyebrow|td-home-hero|td-mosaic|hero-kicker|SELECTED WORK|JOINT DEVELOPMENT|공동개발 파트너|박사|진학|이직|PhD|admission/i, `${file}: no Spatial Signal residue or career wording`);
   }
-});
-
-test('Scholar Projects page groups detailed rows by tier in data order', () => {
-  const html = render.projectGroupsHtml(data, '../', false, 'en');
-  const tiers = data.tiers.filter((tier) => data.projects.some((project) => project.tier === tier.key));
-  assertInOrder(html, tiers.map((tier) => `data-tier="${tier.key}"`), 'project tiers');
-  assert.equal(count(html, '<section class="sc-group"'), tiers.length);
-  assert.equal(count(html, '<li class="sc-project'), data.projects.length);
-  for (const tier of tiers) {
-    const group = html.match(new RegExp(`<section class="sc-group" data-tier="${tier.key}">[\\s\\S]*?</section>`))?.[0] || '';
-    assert.match(group, new RegExp(`<h2 class="sc-group__title">${tier.translations.en.label.replace(/&/g, '&amp;')}</h2>`));
-    assert.equal(count(group, '<li class="sc-project'), data.projects.filter((project) => project.tier === tier.key).length);
-  }
-  assert.doesNotMatch(html, /<dt>Problem<\/dt>|<dt>My role<\/dt>/);
-  assert.match(html, /<h3 class="sc-project__title"><a href="\.\.\/en\/projects\/surgical-navigation\/">Oral and Maxillofacial Surgical Navigation \(SMCNavi → OprNavi → OmfsNavi\)<\/a><\/h3>/);
-  assert.doesNotMatch(html, /td-|Featured|More Projects/i);
 });
 
 test('Scholar figure renderer skips pending media instead of drawing a placeholder', () => {
   // Every canonical case now carries approved media, so the pending state is synthesized on a clone.
   const pendingData = clone(data);
-  const project = pendingData.projects.find((item) => item.slug === 'rtms-navigation');
+  const project = pendingData.projects.find((item) => item.slug === 'life-careverse');
   project.media = {
-    lead: { id: 'rtms-pending-demo', type: 'video', status: 'pending-approval' },
-    video: { id: 'rtms-pending-demo', type: 'video', status: 'pending-approval' },
-    poster: { id: 'rtms-pending-poster', type: 'image', status: 'pending-approval' },
+    lead: { id: 'omfs-pending-demo', type: 'video', status: 'pending-approval' },
+    video: { id: 'omfs-pending-demo', type: 'video', status: 'pending-approval' },
+    poster: { id: 'omfs-pending-poster', type: 'image', status: 'pending-approval' },
     gallery: []
   };
   project.pdfSequence.evidenceId = project.media.lead.id;
@@ -1973,8 +1803,8 @@ test('SMCNavi canonical case carries the approved title, workflows, ownership, t
   assert.deepEqual(project.blocks, []);
   assert.deepEqual(project.links, []);
   assert.deepEqual(render.dataErrors(data), []);
-  assert.equal(project.translations.ko.limitation, '설치본과 체크섬 manifest는 있으나 실물 정확도 시험과 장시간 안정성은 검증되지 않았습니다. 이 사례는 생산 배포, 실제 수술 사용, 임상 효능·안전성·정확도를 주장하지 않습니다.');
-  assert.equal(project.translations.en.limitation, 'An installer with a checksum manifest exists, but accuracy testing on physical systems and long-duration stability have not been verified. This case does not claim production deployment, use in real surgery, or clinical efficacy, safety, or accuracy.');
+  assert.equal(project.translations.ko.limitation, '실물 정확도 시험과 장시간 안정성은 검증되지 않았습니다. 이 사례는 생산 배포, 실제 수술 사용, 임상 효능·안전성·정확도를 주장하지 않습니다.');
+  assert.equal(project.translations.en.limitation, 'Accuracy testing on physical systems and long-duration stability have not been verified. This case does not claim production deployment, use in real surgery, or clinical efficacy, safety, or accuracy.');
 
   const publicCaseCopy = JSON.stringify(project);
   assert.doesNotMatch(publicCaseCopy, /Azure Spatial Anchors|Photon Unity Networking|\bASA\b|\bPUN\b|super app|digitrack-inc|특허출원|patent application/i);
@@ -2454,62 +2284,13 @@ test('Scholar case article orders header, figure, five sections, gallery, and li
   assert.match(html, new RegExp(project.translations.en.teamResult.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.doesNotMatch(html, /td-|Decision Timeline|decision-step|Verified · Completed<\/span><span class="td/);
   const galleryless = clone(data);
-  const galleryProject = galleryless.projects.find((item) => item.slug === 'rtms-navigation');
-  galleryProject.media.gallery = [{ id: 'rtms-pending-gallery', type: 'image', status: 'pending-approval' }];
-  const pendingGallery = render.caseStudyHtml(galleryless, 'rtms-navigation', '', false, 'ko');
+  const galleryProject = galleryless.projects.find((item) => item.slug === 'life-careverse');
+  galleryProject.media.gallery = [{ id: 'omfs-pending-gallery', type: 'image', status: 'pending-approval' }];
+  const pendingGallery = render.caseStudyHtml(galleryless, 'life-careverse', '', false, 'ko');
   assert.doesNotMatch(pendingGallery, /sc-gallery/);
 });
 
-test('SKADI dense product-console renderer follows the approved app-to-API-to-application order in both locales', () => {
-  const expectedResources = [
-    'https://digitrack.notion.site/SKADI-Viewer-6a6710e4f7ba4d0b970376d07539e4c7',
-    'https://digitrack.co.kr/business/products/3d-position-sensor/3',
-    'https://digitrack.notion.site/SKADI-API-36c9be89b97b4dd58026021f95b06744',
-    'https://digitrack.co.kr/business/products/3d-position-sensor/4'
-  ];
-  for (const locale of ['ko', 'en']) {
-    const html = render.caseStudyHtml(data, 'skadi-tracking-software', locale === 'ko' ? '../../' : '../../../', false, locale);
-    assert.match(html, /<article class="sc-case sc-case--product-console"[^>]*data-case-layout="product-console"/);
-    assertInOrder(html, [
-      'sc-case__header',
-      'class="sc-tags"',
-      'class="sc-brief"',
-      'data-product-console-section="history"',
-      'data-product-console-section="figure3d"',
-      'data-product-console-section="desktop-app"',
-      'data-product-console-section="api"',
-      'data-product-console-section="medical"',
-      'data-product-console-section="industrial"',
-      'data-product-console-section="resources"',
-      'sc-case__links'
-    ], `${locale}: dense product-console sequence`);
-    assert.doesNotMatch(html, /data-product-console-section="limits"|sc-product-limits/, `${locale}: no limits section`);
-    assert.equal(count(html, '<figure'), 6, `${locale}: the 3D figure plus exact five approved evidence figures`);
-    assert.equal(count(html, 'class="sc-product-figure '), 5, `${locale}: no separate gallery figures`);
-    assert.equal(count(html, 'class="sc-boundary-panel"'), 0, `${locale}: no role boundary panels on the dense page`);
-    assert.equal(count(html, `<p class="sc-owned"><span class="sc-tag">${locale === 'ko' ? '담당' : 'My part'}</span> `), 4, `${locale}: one owned line per module and track`);
-    assert.doesNotMatch(html, /<video\b|\.mp4|sc-gallery|evidence-first|role="tab"|class="[^\"]*tabs?/i);
-    assertInOrder(html, ['data-api-node="application"', 'data-api-node="library"', 'data-api-node="entry"', 'data-api-outcome="ready"', 'data-api-outcome="error-handled"'], `${locale}: API flow`);
-    assert.match(html, /DtSkadi\.dll/);
-    assert.match(html, /OpenEx\(\)/);
-    assert.match(html, /MarkerEditor/);
-    assert.match(html, /Viewer/);
-    assert.doesNotMatch(html, /SkadiApp/);
-    for (const href of expectedResources) {
-      const escaped = href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      assert.match(html, new RegExp(`href="${escaped}" target="_blank" rel="noopener"`));
-    }
-    assert.equal(count(html, 'class="sc-resource-card"'), 4);
-    assert.equal(count(html, 'Ver-7-1-2026-02-20-3071183735e080219c11ed0d51ea5b4f'), 1, 'API change note should not be duplicated');
-  }
-
-  const standard = render.caseStudyHtml(data, 'mandibular-fracture', '../../', false, 'en');
-  assert.match(standard, /<article class="sc-case" data-case="mandibular-fracture">/);
-  assert.doesNotMatch(standard, /product-console|data-api-node=|sc-resource-card|data-track=/);
-  assertInOrder(standard, ['class="sc-brief"', '<h2>Approach</h2>', 'class="sc-points"', 'sc-gallery'], 'standard dense case keeps its own layout');
-});
-
-test('Task 3 all eighteen case shells share one fetch-free, localized renderer contract', () => {
+test('Task 3 all ten case shells share one fetch-free, localized renderer contract', () => {
   for (const locale of ['ko', 'en']) {
     for (const project of data.projects) {
       const file = `${locale === 'en' ? 'en/' : ''}projects/${project.slug}/index.html`;
@@ -2540,7 +2321,7 @@ test('Task 3 mountAll is safe, idempotent, and ignores invalid case mounts', () 
   const capabilities = { innerHTML: '', getAttribute: () => '' };
   const highlights = { innerHTML: '', getAttribute: () => '' };
   const projects = { innerHTML: '', getAttribute: () => '' };
-  const validCase = { innerHTML: '', getAttribute: (name) => name === 'data-project' ? 'rtms-navigation' : '' };
+  const validCase = { innerHTML: '', getAttribute: (name) => name === 'data-project' ? 'life-careverse' : '' };
   const invalidCase = { innerHTML: 'fallback remains', getAttribute: () => 'missing-project' };
   const fakeDocument = {
     body: { getAttribute: (name) => ({ 'data-base': '../../', 'data-lang': 'en' }[name] || '') },
@@ -2629,14 +2410,10 @@ test('Scholar CSS keeps the quiet researcher palette and no decorative devices',
   const siteCss = read('css/site.css');
   const scholarCss = read('css/scholar.css');
   const css = `${siteCss}\n${scholarCss}`;
-  const quietCss = css.replace(/\/\* Product-console cases:[\s\S]*?\/\* End product-console case\. \*\//, '');
-  const productConsoleCss = css.match(/\/\* Product-console cases:[\s\S]*?\/\* End product-console case\. \*\//)?.[0] || '';
   assert.equal(fs.existsSync(path.join(root, 'css', 'spatial-signal.css')), false, 'spatial-signal.css must be deleted');
   for (const value of ['#1a1a1a', '#555', '#e5e5e5', '#1a56db', '--sc-max: 880px']) assert.match(css, new RegExp(value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
-  assert.doesNotMatch(quietCss, /text-transform\s*:\s*uppercase|ui-monospace|SFMono|gradient|box-shadow|--td-|\.td-(?!shell|site-nav|site-footer|cv-|section-heading)/i);
-  assert.match(productConsoleCss, /ui-monospace/);
-  assert.match(productConsoleCss, /box-shadow/);
-  for (const selector of ['.td-shell', '.td-site-nav', '.td-site-footer', '.td-shell .ss-skip-link', '.sc-intro', '.sc-project-list', '.sc-project', '.sc-project__thumb', '.sc-figure', '.sc-gallery__grid', '.sc-highlights', '.sc-case', '.sc-contact', '.hero-kicker']) {
+  assert.doesNotMatch(css, /text-transform\s*:\s*uppercase|ui-monospace|SFMono|gradient|box-shadow|--td-|\.td-(?!shell|site-nav|site-footer|cv-|section-heading)/i);
+  for (const selector of ['.td-shell', '.td-site-nav', '.td-site-footer', '.td-shell .ss-skip-link', '.sc-intro', '.sc-project-list', '.sc-project', '.sc-project__thumb', '.sc-figure', '.sc-gallery__grid', '.sc-table', '.sc-case']) {
     assert.ok(cssRuleBodies(css, selector).length, `missing selector ${selector}`);
   }
   assert.ok(cssRuleBodies(siteCss, '.td-site-nav .nav-link').some((body) => /min-height\s*:\s*44px/.test(body)));
@@ -2730,7 +2507,7 @@ test('Task 5 exporter produces deterministic public-safe project and CV input', 
   }
 });
 
-test('Task 5 publishes eighteen content-length project PDFs and tracks two authored CV PDFs', () => {
+test('Task 5 publishes ten content-length project PDFs and tracks two authored CV PDFs', () => {
   const projectNames = slugs.flatMap((slug) => ['ko', 'en'].map((locale) => `${slug}-${locale}.pdf`));
   const cvNames = ['jinmin-kim-cv-ko.pdf', 'jinmin-kim-cv-en.pdf'];
   const outputNames = fs.readdirSync(path.join(root, 'output', 'pdf'))
@@ -2771,7 +2548,7 @@ test('Task 5 publishes eighteen content-length project PDFs and tracks two autho
   assert.deepEqual(validator.pdfArtifactErrors(root), []);
 });
 
-test('Task 5 lifecycle follow-up keeps canonical evidence and lifecycle status on all eighteen PDF covers', (t) => {
+test('Task 5 lifecycle follow-up keeps canonical evidence and lifecycle status on all ten PDF covers', (t) => {
   const python = task5Python();
   if (!fs.existsSync(python)) return t.skip('Task 5 ignored PDF virtual environment is unavailable.');
   const expected = {
@@ -2779,10 +2556,6 @@ test('Task 5 lifecycle follow-up keeps canonical evidence and lifecycle status o
     'mandibular-fracture': { ko: '검증됨 · 완료', en: 'Verified · Completed' },
     'digital-occlusion-workflow': { ko: '진행 중 · 연구진 검증', en: 'Ongoing · Researcher Validation' },
     'life-careverse': { ko: '진행 중', en: 'Ongoing' },
-    'rtms-navigation': { ko: '검증됨 · 완료 (2026.08 이관)', en: 'Verified · Completed (handed over 2026.08)' },
-    'respiratory-surface-guidance': { ko: '진행 중 · 연구', en: 'Ongoing · Research' },
-    'skadi-tracking-software': { ko: '진행 중', en: 'Ongoing' },
-    'unmanned-forklift': { ko: '진행 중 · 고객 현장 시험 운용', en: 'Ongoing · Customer-site trial operation' },
     'ai-build-lab': { ko: '진행 중', en: 'Ongoing' }
   };
   assert.deepEqual(Object.fromEntries(data.projects.map((project) => [
@@ -3048,7 +2821,7 @@ test('Task 5 manifest freshness follows canonical project and public CV inputs',
   const manifest = JSON.parse(read('output/pdf/manifest.json'));
   assert.equal(manifest.schemaVersion, 3);
   assert.match(manifest.sourceDigest, /^[a-f0-9]{64}$/);
-  assert.equal(manifest.artifacts.length, 36);
+  assert.equal(manifest.artifacts.length, 20);
   assert.deepEqual([...new Set(manifest.artifacts.map((artifact) => artifact.kind))], ['project-pdf']);
 
   const changedPortfolio = clone(data);
@@ -3094,10 +2867,10 @@ test('PDF source preserves the digital occlusion story, two diagrams, and three 
   ]);
 });
 
-test('PDF manifest expands to eighteen documents and thirty-six published artifacts', () => {
+test('PDF manifest expands to ten documents and twenty published artifacts', () => {
   const manifest = JSON.parse(read('output/pdf/manifest.json'));
-  assert.equal(manifest.documents.length, 18);
-  assert.equal(manifest.artifacts.length, 36);
+  assert.equal(manifest.documents.length, 10);
+  assert.equal(manifest.artifacts.length, 20);
   assert.equal(manifest.generatorVersion, '3.3');
 });
 
@@ -3178,85 +2951,11 @@ test('digital occlusion architecture PDF keeps a visible gutter between wrapped 
   }
 });
 
-test('SKADI product-console PDFs publish matching five-page KO and EN artifacts', () => {
-  const manifest = JSON.parse(read('output/pdf/manifest.json'));
-  const entries = manifest.artifacts.filter((artifact) => artifact.slug === 'skadi-tracking-software');
-  assert.equal(entries.length, 4);
-  for (const locale of ['ko', 'en']) {
-    const output = path.join(root, 'output', 'pdf', `skadi-tracking-software-${locale}.pdf`);
-    const published = path.join(root, 'assets', 'pdfs', `skadi-tracking-software-${locale}.pdf`);
-    assert.equal(pdfPageCount(output), 5, `${locale}: canonical output page count`);
-    assert.equal(pdfPageCount(published), 5, `${locale}: public copy page count`);
-    assert.equal(sha256(output), sha256(published), `${locale}: public copy checksum`);
-    const localeEntries = entries.filter((artifact) => artifact.locale === locale);
-    assert.equal(localeEntries.length, 2);
-    assert.ok(localeEntries.every((artifact) => artifact.pages === 5));
-    assert.ok(localeEntries.every((artifact) => artifact.sha256 === sha256(output)));
-  }
-});
-
-test('SKADI product-console PDFs map the fixed five-page narrative and public link annotations', (t) => {
-  const python = task5Python();
-  if (!fs.existsSync(python)) return t.skip('Task 5 ignored PDF virtual environment is unavailable.');
-  const auditCode = [
-    'import json, sys',
-    'from pathlib import Path',
-    'from pypdf import PdfReader',
-    'root = Path(sys.argv[1])',
-    'result = {}',
-    'for locale in ["ko", "en"]:',
-    '    reader = PdfReader(str(root / "output" / "pdf" / f"skadi-tracking-software-{locale}.pdf"))',
-    '    texts = [(page.extract_text() or "") for page in reader.pages]',
-    '    uris = []',
-    '    images = []',
-    '    for page in reader.pages:',
-    '        annotations = page.get("/Annots") or []',
-    '        for ref in annotations:',
-    '            action = ref.get_object().get("/A") or {}',
-    '            if action.get("/URI"): uris.append(str(action.get("/URI")))',
-    '        xobjects = (page.get("/Resources") or {}).get("/XObject") or {}',
-    '        images.append(sum(1 for ref in xobjects.values() if ref.get_object().get("/Subtype") == "/Image"))',
-    '    result[locale] = {"texts": texts, "uris": uris, "images": images}',
-    'print(json.dumps(result, ensure_ascii=False))'
-  ].join('\n');
-  const audit = childProcess.spawnSync(python, ['-c', auditCode, root], { cwd: root, encoding: 'utf8', timeout: 30_000 });
-  assert.equal(audit.status, 0, audit.stderr || audit.stdout);
-  const result = JSON.parse(audit.stdout);
-  const headings = {
-    ko: ['개요', '데스크톱 앱', 'API·개인 역할', '의료 통합', '산업 확장 · 공개 문서 · 한계'],
-    en: ['Overview', 'Desktop app', 'API · personal role', 'Medical integration', 'Industrial extension · public resources · limits']
-  };
-  const publicUrls = [
-    'https://digitrack.notion.site/SKADI-Viewer-6a6710e4f7ba4d0b970376d07539e4c7',
-    'https://digitrack.co.kr/business/products/3d-position-sensor/3',
-    'https://digitrack.notion.site/SKADI-API-36c9be89b97b4dd58026021f95b06744',
-    'https://digitrack.co.kr/business/products/3d-position-sensor/4',
-    'https://digitrack.notion.site/Ver-7-1-2026-02-20-3071183735e080219c11ed0d51ea5b4f?pvs=25'
-  ];
-  for (const locale of ['ko', 'en']) {
-    assert.equal(result[locale].texts.length, 5);
-    headings[locale].forEach((heading, index) => assert.match(result[locale].texts[index], new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))));
-    assert.match(result[locale].texts[1], /MarkerEditor/);
-    assert.match(result[locale].texts[2], /DtSkadi\.dll/);
-    assert.match(result[locale].texts[2], /OpenEx\(\)/);
-    assert.match(result[locale].texts[3], /Slicer/i);
-    assert.match(result[locale].texts[4], /robot|로봇/i);
-    assert.ok(result[locale].images[1] >= 2, `${locale}: desktop-app evidence images missing`);
-    assert.ok(result[locale].images[3] >= 2, `${locale}: medical evidence images missing`);
-    assert.ok(result[locale].images[4] >= 1, `${locale}: robot evidence image missing`);
-    for (const url of publicUrls) assert.ok(result[locale].uris.includes(url), `${locale}: missing link annotation ${url}`);
-  }
-});
-
-test('Task 5 integrated review requires four middle sections across nine project sequencing contracts', () => {
+test('Task 5 integrated review requires four middle sections across the project sequencing contracts', () => {
   const expectedKinds = new Map([
     ['surgical-navigation', 'system-flow'],
     ['mandibular-fracture', 'optimization-loop'],
     ['life-careverse', 'sync-topology'],
-    ['rtms-navigation', 'navigation-loop'],
-    ['respiratory-surface-guidance', 'surface-gating-chain'],
-    ['skadi-tracking-software', 'tracking-sdk-stack'],
-    ['unmanned-forklift', 'sensor-convergence'],
     ['ai-build-lab', 'product-loop']
   ]);
   const seenKinds = new Set();
@@ -3312,7 +3011,7 @@ test('Task 5 integrated review requires four middle sections across nine project
       }
     }
   }
-  assert.equal(seenKinds.size, 8);
+  assert.equal(seenKinds.size, expectedKinds.size);
   assert.deepEqual(validator.portfolioDataErrors(data), []);
 
   const malformed = clone(data);
@@ -3387,10 +3086,6 @@ test('Task 5 integrated review renders each middle block on its contracted page 
     const extracted = JSON.parse(audit.stdout);
     // Pages are no longer fixed panels, so each sequenced block has to appear somewhere in the document.
     for (const project of payload.projects) {
-      if (project.slug === 'skadi-tracking-software') {
-        for (const heading of ['Desktop app', 'API · personal role', 'Medical integration', 'Industrial extension']) assert.ok(extracted[project.slug].includes(heading), `SKADI product layout omits ${heading}`);
-        continue;
-      }
       for (const key of project.pdfSequence.middle) {
         const section = project.storySections
           ? project.storySections.find((candidate) => candidate.key === key)
@@ -3417,14 +3112,14 @@ test('Task 5 integrated review renders each middle block on its contracted page 
         assert.ok(normalizedText.includes(value.replace(/\s+/g, ' ')), `${locale}: missing ${value}`);
       }
       assert.doesNotMatch(text, /Azure Spatial Anchors|Photon Unity Networking|\bASA\b|\bPUN\b|digitrack-inc|특허출원|patent application/i);
-      // The case title now carries '(SMCNavi → OprNavi → OmfsNavi)' (cover, running headers); the remaining arrows are the
-      // diagram's one forward flow symbol plus the three in the Galaxy XR mirroring sentence (capture → H.264 → WebRTC → Unity).
+      // The case title carries '(SMCNavi → OprNavi → OmfsNavi)' (cover, running headers); the one remaining arrow is the
+      // diagram's forward flow symbol.
       const withoutTitle = normalizedText.split(required[0].replace(/\s+/g, ' ')).join('');
-      assert.equal(withoutTitle.split('→').length - 1, 4, `${locale}: one diagram forward flow symbol beside the title and the mirroring sentence`);
+      assert.equal(withoutTitle.split('→').length - 1, 1, `${locale}: one diagram forward flow symbol beside the title`);
       assert.equal(text.split('⇄').length - 1, 4, `${locale}: four bidirectional flow direction symbols`);
     }
     assert.equal(extracted.pages['surgical-navigation-ko.pdf'], 6);
-    assert.equal(extracted.pages['surgical-navigation-en.pdf'], 7);
+    assert.equal(extracted.pages['surgical-navigation-en.pdf'], 6);
     for (const [locale, required] of [
       ['ko', ['구강악안면 디지털 교합 워크플로우', '기술 리드', '연구진 검증', 'RMSE', 'Gap', 'FRE', '개인 소유와 팀 결과 분리']],
       ['en', ['Maxillofacial Digital Occlusion Workflow', 'Technical Lead', 'Researcher Validation', 'RMSE', 'Gap', 'FRE', 'Individual ownership separated from team results']]
@@ -4222,7 +3917,7 @@ test('full validator passes without decorative SVG fallback assets', () => {
   assert.deepEqual(
     [...new Set(visualFiles.map((file) => file.relativePath.replace(/\\/g, '/').split('/')[2]))].sort(),
     [...slugs].sort(),
-    'approved derivatives cover all nine cases'
+    'approved derivatives cover every case'
   );
   assert.ok(visualFiles.every((file) => /\.(?:png|mp4)$/i.test(file.relativePath)), 'only PNG and MP4 derivatives are published');
 });
@@ -4233,8 +3928,8 @@ test('published localized pages never rewrite parent traversal into external URL
   }
 });
 
-test('Task 6 working site HTML inventory is exactly the twenty-eight canonical localized routes', () => {
-  const expected = canonicalPages().map((file) => file.relativePath.replace(/\\/g, '/')).sort();
+test('Task 6 working site HTML inventory is exactly the twenty canonical localized routes plus the 404 page', () => {
+  const expected = ['404.html'].concat(canonicalPages().map((file) => file.relativePath.replace(/\\/g, '/'))).sort();
   const actual = childProcess.execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.html'], {cwd: root, encoding: 'utf8'}).split('\0').filter(Boolean).sort().filter((relativePath) => (
     !relativePath.startsWith('public/') &&
     !relativePath.startsWith('docs/') &&
@@ -5213,18 +4908,9 @@ test('Integrated review separates evidence maturity from project lifecycle', () 
     ['mandibular-fracture', 'verified', 'completed'],
     ['digital-occlusion-workflow', 'ongoing', 'research'],
     ['life-careverse', 'ongoing', 'ongoing'],
-    ['rtms-navigation', 'verified', 'completed'],
-    ['respiratory-surface-guidance', 'ongoing', 'research'],
-    ['skadi-tracking-software', 'ongoing', 'ongoing'],
-    ['unmanned-forklift', 'ongoing', 'ongoing'],
     ['ai-build-lab', 'ongoing', 'ongoing']
   ]);
 
-  const projectsHtml = render.projectGroupsHtml(data, '', false, 'en');
-  assert.doesNotMatch(projectsHtml, /Verified · Ongoing/);
-  assert.equal(projectsHtml.split('Verified · Completed').length - 1, 2, 'mandibular-fracture and rtms-navigation both list as Verified · Completed');
-  assert.match(projectsHtml, /Ongoing · Research/);
-  assert.doesNotMatch(projectsHtml, /Ongoing · Ongoing/);
   const caseHtml = render.caseStudyHtml(data, 'mandibular-fracture', '../../', false, 'ko');
   assert.match(caseHtml, /<span>검증됨 · 완료<\/span>/);
 
@@ -5390,20 +5076,6 @@ test('Scholar gallery contract accepts up to six images and rejects other shapes
   }
 });
 
-test('SKADI product console keeps one dark desktop surface and responsive light application sections without changing the standard gallery', () => {
-  const css = read('css/scholar.css');
-  assert.ok(cssRuleBodies(css, '.sc-gallery__grid').some((body) => /grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/.test(body)));
-  assert.ok(cssRuleBodies(css, '.sc-product-console').some((body) => /background:\s*var\(--pc-console\)/.test(body)));
-  assert.ok(cssRuleBodies(css, '.sc-product-console__screens').some((body) => /grid-template-columns:\s*5fr\s+7fr/.test(body)));
-  assert.ok(cssRuleBodies(css, '.sc-product-application__screens .sc-product-figure img').some((body) => /height:\s*auto/.test(body)), 'wrapped mobile captions must remain in normal flow below application images');
-  assert.doesNotMatch(css, /evidence-first/i);
-  const tablet = cssAtRuleBodies(css, /@media\s*\(max-width:\s*900px\)/i).join('\n');
-  assert.match(tablet, /\.sc-product-api\s*\{[^}]*grid-template-columns:\s*1fr/s);
-  const mobile = cssAtRuleBodies(css, /@media\s*\(max-width:\s*620px\)/i).join('\n');
-  assert.match(mobile, /\.sc-product-console__screens[^\{]*\{[^}]*grid-template-columns:\s*1fr/s);
-  assert.match(mobile, /\.sc-api-flow__nodes\s*\{[^}]*grid-template-columns:\s*1fr/s);
-});
-
 test('Scholar gallery items participate in evidence registry and public visual file checks', () => {
   const candidate = clone(data);
   candidate.projects[0].media.gallery = [{ id: 'surgical-navigation-gallery-unregistered', type: 'image', status: 'pending-approval' }];
@@ -5461,7 +5133,7 @@ test('Scholar CV refresh names the approved partners and products within the PDF
   const digitrack = cv.experience[0];
   const koItems = digitrack.areas.flatMap((area) => area.translations.ko.items).join('\n');
   const enItems = digitrack.areas.flatMap((area) => area.translations.en.items).join('\n');
-  for (const needle of [/삼성서울병원/, /SKADI/, /DOTORI/, /NeuroPilot/]) assert.match(koItems, needle);
+  for (const needle of [/삼성서울병원/, /SKADI/]) assert.match(koItems, needle);
   assert.match(enItems, /Samsung Medical Center/);
   // Bullets wrap inside the generated PDF, so each one stays within the four-line budget.
   for (const area of digitrack.areas) {
@@ -5484,11 +5156,6 @@ test('Scholar CV refresh names the approved partners and products within the PDF
   assert.deepEqual(validator.publicCvDataErrors(cv), []);
 });
 
-test('Home positions the engineer who connects anatomy, instruments, sensors, XR devices, and robots', () => {
-  assert.match(read('index.html'), /해부학 구조, 수술 도구, 센서, 카메라, XR 기기, 로봇/);
-  assert.match(read('en/index.html'), /anatomy, surgical instruments, sensors, cameras, XR devices, and robots/i);
-});
-
 test('public CV records the ongoing digital occlusion technical-lead scope without deployment claims', () => {
   const cv = JSON.parse(read('data/public-cv.json'));
   const area = cv.experience[0].areas.find((candidate) => /삼성서울병원/.test(candidate.translations.ko.title));
@@ -5501,12 +5168,11 @@ test('public CV records the ongoing digital occlusion technical-lead scope witho
   assert.doesNotMatch(ko + en, /병원 설치|실제 수술|clinical efficacy|medical-device status/i);
 });
 
-// Dense case pages (docs/superpowers/specs/2026-10-31-dense-pages-design.md): web-only condensed copy.
+// Dense case pages: web-only condensed copy.
 test('web copy contract enforces locales, budgets, noun-phrase endings, and story section keys', () => {
   assert.deepEqual(render.dataErrors(data), []);
   const mandibularIndex = data.projects.findIndex((item) => item.slug === 'mandibular-fracture');
   const surgicalIndex = data.projects.findIndex((item) => item.slug === 'surgical-navigation');
-  const skadiIndex = data.projects.findIndex((item) => item.slug === 'skadi-tracking-software');
   const cases = [
     [mandibularIndex, (web) => { delete web.en; }, /exactly ko and en/],
     [mandibularIndex, (web) => { web.ko.extra = 'x'; }, /allows only/],
@@ -5534,11 +5200,7 @@ test('web copy contract enforces locales, budgets, noun-phrase endings, and stor
     [surgicalIndex, (web) => { web.ko.sections['smcnavi-overview'].owned = '연동을 담당했습니다'; }, /noun phrase/],
     [surgicalIndex, (web) => { web.ko.sections['smcnavi-overview'] = { hidden: false }; }, /hidden must be true and stand alone/],
     [surgicalIndex, (web) => { web.ko.sections['smcnavi-overview'] = { hidden: true, items: ['a'] }; }, /hidden must be true and stand alone/],
-    [surgicalIndex, (web) => { web.ko.sections.history = { items: ['a'] }; }, /unknown story section history/],
-    [skadiIndex, (web) => { web.ko.sections['smcnavi-overview'] = { items: ['a'] }; }, /unknown console section smcnavi-overview/],
-    [skadiIndex, (web) => { web.en.sections.limits = { items: ['a'] }; }, /unknown console section limits/],
-    [skadiIndex, (web) => { web.ko.sections.api = { hidden: true }; }, /product-console sections cannot be hidden/],
-    [skadiIndex, (web) => { web.en.sections.medical.extra = 'x'; }, /sections\.medical: allows only items, owned/]
+    [surgicalIndex, (web) => { web.ko.sections.history = { items: ['a'] }; }, /unknown story section history/]
   ];
   for (const [index, mutate, expected] of cases) {
     const candidate = clone(data);
@@ -5624,55 +5286,13 @@ test('every case carries dense web copy whose section keys cover its layout', ()
     assert.ok(project.web && project.web.ko && project.web.en, `${project.slug}: web copy`);
     for (const locale of ['ko', 'en']) {
       const sections = Object.keys(project.web[locale].sections || {});
-      if (project.caseLayout === 'product-console') {
-        assert.deepEqual(sections.sort(), ['api', 'desktop-app', 'history', 'industrial', 'medical'], `${project.slug} ${locale}: console keys`);
-      } else if (project.storySections && project.storySections.length) {
+      if (project.storySections && project.storySections.length) {
         assert.deepEqual(sections, project.storySections.map((section) => section.key), `${project.slug} ${locale}: story keys in order`);
       } else {
         assert.ok(project.web[locale].points.length >= 3, `${project.slug} ${locale}: points`);
       }
     }
   }
-});
-
-test('dense SKADI console keeps the API strings and evidence links, drops summaries, boundary panels, and limits', () => {
-  const project = data.projects.find((item) => item.slug === 'skadi-tracking-software');
-  const escape = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  for (const [locale, figure] of [['ko', '그림'], ['en', 'Figure']]) {
-    const html = render.caseStudyHtml(data, project.slug, '../../', false, locale);
-    const web = project.web[locale];
-    const ko = locale === 'ko';
-    for (const required of ['DtSkadi.dll', 'OpenEx()', 'MarkerEditor', 'Viewer']) assert.ok(html.includes(required), `${locale}: ${required}`);
-    const meta = /<p class="sc-case__meta">([\s\S]*?)<\/p>/.exec(html)[1];
-    assert.equal(count(meta, '<span>'), 2, `${locale}: meta is period and state only`);
-    assert.ok(html.includes(`<p class="sc-case__thesis">${escape(web.thesis)}</p>`), `${locale}: web thesis`);
-    assert.ok(html.indexOf('class="sc-brief"') < html.indexOf('data-product-console-section="history"'), `${locale}: brief before history`);
-    assert.ok(html.includes(`${figure} 1.</span> ${escape(web.sceneCaption)}</figcaption>`), `${locale}: short 3D caption`);
-    const history = html.slice(html.indexOf('data-product-console-section="history"'), html.indexOf('data-product-console-section="figure3d"'));
-    assert.ok(!history.includes(project.productHistory.translations[locale].body), `${locale}: history body replaced`);
-    for (const item of web.sections.history.items) assert.ok(history.includes(`<li>${escape(item)}</li>`), `${locale}: history ${item}`);
-    for (const record of [...project.consoleModules, ...project.applicationTracks]) {
-      const start = html.indexOf(`data-product-console-section="${record.key}"`);
-      const section = html.slice(start, html.indexOf('</section>', start));
-      const copy = record.translations[locale];
-      assert.ok(section.includes(`<h2>${escape(copy.title)}</h2>`), `${locale} ${record.key}: title kept`);
-      assert.ok(!section.includes(escape(copy.summary)), `${locale} ${record.key}: summary replaced`);
-      for (const field of ['ownedRole', 'teamBoundary']) assert.ok(!html.includes(escape(copy[field])), `${locale} ${record.key}: no ${field}`);
-      for (const item of web.sections[record.key].items) assert.ok(section.includes(`<li>${escape(item)}</li>`), `${locale} ${record.key}: ${item}`);
-      assert.ok(section.includes(`<p class="sc-owned"><span class="sc-tag">${ko ? '담당' : 'My part'}</span> ${escape(web.sections[record.key].owned)}</p>`), `${locale} ${record.key}: owned line`);
-      for (const id of record.evidenceIds) assert.ok(section.includes(`id="evidence-${id}"`) || section.includes(`href="#evidence-${id}"`), `${locale} ${record.key}: evidence ${id}`);
-    }
-    assert.match(html, /<h3 id="sc-api-flow-title-(?:ko|en)">/, `${locale}: API flow kept`);
-    for (const field of ['limitation', 'teamResult', 'role', 'summary', 'problem']) assert.ok(!html.includes(escape(project.translations[locale][field])), `${locale}: no ${field} prose`);
-    assert.doesNotMatch(html, ko ? /<h2>한계와 팀 성과<\/h2>/ : /<h2>Limits and team result<\/h2>/);
-  }
-  // Without web copy (synthetic fixture) the legacy console keeps its paragraphs, boundary panels, and limits section.
-  const legacy = clone(data);
-  delete legacy.projects.find((item) => item.slug === project.slug).web;
-  const legacyHtml = render.caseStudyHtml(legacy, project.slug, '../../', false, 'en');
-  assertInOrder(legacyHtml, ['data-product-console-section="resources"', 'data-product-console-section="limits"', 'sc-case__links'], 'legacy console limits');
-  assert.equal(count(legacyHtml, 'class="sc-boundary-panel"'), 4);
-  assert.doesNotMatch(legacyHtml, /class="sc-brief"|class="sc-owned"/);
 });
 
 test('dense digital occlusion drops its hidden verification section and keeps figures consecutive', () => {

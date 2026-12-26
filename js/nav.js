@@ -39,7 +39,7 @@
         (currentKind ? ' aria-current="' + currentKind + '"' : '') + '>' +
         (active ? '<span class="visually-hidden">' + escapeHtml(copy.currentPage) + '</span>' : '') +
         escapeHtml(copy[link.page]) + '</a></li>';
-    }).join('');
+    }).join('') + '<li class="nav-item"><a class="nav-link" href="https://rafaam11.github.io/blog/">' + escapeHtml(copy.blog) + '</a></li>';
     var koreanHref = i18n.routeHref(base, 'ko', route, isFile);
     var englishHref = i18n.routeHref(base, 'en', route, isFile);
     var languageSwitch =

@@ -32,6 +32,6 @@ async function main() {
     const response = await fetch(url, {method: 'HEAD'});
     if (!response.ok) throw new Error(`${response.status}: ${url}`);
   }
-  console.log(`Preview smoke passed: 28 routes, ${fileReferences} file URL references, ${resources.size} HTTP resources. Visual layout is not tested.`);
+  console.log(`Preview smoke passed: ${validator.publicPortfolioFiles(root).length} routes, ${fileReferences} file URL references, ${resources.size} HTTP resources. Visual layout is not tested.`);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });

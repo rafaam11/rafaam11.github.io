@@ -15,10 +15,6 @@ VARIANTS = {
     "mandibular-fracture": (48, 80, 2),
     "digital-occlusion-workflow": (53, 88, 3),
     "life-careverse": (55, 86, 4),
-    "rtms-navigation": (52, 82, 5),
-    "respiratory-surface-guidance": (50, 72, 6),
-    "skadi-tracking-software": (52, 92, 7),
-    "unmanned-forklift": (48, 94, 8),
     "ai-build-lab": (55, 96, 9),
 }
 # Chords as semitones above the root; one shared progression ties the films together.

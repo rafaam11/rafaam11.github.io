@@ -1,4 +1,4 @@
-// 3D figure contracts (docs/superpowers/specs/2026-10-30-3d-figures-design.md): data shape, renderer placement,
+// 3D figure contracts: data shape, renderer placement,
 // page script sequence, poster and scene-file checks.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -20,13 +20,9 @@ const expectedScenes = {
   'surgical-navigation': 'smcnavi',
   'mandibular-fracture': 'ms-frac',
   'digital-occlusion-workflow': 'occlusion',
-  'life-careverse': 'omfsvr',
-  'rtms-navigation': 'neuro',
-  'respiratory-surface-guidance': 'sgrt-poc',
-  'skadi-tracking-software': 'skadi',
-  'unmanned-forklift': 'fk-safety'
+  'life-careverse': 'omfsvr'
 };
-const defaultLayoutCases = ['mandibular-fracture', 'life-careverse', 'rtms-navigation', 'respiratory-surface-guidance', 'unmanned-forklift'];
+const defaultLayoutCases = ['mandibular-fracture', 'life-careverse'];
 const storyLayoutCases = ['surgical-navigation', 'digital-occlusion-workflow'];
 const figureNumbers = (html) => [...html.matchAll(/sc-figure__label">[^<]*?(\d+)\./g)].map((match) => Number(match[1]));
 
@@ -37,7 +33,7 @@ function caseFile(slug, locale) {
 function tempRoot(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scene3d-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  for (const relativePath of ['js/scene3d.js', 'js/vendor/three-r128.min.js', 'js/scenes', 'assets/3d', 'assets/pipeline']) {
+  for (const relativePath of ['js/scene3d.js', 'js/vendor/three-r128.min.js', 'js/scenes', 'assets/3d']) {
     fs.cpSync(path.join(root, relativePath), path.join(dir, relativePath), { recursive: true });
   }
   return dir;
@@ -99,7 +95,7 @@ test('scene3d data validation rejects malformed records', () => {
   notObject.projects[index].scene3d = 'ms-frac';
   assert.match(render.dataErrors(notObject).join('\n'), /scene3d must be an object/);
   const duplicate = clone(data);
-  duplicate.projects.find((project) => project.slug === 'rtms-navigation').scene3d = clone(duplicate.projects[index].scene3d);
+  duplicate.projects.find((project) => project.slug === 'life-careverse').scene3d = clone(duplicate.projects[index].scene3d);
   assert.match(render.dataErrors(duplicate).join('\n'), /duplicate scene3d name/);
   const partner = clone(data);
   partner.projects[index].scene3d.translations.en.caption = 'KAERI concept';
@@ -107,7 +103,7 @@ test('scene3d data validation rejects malformed records', () => {
 });
 
 test('case renderer orders the first visual above the brief and numbers the gallery after it', () => {
-  const imageLeadScene = ['mandibular-fracture', 'respiratory-surface-guidance'];
+  const imageLeadScene = ['mandibular-fracture'];
   for (const [locale, figure] of [['ko', '그림'], ['en', 'Figure']]) {
     for (const slug of defaultLayoutCases) {
       const html = render.caseStudyHtml(data, slug, '../../', false, locale);
@@ -176,37 +172,6 @@ test('story layout places the 3D figure in the overview section and shifts story
   assert.deepEqual(count(after), count(after).map((_, i) => i + 1));
   const overview = after.indexOf('<h2>Project overview</h2>');
   assert.ok(overview > 0 && after.indexOf('sc-figure3d') > overview && after.indexOf('sc-figure3d') < after.indexOf('</section>', overview));
-});
-
-test('product-console layout places the 3D figure after the product history and shifts media numbers and evidence links', () => {
-  const consoleCase = data.projects.find((project) => project.caseLayout === 'product-console');
-  assert.equal(consoleCase.scene3d.name, 'skadi');
-  const withoutScene = clone(data);
-  delete withoutScene.projects.find((project) => project.slug === consoleCase.slug).scene3d;
-  for (const [locale, figure] of [['ko', '그림'], ['en', 'Figure']]) {
-    const html = render.caseStudyHtml(data, consoleCase.slug, '../../', false, locale);
-    const plain = render.caseStudyHtml(withoutScene, consoleCase.slug, '../../', false, locale);
-    const history = html.indexOf('data-product-console-section="history"');
-    const scene = html.indexOf('data-product-console-section="figure3d"');
-    assert.ok(history > 0 && scene > history && scene < html.indexOf('data-product-console-section="desktop-app"'), `${locale}: after history, before the desktop app`);
-    assert.deepEqual(figureNumbers(html), [1, 2, 3, 4, 5, 6], `${locale}: 3D figure is Figure 1, media continue from 2`);
-    assert.deepEqual(figureNumbers(plain), [1, 2, 3, 4, 5], `${locale}: without a scene the media keep 1-5`);
-    const sceneFigure = html.slice(scene, html.indexOf('</figure>', scene));
-    assert.ok(sceneFigure.includes('class="sc-figure sc-figure3d"') && sceneFigure.includes(`${figure} 1.`), `${locale}: the 3D figure is Figure 1`);
-    // every evidence link names the figure that carries its anchor, one more than without the scene
-    const numberAt = (source, id) => {
-      const at = source.indexOf(`id="evidence-${id}"`);
-      return figureNumbers(source.slice(at, source.indexOf('</figure>', at)))[0];
-    };
-    const links = [...html.matchAll(/href="#evidence-([^"]+)">[^<]*?(\d+)</g)];
-    assert.ok(links.length > 0);
-    for (const [, id, number] of links) {
-      assert.equal(Number(number), numberAt(html, id), `${locale}: link to ${id}`);
-      const plainLink = [...plain.matchAll(/href="#evidence-([^"]+)">[^<]*?(\d+)</g)].find((match) => match[1] === id);
-      assert.equal(Number(number), Number(plainLink[2]) + 1, `${locale}: link to ${id} shifted by one`);
-    }
-    assert.doesNotMatch(plain, /figure3d/);
-  }
 });
 
 test('only pages with a declared scene load scene3d.js and their scene, right after the renderer', () => {

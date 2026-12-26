@@ -23,19 +23,7 @@ test('News requires both languages, public evidence, and real dates', () => {
   item.evidence.path = 'missing-public-record';
   assert.equal(profile.newsErrors([item]).length,3);
 });
-test('Home selects three projects in research order while Projects retains nine concise entries', () => {
-  for (const locale of ['ko','en']) {
-    const home = profile.renderHome(locale,cv);
-    const slugs = [...home.matchAll(/data-project="([^"]+)"/g)].map(m=>m[1]);
-    assert.deepEqual(slugs,['digital-occlusion-workflow','mandibular-fracture','surgical-navigation']);
-    const projects = renderer.projectGroupsHtml(data,'../',true,locale);
-    assert.equal((projects.match(/data-project=/g)||[]).length,9);
-    assert.doesNotMatch(projects,/sc-project__facts/);
-    assert.match(home,/news\/index\.html/);
-    assert.match(home,/cv\/index\.html/);
-  }
-});
-test('Home achievements use CV publications and current patent status', () => {
+test('compatibility highlights use CV publications and current patent status', () => {
   const derived = profile.highlightsFromCv(cv);
   assert.equal(derived.publications.length,3);
   assert.match(derived.publications[0].translations.en.title,/OMFS VR/);
@@ -43,8 +31,6 @@ test('Home achievements use CV publications and current patent status', () => {
   assert.doesNotMatch(derived.publications[2].translations.en.venue,/Bangkok/);
   const cup = derived.patents.items.find(p=>p.translations.ko.title.includes('종이컵'));
   assert.equal(cup.status,'filed');
-  const changed = structuredClone(cv); changed.patents.pop();
-  assert.notEqual(profile.achievementsHtml('en',cv,''),profile.achievementsHtml('en',changed,''));
 });
 test('generated profile pages and legacy compatibility highlights are fresh', () => {
   assert.deepEqual(profile.freshnessErrors(),[]);
@@ -55,16 +41,11 @@ test('mandibular descriptions distinguish the lingual and buccal figures', () =>
   assert.match(gallery[0].translations.en.caption,/lingual cusp/);
   assert.match(gallery[1].translations.en.alt,/buccal-cusp/);
 });
-test('dense case pages leave boundary and validation prose to the PDFs; the legacy path keeps one shared boundary', () => {
-  const boundary = /No clinical efficacy, quantitative accuracy, or regulatory status is claimed/g;
-  const rtms = renderer.caseStudyHtml(data,'rtms-navigation','../../',true,'en');
-  assert.equal((rtms.match(boundary)||[]).length,0);
+test('dense case pages leave boundary and validation prose to the PDFs; the legacy path keeps it', () => {
   const omfs = renderer.caseStudyHtml(data,'life-careverse','../../',true,'en');
   assert.doesNotMatch(omfs,/external-hospital validation is still planned|<h2>My role<\/h2>|Limits and team result/);
-  // Without web copy (synthetic legacy fixture) the shared boundary still renders exactly once and OMFS keeps its status.
   const legacy = structuredClone(data);
-  for (const slug of ['rtms-navigation','life-careverse']) delete legacy.projects.find(p=>p.slug===slug).web;
-  assert.equal((renderer.caseStudyHtml(legacy,'rtms-navigation','../../',true,'en').match(boundary)||[]).length,1);
+  delete legacy.projects.find(p=>p.slug==='life-careverse').web;
   const legacyOmfs = renderer.caseStudyHtml(legacy,'life-careverse','../../',true,'en');
   assert.match(legacyOmfs,/external-hospital validation is still planned/);
   assert.match(legacyOmfs,/My role/);
@@ -72,17 +53,16 @@ test('dense case pages leave boundary and validation prose to the PDFs; the lega
 });
 test('new distinct case limitations stay PDF-only on dense pages and visible on the legacy path', () => {
   const candidate = structuredClone(data);
-  candidate.projects.find(p=>p.slug==='rtms-navigation').blocks.push({
+  candidate.projects.find(p=>p.slug==='mandibular-fracture').blocks.push({
     key:'additional-device-limit',type:'limitation',translations:{
       ko:{heading:'추가 장치 제한',body:'이 연결 방식에서는 추가 장치를 지원하지 않습니다.'},
       en:{heading:'Additional device limitation',body:'This connection does not support additional devices.'}
     }
   });
-  assert.doesNotMatch(renderer.caseStudyHtml(candidate,'rtms-navigation','../../',true,'en'),/This connection does not support additional devices/);
-  delete candidate.projects.find(p=>p.slug==='rtms-navigation').web;
-  const html = renderer.caseStudyHtml(candidate,'rtms-navigation','../../',true,'en');
+  assert.doesNotMatch(renderer.caseStudyHtml(candidate,'mandibular-fracture','../../',true,'en'),/This connection does not support additional devices/);
+  delete candidate.projects.find(p=>p.slug==='mandibular-fracture').web;
+  const html = renderer.caseStudyHtml(candidate,'mandibular-fracture','../../',true,'en');
   assert.match(html,/This connection does not support additional devices/);
-  assert.equal((html.match(/No clinical efficacy, quantitative accuracy, or regulatory status is claimed/g)||[]).length,1);
 });
 test('software News dates match public release evidence in Asia/Seoul', () => {
   const sources = require('../data/news-software-sources.json');
@@ -120,9 +100,9 @@ test('historical News preserves filing dates, shared authorship, and coverage wi
   assert.equal(data.news.filter(item=>item.id.includes('ai-build-start')).length,0);
 });
 
-test('2025 News records the confirmed DOTORI start and three public repository milestones', () => {
+test('2025 News records the confirmed forklift start and three public repository milestones', () => {
   const expected = [
-    ['dotori-development-start-2025','2025-11','month','projects/unmanned-forklift/'],
+    ['forklift-development-start-2025','2025-11','month','projects/'],
     ['server-client-study-public-2025','2025-04-26','day','https://github.com/rafaam11/server-client-study'],
     ['lightglue-experiment-public-2025','2025-04-14','day','https://github.com/rafaam11/FeatureMatch_LightGlue'],
     ['samurai-yolo-experiment-public-2025','2025-04-14','day','https://github.com/rafaam11/samurai_test']
@@ -138,15 +118,12 @@ test('2025 News records the confirmed DOTORI start and three public repository m
     assert.ok(item.translations.ko.body);
     assert.ok(item.translations.en.body);
   }
-  const forklift = data.projects.find(project=>project.slug==='unmanned-forklift');
-  assert.equal(forklift.period,'2025.11 – present');
   assert.equal(data.news.length,57);
 });
-test('Home News keeps only the newest software release and then the newest other items', () => {
-  const release = (id, date) => ({...data.news[0], id, eventDate: date, datePrecision: 'day', evidence: {...data.news[0].evidence, path: 'data/news-software-sources.json'}});
-  const other = (id, date) => ({...data.news[0], id, eventDate: date, datePrecision: 'day', evidence: {...data.news[0].evidence, path: 'data/public-cv.json'}});
-  const entries = [other('paper-a', '2026-06-01'), release('app-v3', '2026-09-04'), release('app-v2', '2026-09-02'), other('talk-b', '2026-04-03'), release('app-v1', '2026-08-16'), other('start-c', '2026-03-01'), other('old-d', '2025-11-01')];
-  assert.deepEqual(profile.homeNews(entries, 3).map((item) => item.id), ['app-v3', 'paper-a', 'talk-b']);
-  assert.equal(profile.homeNews(data.news).length, 3);
-  assert.equal(profile.homeNews(data.news).filter((item) => item.evidence.path === 'data/news-software-sources.json').length, 1);
+test('Home News shows the hand-picked ids in date order and rejects unknown ids', () => {
+  assert.equal(data.homeNewsIds.length,3);
+  const items = profile.homeNews();
+  assert.deepEqual(items.map(item=>item.id).sort(),data.homeNewsIds.slice().sort());
+  assert.deepEqual(items.map(item=>item.eventDate),items.map(item=>item.eventDate).sort().reverse());
+  assert.throws(()=>profile.homeNews(data.news,['no-such-news']),/Unknown home news id/);
 });

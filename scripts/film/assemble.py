@@ -21,8 +21,6 @@ SMC = "assets/projects/surgical-navigation/surgical-navigation-smcnavi-features-
 HOLO = "assets/projects/surgical-navigation/surgical-navigation-hololens-demo-01.mp4"
 MAND = "assets/projects/mandibular-fracture/mandibular-fracture-"
 OCCL = "assets/projects/digital-occlusion-workflow/digital-occlusion-workflow-demo-01.mp4"
-RTMS = "assets/projects/rtms-navigation/rtms-navigation-"
-RESP = "assets/projects/respiratory-surface-guidance/respiratory-surface-guidance-"
 # groups: (start s, end s, [(clip or picture, clip start s, (x, y, w, h) crop)])
 FILMS = {
     "surgical-navigation": {
@@ -47,23 +45,6 @@ FILMS = {
         "groups": [
             (41.9, 48.0, [(OCCL, 0.8, (0, 2, 958, 456)), (OCCL, 10, (308, 2, 650, 456))]),
             (48.0, 54.0, [(OCCL, 17.5, (0, 2, 958, 456)), (OCCL, 24.6, (308, 2, 650, 456))]),
-        ],
-    },
-    "rtms-navigation": {
-        "backdrop": 1257, "poster": 3.0,
-        "groups": [
-            (41.9, 45.0, [(RTMS + "lead-01.png", 0, (0, 0, 1471, 749))]),
-            (45.0, 48.0, [(RTMS + "gallery-01.png", 0, (40, 0, 1326, 1100)), (RTMS + "gallery-03.png", 0, (950, 0, 1402, 1290))]),
-            # The exhibition clip stops before the partner wall comes into view.
-            (48.0, 54.0, [(RTMS + "clip-01.mp4", 0, (0, 300, 720, 880)), (RTMS + "gallery-02.png", 0, (670, 0, 1560, 1430))]),
-        ],
-    },
-    "respiratory-surface-guidance": {
-        "backdrop": 1257, "poster": 3.0,
-        "groups": [
-            (41.9, 48.0, [(RESP + "lead-01.png", 0, (0, 0, 1280, 720))]),
-            (48.0, 50.4, [(RESP + "gallery-02.png", 0, (0, 60, 1600, 740))]),
-            (50.4, 54.0, [(RESP + "gallery-03.png", 0, (0, 90, 1600, 880))]),
         ],
     },
 }
