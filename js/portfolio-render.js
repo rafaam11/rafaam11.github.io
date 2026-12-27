@@ -1839,6 +1839,11 @@
     }).join('') + '</ol>';
   }
 
+  // An open-ended row ("2023.07 –") names its end, so the phone layout never joins a dash to the separator.
+  function tablePeriod(period, locale) {
+    return displayPeriod(String(period).replace(/ –$/, ' – present'), localeOf(locale));
+  }
+
   function projectTableHtml(data, base, isFile, locale) {
     if (projectTableErrors(data).length) return '';
     var normalized = localeOf(locale);
@@ -1848,7 +1853,7 @@
       var name = escapeHtml(copy.name);
       if (row.slug) name = '<a href="' + escapeHtml(i18n.routeHref(base, normalized, 'projects/' + row.slug + '/', Boolean(isFile))) + '">' + name + '</a>';
       return '<tr' + (row.slug ? ' data-project="' + escapeHtml(row.slug) + '"' : '') + '><th scope="row">' + name + '</th>' +
-        '<td class="sc-table__period">' + escapeHtml(row.period) + '</td><td class="sc-table__kind">' + escapeHtml(copy.kind) + '</td>' +
+        '<td class="sc-table__period">' + escapeHtml(tablePeriod(row.period, locale)) + '</td><td class="sc-table__kind">' + escapeHtml(copy.kind) + '</td>' +
         '<td class="sc-table__role">' + escapeHtml(copy.role) + '</td><td class="sc-table__tech">' + escapeHtml(copy.tech) + '</td></tr>';
     }).join('');
     return '<table class="sc-table"><thead><tr>' + head.map(function (label) { return '<th scope="col">' + escapeHtml(label) + '</th>'; }).join('') +
