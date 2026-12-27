@@ -37,7 +37,7 @@ test('Home stays within 700 visible non-space characters', () => {
 test('Home order: introduction, four tiles, one paper, three news lines', () => {
   for (const [locale, file] of homes) {
     const html = main(file);
-    const at = ['class="sc-intro"', 'class="sc-intro__role"', 'class="sc-intro__lede"', 'class="sc-intro__direction"', 'class="sc-intro__links"', 'id="projects-title"', 'sc-project-list--tiles', 'id="publications-title"', 'id="news-title"'].map((name) => html.indexOf(name));
+    const at = ['class="sc-intro"', 'class="sc-intro__role"', 'class="sc-intro__affiliation"', 'class="sc-intro__lede"', 'class="sc-intro__direction"', 'class="sc-intro__links"', 'id="projects-title"', 'sc-project-list--tiles', 'id="publications-title"', 'id="news-title"'].map((name) => html.indexOf(name));
     assert.ok(at.every((index, i) => index >= 0 && (i === 0 || index > at[i - 1])), `${locale} order ${at}`);
     const tiles = [...html.matchAll(/<li class="sc-project sc-project--tile" data-project="([^"]+)">([\s\S]*?)<\/li>/g)];
     assert.deepEqual(tiles.map((tile) => tile[1]), data.homeProjectSlugs);
@@ -77,6 +77,17 @@ test('project table lists every project once and links only the rows with a case
     });
   }
   for (const project of data.projects) assert.ok(data.projectTable.some((row) => row.slug === project.slug), project.slug);
+});
+
+test('open-ended project rows name their end in both languages', () => {
+  for (const [locale, file, end] of [['ko', 'projects/index.html', '현재'], ['en', 'en/projects/index.html', 'present']]) {
+    const periods = [...main(file).matchAll(/<td class="sc-table__period">([^<]*)<\/td>/g)].map((match) => match[1]);
+    assert.equal(periods.length, data.projectTable.length, locale);
+    periods.forEach((period, i) => {
+      assert.doesNotMatch(period, /–\s*$/, `${locale} row ${i + 1}`);
+      if (/–\s*$/.test(data.projectTable[i].period)) assert.ok(period.endsWith(` – ${end}`), `${locale} row ${i + 1}: ${period}`);
+    });
+  }
 });
 
 test('project table validation rejects broken rows', () => {

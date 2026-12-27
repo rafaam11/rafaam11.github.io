@@ -119,8 +119,9 @@ function renderHome(locale, cv = readCv()) {
   return `<!-- PROFILE:START -->
 <section class="sc-intro" aria-labelledby="home-title"><h1 id="home-title">${ko ? '김진민 <span lang="en">Jinmin Kim</span>' : 'Jinmin Kim'}</h1>
 <p class="sc-intro__role">${ko ? '수술 로보틱스·컴퓨터비전 R&amp;D 엔지니어' : 'Robotics &amp; Computer Vision R&amp;D Engineer'}</p>
+<p class="sc-intro__affiliation">${ko ? '㈜디지트랙 연구원 · DGIST 석사 · 삼성서울병원과 3년+ 공동 R&amp;D' : 'Research engineer at DIGITRACK · M.S., DGIST · 3+ years of joint R&amp;D with Samsung Medical Center'}</p>
 <p class="sc-intro__lede">${ko ? '의료영상, 수술 도구, 센서, XR 기기를 하나의 좌표계로 연결합니다.' : 'I connect medical images, surgical instruments, sensors, and XR devices in one coordinate space.'}</p>
-<p class="sc-intro__direction"><strong>${ko ? '연구 주제' : 'Research'}</strong> ${cv.interests[locale].map(esc).join(' · ')}</p>
+<p class="sc-intro__direction"><strong>${ko ? '연구 방향' : 'Research direction'}</strong> ${cv.interests[locale].map(esc).join(' · ')}</p>
 <p class="sc-intro__links">${cv.contacts.map(c => `<a href="${esc(c.href)}">${esc(c.label)}</a>`).join(' · ')} · <a href="${base}assets/cv/jinmin-kim-cv-${locale}.pdf">CV (PDF)</a></p></section>
 <section aria-labelledby="projects-title"><h2 id="projects-title">${ko ? '대표 프로젝트' : 'Selected projects'}</h2><div data-portfolio="home-projects">${render.homeProjectGalleryHtml(data,base,true,locale)}</div><p><a href="${href(base,locale,'projects/')}">${ko ? '전체 프로젝트' : 'All projects'}</a></p></section>
 <section aria-labelledby="publications-title"><h2 id="publications-title">${ko ? '논문' : 'Publication'}</h2><p><a href="${esc(paper.href)}">${esc(paper.translations[locale].title)}</a></p><p class="sc-list__venue">${esc(paper.translations[locale].venue)}, ${esc(paper.year)} · ${ko ? '공동 제1저자' : 'Joint first author'} · <a href="${href(base,locale,'cv/')}">${ko ? '전체 이력' : 'Full CV'}</a></p></section>

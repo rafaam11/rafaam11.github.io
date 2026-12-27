@@ -175,7 +175,7 @@
               ],
               "rows": [
                 {
-                  "project": "SMCNavi 수술내비게이션",
+                  "project": "수술내비게이션 (SMCNavi → OmfsNavi)",
                   "slug": "surgical-navigation",
                   "period": "2023.07–",
                   "did": [
@@ -195,6 +195,17 @@
                     "AI 특징점 모델 통합"
                   ],
                   "result": "연구진 검증 진행 중"
+                },
+                {
+                  "project": "OMFS VR 수술상담",
+                  "slug": "life-careverse",
+                  "period": "2023.07–",
+                  "did": [
+                    "Unity 클라이언트 전체",
+                    "3인 상태 동기화·음성 채팅",
+                    "OpenXR·Android XR 이식"
+                  ],
+                  "result": "환자 데모·설문 진행 중(팀)"
                 },
                 {
                   "project": "rTMS 코일 내비게이션",
@@ -242,7 +253,7 @@
               ],
               "rows": [
                 {
-                  "project": "SMCNavi surgical navigation",
+                  "project": "Surgical navigation (SMCNavi → OmfsNavi)",
                   "slug": "surgical-navigation",
                   "period": "2023.07–",
                   "did": [
@@ -262,6 +273,17 @@
                     "AI landmark model integration"
                   ],
                   "result": "Researcher validation in progress"
+                },
+                {
+                  "project": "OMFS VR surgical consultation",
+                  "slug": "life-careverse",
+                  "period": "2023.07–",
+                  "did": [
+                    "Entire Unity client",
+                    "Three-user state sync, voice chat",
+                    "OpenXR/Android XR port"
+                  ],
+                  "result": "Patient demos and survey in progress (team)"
                 },
                 {
                   "project": "rTMS coil navigation",

@@ -25,7 +25,7 @@
   }
   // Editorial labels only. Event dates, prose, links and evidence stay canonical.
   var labels = {
-    'blog-series-2026': ['software', '블로그 연재 「수술 내비게이션을 위한 컴퓨터 비전」 시작', 'Blog series on computer vision for surgical navigation'],
+    'blog-series-2026': ['research', '블로그 연재 「수술 내비게이션을 위한 컴퓨터 비전」 시작', 'Blog series on computer vision for surgical navigation'],
     'shanghai-field-trip-2018': ['activity', '상하이 로봇전시회·글로벌 기업 탐방', 'Shanghai robot show and company tour'],
     'club-mt-2018': ['activity', '발명동아리 봄 MT', 'Invention club spring trip'],
     'invention-club-camp-2018': ['activity', '2018 하계 발명·창의 캠프 운영', '2018 summer invention camp'],
@@ -54,7 +54,7 @@
     'rtms-navigation-development-2024': ['research', 'rTMS 코일 내비게이션 개발 시작', 'rTMS coil-navigation development'],
     'mandibular-paper-2024': ['research', '하악골 골절 정복 연구 논문 게재', 'Mandibular fracture reduction paper published'],
     'haptic-occlusion-poster-award-2024': ['award', '햅틱 교합 연구 발표·우수포스터상', 'Haptic occlusion poster and Best Poster Award', ['conference']],
-    'smcnavi-development-2023': ['research', 'SMCNavi 수술내비게이션 개발 시작', 'SMCNavi surgical-navigation development'],
+    'smcnavi-development-2023': ['research', '수술내비게이션 개발 시작 (이후 SMCNavi)', 'Surgical-navigation development (later SMCNavi)'],
     'omfs-vr-development-2023': ['research', 'OMFS VR 상담 애플리케이션 개발 시작', 'OMFS VR consultation application development'],
     'digitrack-researcher-2023': ['career', '디지트랙 소프트웨어 연구원 합류', 'Joined DIGITRACK as a software researcher'],
     'dgist-masters-degree-2023': ['career', 'DGIST 로봇및기계전자공학 석사 졸업', 'M.S. completed at DGIST'],

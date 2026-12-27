@@ -16,7 +16,7 @@ Jinmin Kim의 연구자풍 포트폴리오입니다. 수술 로보틱스·컴퓨
 4. OMFS VR — Multi-user surgical consultation
 5. AI Build Lab
 
-Home은 대표 프로젝트 이미지 4개, 논문 한 줄, 최근 소식 3줄로 구성합니다. 연구 주제는 Home의 한 줄과 CV에만 씁니다.
+Home은 대표 프로젝트 이미지 4개, 논문 한 줄, 최근 소식 3줄로 구성합니다. 연구 방향은 Home의 한 줄과 CV에만 씁니다.
 
 실제 이미지·영상은 [공개 근거 레지스터](assets/projects/EVIDENCE_REGISTER.md)에 등록하고 승인된 파생본만 `assets/projects/<slug>/`에 둡니다. 프로젝트별 한국어·영어 PDF는 `assets/pdfs/`에 생성되고, 공개 안전 이력서 PDF(국문·영문)는 생성 대상이 아니라 추적되는 원본으로 `assets/cv/`에 있습니다. PDF 입력 내보내기와 생성기는 각각 `scripts/export-portfolio-data.cjs`, `scripts/generate-portfolio-pdfs.py`입니다.
 

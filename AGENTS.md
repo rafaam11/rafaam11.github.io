@@ -39,7 +39,7 @@ Jinmin Kim의 GitHub Pages 개인 포트폴리오. 순수 정적 HTML/CSS/JavaSc
 ## File structure
 
 ```text
-index.html                         # Home: intro (name, role, one-sentence lede, research topic, links; Person JSON-LD in head), four project tiles, one paper line, three curated news lines; at most 700 non-space characters
+index.html                         # Home: intro (name, role, affiliation line, one-sentence lede, research direction, links; Person JSON-LD in head), four project tiles, one paper line, three curated news lines; at most 700 non-space characters
 projects/index.html                # One table of every project; rows with a `slug` link to a case page
 projects/<slug>/index.html         # 5 shared-renderer case summaries
 en/                               # English counterparts for all 10 Korean routes
